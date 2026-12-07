@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Tagebuch - Today</title>
+<!-- Google Fonts: Source Sans 3 -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            appBg: '#FBF9F4',
+            surfaceCard: '#F0EDE5',
+            mutedSurface: '#EAE6DC',
+            primaryText: '#2F3A46',
+            secondaryText: '#5B6670',
+            accentBlue: '#3F6F9C',
+          },
+          fontFamily: {
+            sans: ['"Source Sans 3"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          borderRadius: {
+            'card': '16px',
+            'btn': '12px',
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="layout-styles">
+    /* Prevent iOS rubber-banding and ensure standard mobile app dimensions */
+    body {
+      background-color: #FBF9F4;
+      color: #2F3A46;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="flex justify-center min-h-screen bg-neutral-200">
+<!-- BEGIN: Mobile Container (390px viewport iPhone frame) -->
+<div class="w-[390px] min-h-[844px] h-screen bg-appBg flex flex-col justify-between overflow-hidden shadow-2xl relative select-none" data-purpose="mobile-viewport">
+<!-- BEGIN: Top Section Wrapper -->
+<div class="flex flex-col flex-1 px-5 pt-3">
+<!-- BEGIN: iOS Status Bar -->
+<div class="w-full flex justify-between items-center text-primaryText pt-2 pb-3 px-1 text-sm font-semibold tracking-tight" data-purpose="ios-status-bar">
+<!-- Time -->
+<span class="text-[15px] font-semibold tracking-tight ml-1">9:41</span>
+<!-- Status Icons -->
+<div class="flex items-center space-x-1.5 mr-1">
+<!-- Cellular Signal -->
+<svg class="w-4 h-3.5 fill-current" viewbox="0 0 17 12">
+<rect height="3" rx="0.5" width="3" x="0" y="9"></rect>
+<rect height="6" rx="0.5" width="3" x="4.5" y="6"></rect>
+<rect height="9" rx="0.5" width="3" x="9" y="3"></rect>
+<rect height="12" rx="0.5" width="3" x="13.5" y="0"></rect>
+</svg>
+<!-- Wifi -->
+<svg class="w-4 h-3.5 fill-current" viewbox="0 0 16 12">
+<path d="M8 2.8c2.8 0 5.3 1.1 7.1 2.9l-1.4 1.4C12.3 5.7 10.3 4.8 8 4.8s-4.3.9-5.7 2.3L.9 5.7C2.7 3.9 5.2 2.8 8 2.8zm0 4c1.7 0 3.2.7 4.3 1.8l-1.4 1.4c-.7-.7-1.7-1.2-2.9-1.2s-2.2.5-2.9 1.2L3.7 8.6C4.8 7.5 6.3 6.8 8 6.8zm0 4c-.7 0-1.2-.5-1.2-1.2s.5-1.2 1.2-1.2 1.2.5 1.2 1.2-.5 1.2-1.2 1.2z"></path>
+</svg>
+<!-- Battery -->
+<svg class="w-6 h-3 fill-current" viewbox="0 0 25 12">
+<rect fill="none" height="11" rx="3" stroke="currentColor" stroke-width="1.1" width="21" x="0.5" y="0.5"></rect>
+<rect fill="currentColor" height="8" rx="1.8" width="16" x="2" y="2"></rect>
+<path d="M23 4.5v3a1.5 1.5 0 0 0 0-3z" fill="currentColor"></path>
+</svg>
+</div>
+</div>
+<!-- END: iOS Status Bar -->
+<!-- BEGIN: Header -->
+<header class="flex items-center justify-between mt-2 mb-4" data-purpose="screen-header">
+<!-- Date Headline -->
+<h1 class="text-[23px] font-bold tracking-tight text-primaryText">Tuesday, November 4</h1>
+<!-- Streak Badge -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-[10px] border border-[#DCD7CD] bg-[#F4F1EA] text-secondaryText text-[13px] font-medium leading-none" data-purpose="streak-pill">
+<!-- Leaf / Streak Icon -->
+<svg class="w-3.5 h-3.5 text-secondaryText" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+<path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+</svg>
+<span>7 days</span>
+</div>
+</header>
+<!-- END: Header -->
+<!-- BEGIN: Text Surface Card -->
+<main class="flex-1 min-h-[360px] bg-surfaceCard rounded-card p-5 transition-opacity duration-200" data-purpose="journal-editor-container">
+<!-- Journal Entry Text (Full Opacity) -->
+<p class="text-[17px] leading-relaxed text-primaryText opacity-100 font-normal select-text" lang="de">Heute war ich im Park und habe einen langen Spaziergang gemacht. Das Wetter war schön und die Sonne hat geschienen. Danach habe ich mit meiner Freundin Kaffee getrunken. Ich bin müde, aber glücklich.</p>
+</main>
+<!-- END: Text Surface Card -->
+<!-- BEGIN: Meta Info Bar -->
+<div class="flex items-center justify-between text-secondaryText text-[13px] font-normal px-1 py-3" data-purpose="journal-meta">
+<!-- Left: Input method indicator -->
+<div class="flex items-center gap-1.5">
+<svg class="w-4 h-4 text-secondaryText" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="16" rx="2" width="20" x="2" y="4"></rect>
+<path d="M6 8h.01"></path>
+<path d="M10 8h.01"></path>
+<path d="M14 8h.01"></path>
+<path d="M18 8h.01"></path>
+<path d="M6 12h.01"></path>
+<path d="M18 12h.01"></path>
+<path d="M8 16h8"></path>
+</svg>
+<span>Typed</span>
+</div>
+<!-- Right: Word counter -->
+<div>
+<span>33 words</span>
+</div>
+</div>
+<!-- END: Meta Info Bar -->
+<!-- BEGIN: Action Buttons -->
+<div class="flex flex-col gap-2.5 pb-2" data-purpose="action-buttons-group">
+<!-- Dictate Button (Fully enabled, secondary weight, surface #F0EDE5) -->
+<button class="w-full py-3.5 bg-[#F0EDE5] text-primaryText rounded-[12px] font-medium text-[15px] flex items-center justify-center gap-2 active:opacity-90 transition-opacity" data-purpose="dictate-button" type="button">
+<!-- Mic Icon -->
+<svg class="w-[18px] h-[18px] text-secondaryText" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<span>Dictate</span>
+</button>
+<!-- Save Button (Idle & Fully Enabled State) -->
+<button class="w-full py-3.5 bg-[#3F6F9C] text-white rounded-[12px] font-medium text-[16px] flex items-center justify-center gap-2.5 shadow-sm active:opacity-95 transition-opacity" data-purpose="save-button" type="button">
+<span class="tracking-wide">Save</span>
+</button>
+</div>
+<!-- END: Action Buttons -->
+</div>
+<!-- END: Top Section Wrapper -->
+<!-- BEGIN: Bottom Navigation Bar -->
+<nav class="w-full bg-appBg/95 border-t border-[#E6E1D6] pt-2 pb-6 px-4" data-purpose="bottom-tab-bar">
+<div class="flex items-center justify-around">
+<!-- Tab: Today (Active) -->
+<a class="flex flex-col items-center gap-1 text-accentBlue flex-1" data-purpose="nav-item-today" href="#today">
+<!-- Edit / Pen Icon -->
+<svg class="w-5 h-5 stroke-[2]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+<path d="m15 5 4 4"></path>
+</svg>
+<span class="text-[11px] font-medium leading-none">Today</span>
+</a>
+<!-- Tab: Calendar (Inactive) -->
+<a class="flex flex-col items-center gap-1 text-secondaryText flex-1" data-purpose="nav-item-calendar" href="#calendar">
+<!-- Calendar Icon -->
+<svg class="w-5 h-5 stroke-[1.8]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
+<line x1="16" x2="16" y1="2" y2="6"></line>
+<line x1="8" x2="8" y1="2" y2="6"></line>
+<line x1="3" x2="21" y1="10" y2="10"></line>
+</svg>
+<span class="text-[11px] font-medium leading-none">Calendar</span>
+</a>
+<!-- Tab: Trends (Inactive) -->
+<a class="flex flex-col items-center gap-1 text-secondaryText flex-1" data-purpose="nav-item-trends" href="#trends">
+<!-- Trends / Sparks Line Icon -->
+<svg class="w-5 h-5 stroke-[1.8]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<path d="M3 16l5-5 4 4 7-8"></path>
+<path d="M19 7h-4"></path>
+<path d="M19 7v4"></path>
+<circle cx="8" cy="11" fill="currentColor" r="0.5"></circle>
+<circle cx="12" cy="15" fill="currentColor" r="0.5"></circle>
+</svg>
+<span class="text-[11px] font-medium leading-none">Trends</span>
+</a>
+<!-- Tab: Settings (Inactive) -->
+<a class="flex flex-col items-center gap-1 text-secondaryText flex-1" data-purpose="nav-item-settings" href="#settings">
+<!-- Settings Icon -->
+<svg class="w-5 h-5 stroke-[1.8]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+<span class="text-[11px] font-medium leading-none">Settings</span>
+</a>
+</div>
+<!-- iOS Home Bar Indicator -->
+<div class="w-32 h-1 bg-primaryText/25 rounded-full mx-auto mt-4" data-purpose="home-indicator"></div>
+</nav>
+<!-- END: Bottom Navigation Bar -->
+</div>
+<!-- END: Mobile Container -->
+</body></html>

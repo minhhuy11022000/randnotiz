@@ -1,0 +1,11 @@
+// Settings shared by every build configuration.
+//
+// The Supabase anon key is public by design. The service role key must never
+// appear here, in the repo, or in any build setting (plan section 12).
+//
+// Values are placeholders until the Supabase project exists (Phase 0).
+// Note: "//" starts a comment in xcconfig files, so write URLs as
+// https:/$()/your-project.supabase.co
+
+SUPABASE_URL =
+SUPABASE_ANON_KEY =

@@ -1,0 +1,258 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@, no entry" : {
+
+    },
+    "%lld" : {
+
+    },
+    "%lld corrections" : {
+
+    },
+    "%lld days" : {
+
+    },
+    "%lld days in a row" : {
+
+    },
+    "%lld entries" : {
+
+    },
+    "%lld words" : {
+
+    },
+    "1 correction" : {
+
+    },
+    "1 day" : {
+
+    },
+    "1 day in a row" : {
+
+    },
+    "1 entry" : {
+
+    },
+    "1 word" : {
+
+    },
+    "A gentle nudge to write. Notifications are set up in a later update." : {
+
+    },
+    "Account" : {
+
+    },
+    "becomes" : {
+
+    },
+    "Better" : {
+
+    },
+    "Calendar" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cancel editing" : {
+
+    },
+    "Category" : {
+
+    },
+    "Checking your entry" : {
+
+    },
+    "Corrected" : {
+
+    },
+    "Correction isn't available right now. Your entry is saved." : {
+
+    },
+    "Daily reminder" : {
+
+    },
+    "Data is in memory and resets when the app restarts." : {
+
+    },
+    "Delete account" : {
+
+    },
+    "Delete your account?" : {
+
+    },
+    "Developer (mock data)" : {
+
+    },
+    "Dictate" : {
+
+    },
+    "Dictation" : {
+
+    },
+    "Dictation is coming soon" : {
+
+    },
+    "Done" : {
+
+    },
+    "Edit entry" : {
+
+    },
+    "Email" : {
+
+    },
+    "Errors" : {
+
+    },
+    "Errors per week" : {
+
+    },
+    "Export flashcards" : {
+
+    },
+    "Filter" : {
+
+    },
+    "Flashcard export comes in a later update." : {
+
+    },
+    "For now, type your entry. Even one sentence counts." : {
+
+    },
+    "Got it" : {
+
+    },
+    "Include voice punctuation" : {
+
+    },
+    "Interface language" : {
+
+    },
+    "Keep it going, one entry a day." : {
+
+    },
+    "Language" : {
+
+    },
+    "Next month" : {
+
+    },
+    "No corrections needed. Schön geschrieben!" : {
+
+    },
+    "No recurring errors yet. Nice work." : {
+
+    },
+    "Opens this day's entry" : {
+
+    },
+    "Original" : {
+
+    },
+    "Plan" : {
+
+    },
+    "Previous month" : {
+
+    },
+    "Privacy" : {
+
+    },
+    "Recurring this month" : {
+
+    },
+    "Reminders" : {
+
+    },
+    "Save" : {
+
+    },
+    "Saved today" : {
+
+    },
+    "Saving…" : {
+
+    },
+    "See corrections" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Sign out" : {
+
+    },
+    "Simulate correction unavailable" : {
+
+    },
+    "Simulate save failure" : {
+
+    },
+    "Some punctuation changes may come from voice input." : {
+
+    },
+    "Streak: %lld days" : {
+
+    },
+    "Subscription" : {
+
+    },
+    "This deletes all entries, corrections and your profile. It can't be undone." : {
+
+    },
+    "Time" : {
+
+    },
+    "Today" : {
+
+    },
+    "Today's entry" : {
+
+    },
+    "Top categories" : {
+
+    },
+    "Trends" : {
+
+    },
+    "Trends appear after a few entries. Keep writing." : {
+
+    },
+    "Type instead" : {
+
+    },
+    "Typed" : {
+
+    },
+    "Version" : {
+
+    },
+    "Voice" : {
+
+    },
+    "Week" : {
+
+    },
+    "What is stored" : {
+
+    },
+    "Wie war dein Tag?" : {
+
+    },
+    "Write today to start a new streak." : {
+
+    },
+    "You wrote" : {
+
+    },
+    "Your entries are stored on our server. When you save, the text is sent to an AI service for correction." : {
+
+    },
+    "Your first entry is waiting. Even one sentence counts." : {
+
+    }
+  },
+  "version" : "1.0"
+}

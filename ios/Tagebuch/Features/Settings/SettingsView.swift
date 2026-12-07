@@ -1,0 +1,103 @@
+import SwiftUI
+
+/// F1. Settings. Values are local placeholders until Supabase profiles land in Phase 1.
+struct SettingsView: View {
+    @Environment(\.services) private var services
+
+    @State private var remindersOn = false
+    @State private var reminderTime = Calendar.current.date(from: DateComponents(hour: 20)) ?? .now
+    @State private var dictationOn = true
+    @State private var confirmsDelete = false
+    @State private var mockOptions = MockBackend.Options()
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Toggle("Daily reminder", isOn: $remindersOn)
+                    if remindersOn {
+                        DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                    }
+                } header: {
+                    Text("Reminders")
+                } footer: {
+                    Text("A gentle nudge to write. Notifications are set up in a later update.")
+                }
+
+                Section("Dictation") {
+                    Toggle("Dictation", isOn: $dictationOn)
+                    LabeledContent("Language", value: "German")
+                }
+
+                Section("Account") {
+                    LabeledContent("Email", value: MockData.email)
+                    Button("Sign out") {}
+                        .disabled(true)
+                    Button("Delete account", role: .destructive) { confirmsDelete = true }
+                }
+
+                Section("Privacy") {
+                    LabeledContent("What is stored", value: "Entries and corrections")
+                    Text("Your entries are stored on our server. When you save, the text is sent to an AI service for correction.")
+                        .font(Theme.Fonts.meta)
+                        .foregroundStyle(Theme.Colors.secondaryText)
+                }
+
+                Section("Subscription") {
+                    LabeledContent("Plan", value: "Free")
+                }
+
+                Section("Interface language") {
+                    LabeledContent("Language", value: "English")
+                }
+
+                if services.mockBackend != nil {
+                    developerSection
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.Colors.background)
+            .tint(Theme.Colors.accent)
+            .navigationTitle("Settings")
+            .confirmationDialog(
+                "Delete your account?",
+                isPresented: $confirmsDelete,
+                titleVisibility: .visible
+            ) {
+                Button("Delete account", role: .destructive) {}
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This deletes all entries, corrections and your profile. It can't be undone.")
+            }
+        }
+        .task {
+            if let backend = services.mockBackend {
+                mockOptions = await backend.options
+            }
+        }
+        .onChange(of: mockOptions.simulateSaveFailure) { applyMockOptions() }
+        .onChange(of: mockOptions.simulateCorrectionUnavailable) { applyMockOptions() }
+    }
+
+    /// Switches for trying every screen state while running on mock data.
+    private var developerSection: some View {
+        Section {
+            Toggle("Simulate save failure", isOn: $mockOptions.simulateSaveFailure)
+            Toggle("Simulate correction unavailable", isOn: $mockOptions.simulateCorrectionUnavailable)
+        } header: {
+            Text("Developer (mock data)")
+        } footer: {
+            Text("Data is in memory and resets when the app restarts.")
+        }
+    }
+
+    private func applyMockOptions() {
+        guard let backend = services.mockBackend else { return }
+        let options = mockOptions
+        Task { await backend.setOptions(options) }
+    }
+}
+
+#Preview {
+    SettingsView()
+}

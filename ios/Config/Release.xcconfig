@@ -1,0 +1,3 @@
+// Release configuration. Override Supabase values for this environment below.
+#include "Shared.xcconfig"
+#include? "Release.local.xcconfig"

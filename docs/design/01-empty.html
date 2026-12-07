@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Tagebuch - Today</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..700;1,300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#fbf9f4",
+            "on-error-container": "#752121",
+            "tertiary-dim": "#60521b",
+            "on-tertiary-fixed": "#4f420b",
+            "surface-container": "#efeee6",
+            "secondary-fixed": "#d8e4f0",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#797c73",
+            "surface-variant": "#e2e3d9",
+            "tertiary": "#6d5e26",
+            "primary-dim": "#225681",
+            "surface-dim": "#d9dbcf",
+            "on-secondary-container": "#48535d",
+            "primary-container": "#cfe5ff",
+            "on-primary": "#f5f8ff",
+            "on-secondary-fixed": "#36414a",
+            "secondary-dim": "#49545e",
+            "on-primary-fixed": "#01426d",
+            "on-tertiary-fixed-variant": "#6d5e26",
+            "surface-container-high": "#e8e9e0",
+            "primary": "#30628e",
+            "on-surface-variant": "#5e6058",
+            "on-error": "#fff7f6",
+            "secondary-container": "#d8e4f0",
+            "on-tertiary": "#fff8ed",
+            "tertiary-fixed-dim": "#eed994",
+            "primary-fixed": "#cfe5ff",
+            "inverse-surface": "#0e0e0c",
+            "inverse-on-surface": "#9e9d99",
+            "error-container": "#fe8983",
+            "error-dim": "#4e0309",
+            "error": "#9f403d",
+            "inverse-primary": "#9ccbfd",
+            "surface": "#fbf9f4",
+            "surface-bright": "#fbf9f4",
+            "primary-fixed-dim": "#b5d8ff",
+            "on-background": "#31332c",
+            "surface-container-low": "#f5f4ed",
+            "on-primary-container": "#215580",
+            "outline-variant": "#b1b3a9",
+            "on-primary-fixed-variant": "#2d5f8b",
+            "on-secondary": "#f5f9ff",
+            "tertiary-container": "#fce7a1",
+            "tertiary-fixed": "#fce7a1",
+            "secondary-fixed-dim": "#cad6e1",
+            "on-tertiary-container": "#62541d",
+            "secondary": "#55606a",
+            "surface-tint": "#30628e",
+            "on-secondary-fixed-variant": "#525d67",
+            "surface-container-highest": "#e2e3d9",
+            "on-surface": "#31332c"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["\"Source Sans 3\"", "sans-serif"],
+            display: ["\"Source Sans 3\"", "sans-serif"],
+            body: ["\"Source Sans 3\"", "sans-serif"],
+            label: ["\"Source Sans 3\"", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    textarea:focus {
+      outline: none;
+      box-shadow: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#FBF9F4] text-[#2F3A46] font-body antialiased min-h-screen flex justify-center items-center select-none">
+<!-- Mobile iOS Frame Wrapper -->
+<div class="w-full max-w-[393px] h-[852px] bg-[#FBF9F4] flex flex-col justify-between relative overflow-hidden shadow-sm">
+<!-- iOS Status Bar -->
+<header class="pt-3 px-7 flex justify-between items-center z-10 select-none">
+<span class="text-sm font-semibold tracking-tight text-[#2F3A46]">9:41</span>
+<div class="flex items-center space-x-1.5 text-[#2F3A46]">
+<span class="material-symbols-outlined text-[17px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[17px]">wifi</span>
+<span class="material-symbols-outlined text-[19px]">battery_full</span>
+</div>
+</header>
+<!-- Main Container Strictly Top to Bottom -->
+<main class="flex-1 flex flex-col px-5 pt-3 pb-3 overflow-hidden">
+<!-- 1. Header: Date and streak count -->
+<section class="flex items-center justify-between py-2">
+<h1 class="text-xl font-semibold tracking-tight text-[#2F3A46]">
+          Tuesday, November 4
+        </h1>
+<div class="flex items-center space-x-1 text-[#5B6670] text-sm font-normal">
+<span class="material-symbols-outlined text-base">eco</span>
+<span>7 days</span>
+</div>
+</section>
+<!-- 2. Large Journal Card -->
+<section class="mt-3 flex-1 flex flex-col bg-[#F0EDE5] rounded-2xl p-4.5">
+<textarea class="w-full h-full bg-transparent border-0 resize-none text-[18px] leading-[1.6] text-[#2F3A46] placeholder-[#5B6670] p-0 focus:ring-0 focus:outline-none" id="journal-input" lang="de" placeholder="Wie war dein Tag?"></textarea>
+</section>
+<!-- 3. Metadata Row -->
+<section class="flex items-center justify-between py-2.5 px-1 text-xs text-[#5B6670]">
+<div class="flex items-center space-x-1">
+<span class="material-symbols-outlined text-sm">keyboard</span>
+<span class="font-normal">Typed</span>
+</div>
+<div class="font-normal" id="word-count">
+          0 words
+        </div>
+</section>
+<!-- 4. Action Buttons -->
+<section class="flex flex-col space-y-2.5 pt-1">
+<!-- Dictate button -->
+<button class="w-full h-11 flex items-center justify-center space-x-2 bg-[#F0EDE5] text-[#2F3A46] rounded-xl text-base font-normal active:opacity-75 transition-opacity" type="button">
+<span class="material-symbols-outlined text-lg text-[#5B6670]">mic</span>
+<span>Dictate</span>
+</button>
+<!-- Save button (disabled state for empty entry) -->
+<button class="w-full h-11 flex items-center justify-center bg-[#3F6F9C] text-[#ffffff] rounded-xl text-base font-medium opacity-40 cursor-not-allowed transition-opacity" disabled="" type="button">
+          Save
+        </button>
+</section>
+</main>
+<!-- 5. Bottom Navigation Bar -->
+<nav class="bg-[#F0EDE5] px-4 pt-2.5 pb-2 flex justify-around items-center">
+<!-- Today Tab (Active) -->
+<a class="flex flex-col items-center justify-center text-[#3F6F9C] py-1 px-3" href="#">
+<span class="material-symbols-outlined text-[22px]">edit</span>
+<span class="text-xs font-medium mt-0.5">Today</span>
+</a>
+<!-- Calendar Tab -->
+<a class="flex flex-col items-center justify-center text-[#5B6670] py-1 px-3 active:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[22px]">calendar_today</span>
+<span class="text-xs font-normal mt-0.5">Calendar</span>
+</a>
+<!-- Trends Tab -->
+<a class="flex flex-col items-center justify-center text-[#5B6670] py-1 px-3 active:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[22px]">insights</span>
+<span class="text-xs font-normal mt-0.5">Trends</span>
+</a>
+<!-- Settings Tab -->
+<a class="flex flex-col items-center justify-center text-[#5B6670] py-1 px-3 active:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="text-xs font-normal mt-0.5">Settings</span>
+</a>
+</nav>
+<!-- iOS Home Indicator -->
+<footer class="w-full bg-[#F0EDE5] pb-2 flex justify-center items-center">
+<div class="w-32 h-1 bg-[#2F3A46] opacity-25 rounded-full"></div>
+</footer>
+</div>
+</body></html>

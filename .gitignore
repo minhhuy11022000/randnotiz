@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Xcode
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+ios/Config/*.local.xcconfig
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Supabase
+.env
+.env.*
+backend/supabase/.temp/
+backend/supabase/.branches/
+
+# Node / Deno (Edge Functions, evals)
+node_modules/

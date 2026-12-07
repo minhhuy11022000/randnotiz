@@ -1,0 +1,17 @@
+import Foundation
+
+/// Entries for the signed-in user (plan section 5.1).
+/// Writes go to the server first. If a write fails, the caller keeps the text on screen.
+protocol EntryRepository: Sendable {
+    func fetchToday() async throws -> Entry?
+    /// Creates or replaces today's entry. There is one entry per day.
+    func save(text: String, inputMethod: InputMethod) async throws -> Entry
+    func fetchRecent(limit: Int) async throws -> [Entry]
+    /// Entries whose `entryDate` falls in `interval`, oldest first.
+    func fetchEntries(in interval: DateInterval) async throws -> [Entry]
+}
+
+/// Error events for the signed-in user (plan section 6).
+protocol ErrorEventRepository: Sendable {
+    func fetchEvents(since date: Date) async throws -> [ErrorEvent]
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Tagebuch - Journal Entry</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#48535d",
+            "error-dim": "#4e0309",
+            "on-secondary-fixed": "#36414a",
+            "secondary-fixed-dim": "#cad6e1",
+            "surface-bright": "#fbf9f4",
+            "primary-container": "#cfe5ff",
+            "primary-fixed-dim": "#b5d8ff",
+            "surface-tint": "#30628e",
+            "on-tertiary-container": "#62541d",
+            "on-surface-variant": "#5e6058",
+            "error-container": "#fe8983",
+            "on-primary-fixed": "#01426d",
+            "tertiary-fixed-dim": "#eed994",
+            "on-surface": "#31332c",
+            "secondary-container": "#d8e4f0",
+            "on-primary-container": "#215580",
+            "on-primary": "#f5f8ff",
+            "error": "#9f403d",
+            "background": "#fbf9f4",
+            "surface": "#fbf9f4",
+            "secondary": "#55606a",
+            "surface-container-high": "#e8e9e0",
+            "on-secondary": "#f5f9ff",
+            "inverse-on-surface": "#9e9d99",
+            "surface-container": "#efeee6",
+            "tertiary": "#6d5e26",
+            "on-tertiary": "#fff8ed",
+            "secondary-dim": "#49545e",
+            "on-error-container": "#752121",
+            "on-tertiary-fixed": "#4f420b",
+            "inverse-surface": "#0e0e0c",
+            "on-tertiary-fixed-variant": "#6d5e26",
+            "primary-dim": "#225681",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#fce7a1",
+            "outline-variant": "#b1b3a9",
+            "surface-container-highest": "#e2e3d9",
+            "tertiary-dim": "#60521b",
+            "primary": "#30628e",
+            "inverse-primary": "#9ccbfd",
+            "on-secondary-fixed-variant": "#525d67",
+            "surface-dim": "#d9dbcf",
+            "primary-fixed": "#cfe5ff",
+            "on-background": "#31332c",
+            "outline": "#797c73",
+            "on-error": "#fff7f6",
+            "surface-variant": "#e2e3d9",
+            "secondary-fixed": "#d8e4f0",
+            "on-primary-fixed-variant": "#2d5f8b",
+            "surface-container-low": "#f5f4ed",
+            "tertiary-fixed": "#fce7a1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["\"Source Sans 3\"", "sans-serif"],
+            "display": ["\"Source Sans 3\"", "sans-serif"],
+            "body": ["\"Source Sans 3\"", "sans-serif"],
+            "label": ["\"Source Sans 3\"", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 1.125rem;
+      line-height: 1;
+    }
+    @keyframes cursor-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .blinking-cursor {
+      animation: cursor-blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-dim flex justify-center items-center min-h-screen p-0 sm:p-4 font-body antialiased selection:bg-tertiary-container selection:text-on-surface">
+<!-- Mobile Device Canvas (390px fixed container for accurate iOS simulation) -->
+<div class="w-full max-w-[390px] h-[844px] bg-background flex flex-col justify-between overflow-hidden shadow-2xl relative select-none sm:rounded-[44px] sm:ring-8 sm:ring-on-surface/10">
+<!-- 1. iOS Status Bar -->
+<header class="w-full h-11 pt-3 px-7 flex justify-between items-center z-30 shrink-0">
+<span class="text-sm font-semibold tracking-tight text-on-surface font-headline">9:41</span>
+<div class="flex items-center space-x-1.5 text-on-surface">
+<!-- Cellular -->
+<span class="material-symbols-outlined text-[17px] leading-none" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<!-- WiFi -->
+<span class="material-symbols-outlined text-[17px] leading-none" data-icon="wifi">wifi</span>
+<!-- Battery -->
+<span class="material-symbols-outlined text-[20px] leading-none" data-icon="battery_full">battery_full</span>
+</div>
+</header>
+<!-- Upper Section: Journal Header, Writing Area, and Metadata -->
+<div class="px-5 pt-3 flex-1 flex flex-col justify-start">
+<!-- 2. Header (Date + Quiet Streak Count ONLY) -->
+<div class="flex justify-between items-center mb-4">
+<h1 class="text-xl font-bold tracking-tight text-on-surface font-headline">
+          Tuesday, November 4
+        </h1>
+<div class="flex items-center space-x-1 px-2.5 py-1 bg-surface-container rounded-xl text-secondary">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="eco">eco</span>
+<span class="text-xs font-medium tracking-wide">7 days</span>
+</div>
+</div>
+<!-- 3. Large Text Area Card (In-Typing State) -->
+<div class="w-full bg-surface-container rounded-2xl p-5 border border-primary/40 ring-1 ring-primary/20 flex flex-col transition-all min-h-[190px]">
+<div class="text-on-surface text-base leading-relaxed tracking-normal font-normal break-words" lang="de">
+          Heute war ich im Park und habe einen langen Spaziergang gemacht. Das Wetter war<span class="inline-block w-0.5 h-[1.15rem] bg-primary align-middle ml-0.5 blinking-cursor rounded-full"></span>
+</div>
+</div>
+<!-- 4. Metadata Row -->
+<div class="flex justify-between items-center mt-2.5 px-1">
+<div class="flex items-center space-x-1 text-secondary">
+<span class="material-symbols-outlined text-sm leading-none" data-icon="keyboard">keyboard</span>
+<span class="text-xs font-normal">Typed</span>
+</div>
+<div class="text-secondary text-xs font-normal">
+          14 words
+        </div>
+</div>
+</div>
+<!-- 5. Action Buttons (Directly Docked Above Keyboard) -->
+<div class="px-5 pb-3 pt-2 grid grid-cols-2 gap-3 shrink-0">
+<!-- Secondary Action: Dictate -->
+<button class="h-11 px-4 bg-surface-container-high active:bg-surface-variant text-on-surface rounded-xl flex items-center justify-center space-x-2 transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-base leading-none text-secondary" data-icon="mic">mic</span>
+<span class="text-sm font-semibold tracking-normal">Dictate</span>
+</button>
+<!-- Primary Action: Save (Single filled primary accent button) -->
+<button class="h-11 px-4 bg-primary active:bg-primary-dim text-on-primary rounded-xl flex items-center justify-center space-x-1.5 shadow-none transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-base leading-none text-on-primary" data-icon="check">check</span>
+<span class="text-sm font-semibold tracking-normal text-on-primary">Save</span>
+</button>
+</div>
+<!-- 6. iOS Software Keyboard (German QWERTZ Layout) -->
+<div class="w-full bg-surface-container-high px-1.5 pt-2.5 pb-2 shrink-0 select-none">
+<!-- Row 1: q w e r t z u i o p ü -->
+<div class="flex justify-center space-x-1 mb-2.5">
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">q</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">w</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">e</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">r</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">t</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">z</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">u</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">i</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">o</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">p</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">ü</div>
+</div>
+<!-- Row 2: a s d f g h j k l ö ä -->
+<div class="flex justify-center space-x-1 mb-2.5">
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">a</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">s</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">d</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">f</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">g</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">h</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">j</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">k</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">l</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">ö</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">ä</div>
+</div>
+<!-- Row 3: Shift y x c v b n m Backspace -->
+<div class="flex justify-between space-x-1 mb-2.5 px-0.5">
+<div class="w-[42px] h-[42px] bg-surface-variant rounded-[6px] shadow-sm flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[19px]" data-icon="north">north</span>
+</div>
+<div class="flex-1 flex justify-center space-x-1">
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">y</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">x</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">c</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">v</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">b</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">n</div>
+<div class="flex-1 h-[42px] max-w-[32px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-[19px] font-normal">m</div>
+</div>
+<div class="w-[42px] h-[42px] bg-surface-variant rounded-[6px] shadow-sm flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]" data-icon="backspace">backspace</span>
+</div>
+</div>
+<!-- Row 4: 123 Globe Leerzeichen Return -->
+<div class="flex justify-between space-x-1.5 px-0.5">
+<div class="w-[42px] h-[42px] bg-surface-variant rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-sm font-medium">123</div>
+<div class="w-[38px] h-[42px] bg-surface-variant rounded-[6px] shadow-sm flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]" data-icon="language">language</span>
+</div>
+<div class="flex-1 h-[42px] bg-surface rounded-[6px] shadow-sm flex items-center justify-center text-secondary text-sm font-normal tracking-wide">
+          Leerzeichen
+        </div>
+<div class="w-[84px] h-[42px] bg-surface-variant rounded-[6px] shadow-sm flex items-center justify-center text-on-surface text-sm font-medium">
+          Fertig
+        </div>
+</div>
+<!-- iOS Home Indicator -->
+<div class="w-full flex justify-center pt-3 pb-1">
+<div class="w-32 h-1 bg-on-surface/30 rounded-full"></div>
+</div>
+</div>
+</div>
+</body></html>
