@@ -1,4 +1,4 @@
--- Tagebuch: initial schema (development plan section 4.1).
+-- Randnotiz: initial schema (development plan section 4.1).
 -- Migrations are append-only. Never edit this file after it has run on a shared environment.
 
 create table public.entries (
