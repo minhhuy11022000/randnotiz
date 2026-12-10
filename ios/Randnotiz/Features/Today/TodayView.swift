@@ -70,7 +70,7 @@ private struct TodayContent: View {
 
     private var editorCard: some View {
         ZStack(alignment: .topLeading) {
-            RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
+            RoundedRectangle(cornerRadius: Theme.Radius.input, style: .continuous)
                 .fill(Theme.Colors.surface)
 
             if model.phase == .loading {
@@ -84,8 +84,8 @@ private struct TodayContent: View {
                 }
             } else {
                 if model.text.isEmpty {
-                    diaryText(Text("Wie war dein Tag?"))
-                        .foregroundStyle(Theme.Colors.secondaryText)
+                    // Pass the colour in: a foregroundStyle applied outside diaryText would lose to the one inside.
+                    diaryText(Text("Wie war dein Tag?"), color: Theme.Colors.secondaryText)
                         .padding(Theme.Spacing.card)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
@@ -198,11 +198,11 @@ private struct TodayContent: View {
         return false
     }
 
-    private func diaryText(_ text: Text) -> some View {
+    private func diaryText(_ text: Text, color: Color = Theme.Colors.primaryText) -> some View {
         text
             .font(Theme.Fonts.diary)
             .lineSpacing(Theme.diaryLineSpacing)
-            .foregroundStyle(Theme.Colors.primaryText)
+            .foregroundStyle(color)
     }
 }
 

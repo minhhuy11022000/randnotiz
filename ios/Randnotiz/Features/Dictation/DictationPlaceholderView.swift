@@ -16,7 +16,7 @@ struct DictationPlaceholderView: View {
                     .font(Theme.Fonts.sectionTitle)
                     .foregroundStyle(Theme.Colors.primaryText)
                 Text("For now, type your entry. Even one sentence counts.")
-                    .font(Theme.Fonts.diary)
+                    .font(Theme.Fonts.body)
                     .foregroundStyle(Theme.Colors.secondaryText)
                     .multilineTextAlignment(.center)
             }

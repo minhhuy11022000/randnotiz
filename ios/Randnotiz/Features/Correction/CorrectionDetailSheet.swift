@@ -10,7 +10,7 @@ struct CorrectionDetailSheet: View {
             VStack(alignment: .leading, spacing: 6) {
                 CategoryTag(category: correction.category)
                 Text(correction.ruleID)
-                    .font(Theme.Fonts.meta.monospaced())
+                    .font(Theme.Fonts.code)
                     .foregroundStyle(Theme.Colors.secondaryText)
             }
 
@@ -43,8 +43,8 @@ struct CorrectionDetailSheet: View {
                 .font(Theme.Fonts.caption)
                 .foregroundStyle(Theme.Colors.secondaryText)
             Text(text)
-                .font(Theme.Fonts.diary.weight(highlighted ? .medium : .regular))
-                .foregroundStyle(Theme.Colors.primaryText)
+                .font(Theme.Fonts.sans(18, highlighted ? .medium : .regular, relativeTo: .body))
+                .foregroundStyle(highlighted ? Theme.Colors.onHighlight : Theme.Colors.primaryText)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .topLeading)
