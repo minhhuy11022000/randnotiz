@@ -91,7 +91,7 @@ private struct CorrectionRow: View {
                         .foregroundStyle(Theme.Colors.secondaryText)
                         .accessibilityLabel(Text("becomes"))
                     Text(correction.corrected)
-                        .fontWeight(.medium)
+                        .font(Theme.Fonts.sans(18, .medium, relativeTo: .body))
                         .foregroundStyle(Theme.Colors.primaryText)
                 }
                 .font(Theme.Fonts.diary)

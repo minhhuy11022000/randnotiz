@@ -57,7 +57,7 @@ struct CalendarView: View {
     private var monthHeader: some View {
         HStack {
             Text(month, format: .dateTime.month(.wide).year())
-                .font(Theme.Fonts.sectionTitle)
+                .font(Theme.Fonts.headline)
                 .foregroundStyle(Theme.Colors.primaryText)
             Spacer()
             Button("Previous month", systemImage: "chevron.left") { shiftMonth(by: -1) }
@@ -164,7 +164,7 @@ private struct DayCell: View {
     var body: some View {
         VStack(spacing: 4) {
             Text("\(number)")
-                .font(Theme.Fonts.diary.weight(isToday ? .semibold : .regular))
+                .font(Theme.Fonts.sans(16, isToday ? .semibold : .regular, relativeTo: .body))
                 .foregroundStyle(hasEntry || isToday ? Theme.Colors.primaryText : Theme.Colors.secondaryText)
             Circle()
                 .fill(hasEntry ? Theme.Colors.accent : .clear)

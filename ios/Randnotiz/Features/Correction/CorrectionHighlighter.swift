@@ -10,7 +10,7 @@ enum CorrectionHighlighter {
         for correction in result.corrections {
             guard let range = attributed[searchStart...].range(of: correction.corrected) else { continue }
             attributed[range].backgroundColor = Theme.Colors.highlight
-            attributed[range].foregroundColor = Theme.Colors.primaryText
+            attributed[range].foregroundColor = Theme.Colors.onHighlight
             searchStart = range.upperBound
         }
         return attributed

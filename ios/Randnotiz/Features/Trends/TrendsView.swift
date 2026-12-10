@@ -30,7 +30,7 @@ struct TrendsView: View {
                         chartCard
                         recurringCard
                         Toggle("Include voice punctuation", isOn: $includeVoicePunctuation)
-                            .font(Theme.Fonts.diary)
+                            .font(Theme.Fonts.body)
                             .foregroundStyle(Theme.Colors.primaryText)
                             .tint(Theme.Colors.accent)
                         Button("Export flashcards", systemImage: "rectangle.stack") {}
@@ -127,7 +127,7 @@ struct TrendsView: View {
                         HStack(alignment: .firstTextBaseline) {
                             CategoryTag(category: error.category)
                             Text(error.ruleID)
-                                .font(Theme.Fonts.meta.monospaced())
+                                .font(Theme.Fonts.code)
                                 .foregroundStyle(Theme.Colors.secondaryText)
                                 .lineLimit(1)
                             Spacer()

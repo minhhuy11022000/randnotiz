@@ -25,7 +25,7 @@ struct StreakBadge: View {
         } icon: {
             Image(systemName: "leaf")
         }
-        .font(Theme.Fonts.meta.weight(.medium))
+        .font(Theme.Fonts.sans(14, .medium, relativeTo: .footnote))
         .foregroundStyle(Theme.Colors.secondaryText)
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
@@ -49,7 +49,7 @@ struct CategoryTag: View {
     var body: some View {
         Text(category.displayName)
             .font(Theme.Fonts.caption)
-            .foregroundStyle(Theme.Colors.primaryText)
+            .foregroundStyle(Theme.Colors.onHighlight)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .background(
@@ -70,7 +70,7 @@ struct GentleMessage: View {
                 .font(.title2)
                 .foregroundStyle(Theme.Colors.accent)
             Text(message)
-                .font(Theme.Fonts.diary)
+                .font(Theme.Fonts.body)
                 .foregroundStyle(Theme.Colors.secondaryText)
                 .multilineTextAlignment(.center)
         }
