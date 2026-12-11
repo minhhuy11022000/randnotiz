@@ -4,6 +4,23 @@
 <dict>
 	<!-- Keys Xcode cannot generate from INFOPLIST_KEY_* build settings.
 	     Xcode merges this file with the generated Info.plist. -->
+	<!-- Filled from ios/Config/*.xcconfig, which include the untracked *.local.xcconfig. -->
+	<key>SUPABASE_URL</key>
+	<string>$(SUPABASE_URL)</string>
+	<key>SUPABASE_ANON_KEY</key>
+	<string>$(SUPABASE_ANON_KEY)</string>
+	<!-- Magic link sign-in redirects to randnotiz://auth-callback. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>randnotiz</string>
+			</array>
+		</dict>
+	</array>
 	<key>UIAppFonts</key>
 	<array>
 		<string>SourceSerif4-Semibold.ttf</string>

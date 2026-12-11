@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// F1. Settings. Values are local placeholders until Supabase profiles land in Phase 1.
+/// F1. Settings. Reminder, dictation and plan values are local placeholders until
+/// Supabase profiles are wired up.
 struct SettingsView: View {
     @Environment(\.services) private var services
+    @Environment(\.auth) private var auth
 
     @State private var remindersOn = false
     @State private var reminderTime = Calendar.current.date(from: DateComponents(hour: 20)) ?? .now
@@ -30,9 +32,16 @@ struct SettingsView: View {
                 }
 
                 Section("Account") {
-                    LabeledContent("Email", value: MockData.email)
-                    Button("Sign out") {}
-                        .disabled(true)
+                    if let auth {
+                        LabeledContent("Email", value: auth.email ?? "—")
+                        Button("Sign out") {
+                            Task { await auth.signOut() }
+                        }
+                    } else {
+                        LabeledContent("Email", value: MockData.email)
+                        Button("Sign out") {}
+                            .disabled(true)
+                    }
                     Button("Delete account", role: .destructive) { confirmsDelete = true }
                 }
 
