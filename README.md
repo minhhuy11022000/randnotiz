@@ -56,4 +56,6 @@ In the Supabase dashboard:
 2. Authentication → Sign In / Providers: enable Email.
 3. Authentication → URL Configuration: add `randnotiz://auth-callback` to Redirect URLs.
 
+After every new migration, run the RLS tests in `backend/supabase/tests/rls_test.sql` (paste into the SQL Editor, or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/supabase/tests/rls_test.sql`). They run in a transaction that rolls back, so nothing is saved. A failure stops with an error starting with "RLS test failed:".
+
 To sign in on the simulator, open the magic link email on your Mac, copy the link, and run `xcrun simctl openurl booted "<link>"`.
