@@ -61,6 +61,9 @@
     "Category" : {
 
     },
+    "Check your inbox" : {
+
+    },
     "Checking your entry" : {
 
     },
@@ -178,6 +181,9 @@
     "See corrections" : {
 
     },
+    "Send link" : {
+
+    },
     "Settings" : {
 
     },
@@ -199,7 +205,13 @@
     "Subscription" : {
 
     },
+    "That doesn't look like an email address yet." : {
+
+    },
     "This deletes all entries, corrections and your profile. It can't be undone." : {
+
+    },
+    "This link has expired or was already used. Send a new one." : {
 
     },
     "Time" : {
@@ -226,10 +238,19 @@
     "Typed" : {
 
     },
+    "Use a different email" : {
+
+    },
     "Version" : {
 
     },
     "Voice" : {
+
+    },
+    "We sent a link to %@. Open it on this iPhone to sign in." : {
+
+    },
+    "We'll email you a sign-in link. Open it on this iPhone. No password needed." : {
 
     },
     "Week" : {
@@ -241,10 +262,16 @@
     "Wie war dein Tag?" : {
 
     },
+    "Write one entry a day in German. Get gentle corrections in the margin." : {
+
+    },
     "Write today to start a new streak." : {
 
     },
     "You wrote" : {
+
+    },
+    "you@example.com" : {
 
     },
     "Your entries are stored on our server. When you save, the text is sent to an AI service for correction." : {
