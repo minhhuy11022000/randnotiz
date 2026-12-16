@@ -52,7 +52,7 @@ Write the URL with `$()` as shown: in xcconfig files `//` starts a comment. Neve
 
 In the Supabase dashboard:
 
-1. Run `backend/supabase/migrations/0001_init.sql` (SQL Editor, or `supabase db push`).
+1. Run the migrations in `backend/supabase/migrations/` in order (SQL Editor, or `supabase db push`). `0002` creates a `profiles` row for every new user and backfills existing users.
 2. Authentication → Sign In / Providers: enable Email.
 3. Authentication → URL Configuration: add `randnotiz://auth-callback` to Redirect URLs.
 
