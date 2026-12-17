@@ -48,5 +48,5 @@ struct SupabaseConfig: Equatable, Sendable {
 }
 
 extension Logger {
-    static let supabase = Logger(subsystem: "dev.dylandang.randnotiz", category: "supabase")
+    static let supabase = Logger(subsystem: "vn.dylan.randnotiz", category: "supabase")
 }
