@@ -9,3 +9,7 @@
 
 SUPABASE_URL =
 SUPABASE_ANON_KEY =
+
+// Full privacy policy, linked from the privacy notice (A3). Hidden while empty.
+// Must be set before release.
+PRIVACY_POLICY_URL =

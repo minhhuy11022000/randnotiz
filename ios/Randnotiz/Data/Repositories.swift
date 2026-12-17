@@ -15,3 +15,11 @@ protocol EntryRepository: Sendable {
 protocol ErrorEventRepository: Sendable {
     func fetchEvents(since date: Date) async throws -> [ErrorEvent]
 }
+
+/// The signed-in user's row in `profiles` (plan section 4.4).
+protocol ProfileRepository: Sendable {
+    /// When the user accepted the privacy notice (A3), or `nil` if they have not yet.
+    func privacyAcceptedAt() async throws -> Date?
+    /// Records that the user accepted the privacy notice, with the current time.
+    func acceptPrivacyNotice() async throws
+}

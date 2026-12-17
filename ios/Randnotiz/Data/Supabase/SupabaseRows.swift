@@ -168,3 +168,32 @@ struct ErrorEventRow: Decodable, Sendable {
         )
     }
 }
+
+/// The privacy column of `public.profiles`.
+struct ProfilePrivacyRow: Decodable, Sendable {
+    let privacyAcceptedAt: String?
+
+    enum CodingKeys: String, CodingKey {
+        case privacyAcceptedAt = "privacy_accepted_at"
+    }
+
+    func acceptedAt() throws -> Date? {
+        guard let privacyAcceptedAt else { return nil }
+        guard let date = PostgresDates.timestamp(from: privacyAcceptedAt) else {
+            throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Invalid privacy_accepted_at in profiles row"))
+        }
+        return date
+    }
+}
+
+/// The body of the upsert that records privacy notice acceptance. Only these two
+/// columns are sent, so on conflict the other profile columns keep their values.
+struct ProfilePrivacyUpsert: Encodable, Sendable {
+    let userID: UUID
+    let privacyAcceptedAt: String
+
+    enum CodingKeys: String, CodingKey {
+        case userID = "user_id"
+        case privacyAcceptedAt = "privacy_accepted_at"
+    }
+}

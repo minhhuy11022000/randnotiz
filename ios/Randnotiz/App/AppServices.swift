@@ -7,6 +7,7 @@ struct AppServices: Sendable {
     let entries: any EntryRepository
     let errorEvents: any ErrorEventRepository
     let corrections: any CorrectionService
+    let profiles: any ProfileRepository
     /// Set only when running on mock data, for the developer switches in Settings.
     let mockBackend: MockBackend?
 
@@ -16,13 +17,13 @@ struct AppServices: Sendable {
     static func supabase(client: SupabaseClient) -> AppServices {
         let backend = SupabaseBackend(client: client)
         let corrector = MockBackend(seeded: false)
-        return AppServices(entries: backend, errorEvents: backend, corrections: corrector, mockBackend: nil)
+        return AppServices(entries: backend, errorEvents: backend, corrections: corrector, profiles: backend, mockBackend: nil)
     }
 
     /// In-memory mock data. Used when no Supabase project is configured, and in previews and tests.
     static func mock(options: MockBackend.Options = .init(), seeded: Bool = true) -> AppServices {
         let backend = MockBackend(options: options, seeded: seeded)
-        return AppServices(entries: backend, errorEvents: backend, corrections: backend, mockBackend: backend)
+        return AppServices(entries: backend, errorEvents: backend, corrections: backend, profiles: backend, mockBackend: backend)
     }
 
     /// Fast, seeded mock for SwiftUI previews.

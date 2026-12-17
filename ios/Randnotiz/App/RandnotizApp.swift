@@ -36,9 +36,11 @@ struct RandnotizApp: App {
     }
 }
 
-/// Shows sign-in until there is a session, then the app.
+/// Shows sign-in until there is a session, then the privacy notice until it is
+/// accepted, then the app. The mock build has no account, so it skips both.
 private struct AuthGate: View {
     let auth: AuthModel
+    @Environment(\.services) private var services
 
     var body: some View {
         switch auth.state {
@@ -48,8 +50,15 @@ private struct AuthGate: View {
                 .background(Theme.Colors.background)
         case .signedOut:
             SignInView(auth: auth)
-        case .signedIn:
-            RootTabView()
+        case .signedIn(let userID, _):
+            PrivacyGate(profiles: services.profiles, onSignOut: signOut) {
+                RootTabView()
+            }
+            .id(userID)
         }
+    }
+
+    private func signOut() {
+        Task { await auth.signOut() }
     }
 }

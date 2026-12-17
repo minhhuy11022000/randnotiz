@@ -9,6 +9,8 @@
 	<string>$(SUPABASE_URL)</string>
 	<key>SUPABASE_ANON_KEY</key>
 	<string>$(SUPABASE_ANON_KEY)</string>
+	<key>PRIVACY_POLICY_URL</key>
+	<string>$(PRIVACY_POLICY_URL)</string>
 	<!-- Magic link sign-in redirects to randnotiz://auth-callback. -->
 	<key>CFBundleURLTypes</key>
 	<array>

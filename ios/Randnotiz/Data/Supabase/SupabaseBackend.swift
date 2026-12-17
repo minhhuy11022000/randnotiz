@@ -2,10 +2,10 @@ import Foundation
 import OSLog
 import Supabase
 
-/// Entries and error events from Supabase, for the signed-in user.
+/// Entries, error events and the profile from Supabase, for the signed-in user.
 /// Row level security limits every query to the user's own rows, so no
 /// `user_id` filter is needed when reading.
-struct SupabaseBackend: EntryRepository, ErrorEventRepository {
+struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository {
     let client: SupabaseClient
     var calendar: Calendar = .current
     var now: @Sendable () -> Date = { .now }
@@ -84,6 +84,35 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository {
                 .execute()
                 .value
             return try rows.map { try $0.event() }
+        }
+    }
+
+    // MARK: ProfileRepository
+
+    func privacyAcceptedAt() async throws -> Date? {
+        try await run("privacyAcceptedAt") {
+            let userID = try await client.auth.session.user.id
+            let rows: [ProfilePrivacyRow] = try await client.from("profiles")
+                .select("privacy_accepted_at")
+                .eq("user_id", value: userID)
+                .limit(1)
+                .execute()
+                .value
+            return try rows.first?.acceptedAt()
+        }
+    }
+
+    func acceptPrivacyNotice() async throws {
+        try await run("acceptPrivacyNotice") {
+            // Upsert rather than update: migration 0002 creates the profile at sign-up,
+            // but an account made before that migration ran may still have no row.
+            let row = ProfilePrivacyUpsert(
+                userID: try await client.auth.session.user.id,
+                privacyAcceptedAt: PostgresDates.timestampString(from: now())
+            )
+            try await client.from("profiles")
+                .upsert(row, onConflict: "user_id")
+                .execute()
         }
     }
 
