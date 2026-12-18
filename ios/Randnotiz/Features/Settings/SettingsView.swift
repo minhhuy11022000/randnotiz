@@ -11,10 +11,24 @@ struct SettingsView: View {
     @State private var dictationOn = true
     @State private var confirmsDelete = false
     @State private var mockOptions = MockBackend.Options()
+    @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .system
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Picker("Theme", selection: $appearance) {
+                        ForEach(AppearanceMode.allCases) { mode in
+                            Text(mode.title).tag(mode)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                } header: {
+                    Text("Appearance")
+                } footer: {
+                    Text("System follows your device's light or dark setting.")
+                }
+
                 Section {
                     Toggle("Daily reminder", isOn: $remindersOn)
                     if remindersOn {
