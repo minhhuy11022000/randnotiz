@@ -71,6 +71,8 @@ struct SupabaseRowTests {
         // Present and null, so a second save clears yesterday's correction instead of keeping it.
         #expect(object.keys.contains("corrected_text"))
         #expect(object["corrected_text"] is NSNull)
+        #expect(object.keys.contains("corrections"))
+        #expect(object["corrections"] is NSNull)
         #expect(object["entry_date"] as? String == "2026-12-10")
         #expect(object["id"] == nil)
     }
@@ -119,5 +121,61 @@ struct EmailCheckTests {
     @Test(arguments: ["", "abc", "a@b", "@b.de", "a@.de", "a@b.", "a b@c.de", "a@b@c.de"])
     func rejectsNonEmails(_ text: String) {
         #expect(!AuthModel.looksLikeEmail(text))
+    }
+}
+
+struct CorrectEntryFunctionTests {
+    static let corrected = """
+    {"status":"corrected","prompt_version":"v1",
+     "corrected_text":"Heute bin ich müde.",
+     "corrections":[{"category":"Wortstellung","rule_id":"wortstellung.v2","original":"Heute ich bin",
+                     "corrected":"Heute bin ich","explanation":"The verb comes second."}]}
+    """
+
+    @Test func correctedResponseBecomesACorrection() throws {
+        let outcome = CorrectEntryResponse.outcome(from: Data(Self.corrected.utf8))
+        guard case .corrected(let result) = outcome else {
+            Issue.record("Expected a correction, got \(outcome)")
+            return
+        }
+        #expect(result.correctedText == "Heute bin ich müde.")
+        #expect(result.corrections.map(\.ruleID) == ["wortstellung.v2"])
+        #expect(result.corrections.first?.category == .wortstellung)
+    }
+
+    @Test(arguments: [
+        #"{"status":"unavailable","reason":"invalid_response"}"#,
+        #"{"error":"unauthorized"}"#,
+        "not json",
+        // Claims success but the correction is invalid: the client checks again.
+        #"{"status":"corrected","corrected_text":"","corrections":[]}"#,
+        #"{"status":"corrected","corrected_text":"x","corrections":[{"category":"Tempus","rule_id":"a","original":"b","corrected":"c","explanation":"d"}]}"#,
+    ])
+    func everythingElseIsUnavailable(body: String) {
+        #expect(CorrectEntryResponse.outcome(from: Data(body.utf8)) == .unavailable)
+    }
+
+    @Test func requestBodyUsesSnakeCase() throws {
+        let id = try #require(UUID(uuidString: "7C9E6679-7425-40DE-944B-E07FC1F90AE7"))
+        let data = try JSONEncoder().encode(CorrectEntryRequest(entryID: id, language: "en"))
+        let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(object["entry_id"] as? String == "7C9E6679-7425-40DE-944B-E07FC1F90AE7")
+        #expect(object["language"] as? String == "en")
+    }
+
+    @Test func storedCorrectionIsReadFromTheEntryRow() throws {
+        let json = """
+        [{"corrected_text":"Heute bin ich müde.",
+          "corrections":[{"category":"Wortstellung","rule_id":"wortstellung.v2","original":"Heute ich bin",
+                          "corrected":"Heute bin ich","explanation":"The verb comes second."}]},
+         {"corrected_text":null,"corrections":null}]
+        """
+        let rows = try JSONDecoder().decode([EntryCorrectionRow].self, from: Data(json.utf8))
+        guard case .corrected(let result) = rows[0].outcome else {
+            Issue.record("Expected a stored correction")
+            return
+        }
+        #expect(result.corrections.count == 1)
+        #expect(rows[1].outcome == nil)
     }
 }

@@ -1,0 +1,8 @@
+# Supabase CLI settings. Only what differs from the CLI defaults is listed.
+project_id = "randnotiz"
+
+[functions.correct-entry]
+# The function checks the caller's token itself (auth.getUser), which works with
+# both legacy and new JWT signing keys. The gateway check is turned off so that
+# a project on the new keys does not reject valid users.
+verify_jwt = false

@@ -1,0 +1,235 @@
+// The correct-entry flow (development plan section 5.3), free of Deno and Supabase
+// globals so it can be tested with fakes. index.ts wires in the real store and model.
+
+import type { CallModel } from "../_shared/model-adapter.ts";
+import { ProviderError } from "../_shared/model-adapter.ts";
+import { correctionJSONSchema, type CorrectionResult, validateReply } from "./schema.ts";
+
+export const MAX_ATTEMPTS = 2; // the first call and one retry
+
+export type EntryRecord = {
+  id: string;
+  userId: string;
+  originalText: string;
+  inputMethod: "typed" | "voice";
+  /** Exactly as stored, so save_correction can detect a newer save. */
+  updatedAt: string;
+};
+
+export type PromptVersion = { id: string; systemPrompt: string };
+
+export type ErrorEventInput = {
+  category: string;
+  rule_id: string;
+  entry_error_count: number;
+  entry_word_count: number;
+  input_method: "typed" | "voice";
+  possible_stt_artifact: boolean;
+  transcript_edit_ratio: number | null;
+  prompt_version: string;
+};
+
+export type CallLog = {
+  userId: string;
+  entryId: string;
+  promptVersion: string;
+  provider: string;
+  model: string;
+  attempt: number;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  latencyMs: number;
+  validationResult: "valid" | "invalid_json" | "schema_mismatch" | "provider_error";
+  errorDetail: string | null;
+};
+
+export interface Store {
+  /** The user id of a valid access token, or null. */
+  userIdForToken(token: string): Promise<string | null>;
+  /** The entry, only if it belongs to the user. */
+  loadEntry(entryId: string, userId: string): Promise<EntryRecord | null>;
+  loadActivePrompt(): Promise<PromptVersion | null>;
+  /** Returns false when the entry changed since it was loaded. */
+  saveCorrection(args: {
+    entryId: string;
+    expectedUpdatedAt: string;
+    result: CorrectionResult;
+    events: ErrorEventInput[];
+  }): Promise<boolean>;
+  logCall(log: CallLog): Promise<void>;
+}
+
+export type Deps = {
+  store: Store;
+  callModel: CallModel;
+  provider: string;
+  model: string;
+  /** Milliseconds, for latency. */
+  now?: () => number;
+};
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export async function handleRequest(request: Request, deps: Deps): Promise<Response> {
+  if (request.method !== "POST") return json(405, { error: "method_not_allowed" });
+
+  // 1. Verify the caller.
+  const token = request.headers.get("Authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
+  const userId = token ? await deps.store.userIdForToken(token) : null;
+  if (!userId) return json(401, { error: "unauthorized" });
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return json(400, { error: "bad_request" });
+  }
+  const input = parseBody(body);
+  if (!input) return json(400, { error: "bad_request" });
+
+  const entry = await deps.store.loadEntry(input.entryId, userId);
+  if (!entry) return json(404, { error: "not_found" });
+
+  // 2. Load the active prompt.
+  const prompt = await deps.store.loadActivePrompt();
+  if (!prompt) {
+    console.error("correct-entry: no active prompt version");
+    return unavailable("no_prompt");
+  }
+
+  // 3 and 4. Call the model and validate, with one retry.
+  const result = await correctWithRetry(entry, prompt, input.language, deps);
+  if (!result) return unavailable("invalid_response"); // 5.
+
+  // 6. Store the correction and its error events.
+  const events = buildErrorEvents(entry, result, prompt.id, input.transcriptEditRatio);
+  const saved = await deps.store.saveCorrection({
+    entryId: entry.id,
+    expectedUpdatedAt: entry.updatedAt,
+    result,
+    events,
+  });
+  if (!saved) return unavailable("entry_changed");
+
+  // 7. Return it.
+  return json(200, {
+    status: "corrected",
+    corrected_text: result.corrected_text,
+    corrections: result.corrections,
+    prompt_version: prompt.id,
+  });
+}
+
+type Input = { entryId: string; language: "en" | "vi"; transcriptEditRatio: number | null };
+
+function parseBody(body: unknown): Input | null {
+  if (typeof body !== "object" || body === null) return null;
+  const { entry_id, language, transcript_edit_ratio } = body as Record<string, unknown>;
+  if (typeof entry_id !== "string" || !UUID.test(entry_id)) return null;
+  if (language !== undefined && language !== "en" && language !== "vi") return null;
+  const ratio = transcript_edit_ratio ?? null;
+  if (ratio !== null && (typeof ratio !== "number" || !Number.isFinite(ratio) || ratio < 0)) return null;
+  return { entryId: entry_id, language: language ?? "en", transcriptEditRatio: ratio };
+}
+
+async function correctWithRetry(
+  entry: EntryRecord,
+  prompt: PromptVersion,
+  language: "en" | "vi",
+  deps: Deps,
+): Promise<CorrectionResult | null> {
+  const now = deps.now ?? (() => performance.now());
+  const messages = [
+    {
+      role: "system" as const,
+      content: prompt.systemPrompt.replaceAll(
+        "{{explanation_language}}",
+        language === "vi" ? "Vietnamese" : "English",
+      ),
+    },
+    { role: "user" as const, content: entry.originalText },
+  ];
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const started = now();
+    let log: Omit<CallLog, "latencyMs">;
+    let result: CorrectionResult | null = null;
+    const base = {
+      userId: entry.userId,
+      entryId: entry.id,
+      promptVersion: prompt.id,
+      provider: deps.provider,
+      model: deps.model,
+      attempt,
+    };
+
+    try {
+      const reply = await deps.callModel(deps.provider, deps.model, messages, {
+        jsonSchema: { name: "correction_v1", schema: correctionJSONSchema },
+      });
+      const validation = validateReply(reply.content);
+      const tokens = { inputTokens: reply.inputTokens, outputTokens: reply.outputTokens };
+      if (validation.ok) {
+        result = validation.result;
+        log = { ...base, ...tokens, validationResult: "valid", errorDetail: null };
+      } else {
+        log = { ...base, ...tokens, validationResult: validation.reason, errorDetail: validation.detail };
+      }
+    } catch (error) {
+      // Only ProviderError messages are known to be free of entry text.
+      const detail = error instanceof ProviderError ? error.message : "unexpected error";
+      if (!(error instanceof ProviderError)) console.error("correct-entry: model call failed", error);
+      log = { ...base, inputTokens: null, outputTokens: null, validationResult: "provider_error", errorDetail: detail };
+    }
+
+    await safeLog(deps.store, { ...log, latencyMs: Math.round(now() - started) });
+    if (result) return result;
+  }
+  return null;
+}
+
+async function safeLog(store: Store, log: CallLog) {
+  try {
+    await store.logCall(log);
+  } catch (error) {
+    // A missing log row must not cost the user their correction.
+    console.error("correct-entry: could not write ai_call_logs", error);
+  }
+}
+
+export function buildErrorEvents(
+  entry: EntryRecord,
+  result: CorrectionResult,
+  promptVersion: string,
+  transcriptEditRatio: number | null,
+): ErrorEventInput[] {
+  const wordCount = countWords(entry.originalText);
+  const isVoice = entry.inputMethod === "voice";
+  return result.corrections.map((correction) => ({
+    category: correction.category,
+    rule_id: correction.rule_id,
+    entry_error_count: result.corrections.length,
+    entry_word_count: wordCount,
+    input_method: entry.inputMethod,
+    // Dictation adds or drops punctuation on its own, so those may not be the learner's mistakes.
+    possible_stt_artifact: isVoice && correction.rule_id.startsWith("zeichensetzung."),
+    transcript_edit_ratio: isVoice ? transcriptEditRatio : null,
+    prompt_version: promptVersion,
+  }));
+}
+
+/** Words as letters and digits, with inner apostrophes or hyphens. Close to the app's WordCounter. */
+export function countWords(text: string): number {
+  return text.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+}
+
+function unavailable(reason: string): Response {
+  return json(200, { status: "unavailable", reason });
+}
+
+function json(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+}

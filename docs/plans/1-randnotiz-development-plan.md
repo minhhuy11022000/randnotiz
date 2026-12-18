@@ -226,9 +226,9 @@ Output schema (version 1):
 ```
 
 Verify:
-- [ ] A valid response is stored and returned.
-- [ ] A malformed response is retried, then returns `unavailable`.
-- [ ] The Groq key is read from an Edge Function secret, not from the client.
+- [x] A valid response is stored and returned.
+- [x] A malformed response is retried, then returns `unavailable`.
+- [x] The Groq key is read from an Edge Function secret, not from the client.
 
 ### 5.4 Correction result screen
 

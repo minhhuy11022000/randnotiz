@@ -8,7 +8,7 @@ See `docs/plans/1-randnotiz-development-plan.md` for the plan and `docs/randnoti
 
 ```
 ios/        Xcode project (SwiftUI, iOS 17+)
-backend/    Supabase migrations (Edge Functions, RLS tests and prompts come in Phases 1–2)
+backend/    Supabase migrations, Edge Functions, RLS tests, correction prompts
 docs/       Requirements, screen spec, plan, designs
 ```
 
@@ -24,7 +24,7 @@ To run on a real iPhone, set your team under Signing & Capabilities.
 
 The app picks its backend at launch:
 
-- **Supabase**, when `SUPABASE_URL` and `SUPABASE_ANON_KEY` are set (see Configuration). You sign in with an email magic link, and entries and error events live in Supabase. Corrections still come from the mock corrector until the `correct-entry` Edge Function exists, so they are kept in memory only.
+- **Supabase**, when `SUPABASE_URL` and `SUPABASE_ANON_KEY` are set (see Configuration). You sign in with an email magic link, and entries and error events live in Supabase. Corrections come from the `correct-entry` Edge Function (see AI corrections).
 - **Mock data**, when those values are missing. No sign-in.
 
 ## Mock data
@@ -59,3 +59,44 @@ In the Supabase dashboard:
 After every new migration, run the RLS tests in `backend/supabase/tests/rls_test.sql` (paste into the SQL Editor, or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/supabase/tests/rls_test.sql`). They run in a transaction that rolls back, so nothing is saved. A failure stops with an error starting with "RLS test failed:".
 
 To sign in on the simulator, open the magic link email on your Mac, copy the link, and run `xcrun simctl openurl booted "<link>"`.
+
+## AI corrections
+
+`backend/supabase/functions/correct-entry/` is the Edge Function behind the correction screen. The app sends the entry id; the function:
+
+1. checks the caller's access token and that the entry is theirs,
+2. loads the active prompt from `prompt_versions` (canonical text in `backend/prompts/`),
+3. calls the model through `callModel(provider, model, messages)` in `functions/_shared/model-adapter.ts`,
+4. validates the JSON against schema version 1 and retries once,
+5. returns `{"status":"unavailable"}` if both attempts fail, and stores nothing,
+6. otherwise stores `corrected_text` and `corrections` on the entry and replaces its `error_events` in one transaction (`save_correction()`),
+7. writes one `ai_call_logs` row per model call: model, tokens, latency, validation result. Never entry text.
+
+Only the function writes `error_events`, `ai_call_logs` and corrections. The app cannot.
+
+### Deploy
+
+Needs the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started) and a Groq API key from console.groq.com. Run from `backend/`:
+
+```sh
+cd backend
+supabase login
+supabase link --project-ref <your-project-ref>
+supabase db push                                   # runs migration 0003
+supabase secrets set GROQ_API_KEY=<your-groq-key>
+supabase functions deploy correct-entry
+```
+
+Run migration 0003 before installing an app build from this version: the app now clears the `corrections` column on every save, and that column only exists after 0003.
+
+Optional secrets: `AI_MODEL` (default `openai/gpt-oss-120b`), `AI_PROVIDER` (default `groq`), and `GROQ_JSON_MODE=json_object` for a Groq model without strict structured outputs. The Groq key lives only in the function's secrets, never in the app or the repo.
+
+### Tests
+
+```sh
+cd backend/supabase/functions/correct-entry
+deno test --allow-read .
+```
+
+The tests use a fake store and a scripted model, so they need no network or keys.
+

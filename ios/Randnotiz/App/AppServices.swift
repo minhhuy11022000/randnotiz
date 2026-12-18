@@ -11,13 +11,17 @@ struct AppServices: Sendable {
     /// Set only when running on mock data, for the developer switches in Settings.
     let mockBackend: MockBackend?
 
-    /// Entries and error events from Supabase. Corrections stay on the mock corrector
-    /// until the `correct-entry` Edge Function exists (plan section 5.3), so they are
-    /// kept in memory only and are lost when the app restarts.
+    /// Entries, error events and corrections from Supabase. Corrections come from
+    /// the `correct-entry` Edge Function, which also writes the error events.
     static func supabase(client: SupabaseClient) -> AppServices {
         let backend = SupabaseBackend(client: client)
-        let corrector = MockBackend(seeded: false)
-        return AppServices(entries: backend, errorEvents: backend, corrections: corrector, profiles: backend, mockBackend: nil)
+        return AppServices(
+            entries: backend,
+            errorEvents: backend,
+            corrections: SupabaseCorrectionService(client: client),
+            profiles: backend,
+            mockBackend: nil
+        )
     }
 
     /// In-memory mock data. Used when no Supabase project is configured, and in previews and tests.

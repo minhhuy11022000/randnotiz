@@ -4,7 +4,10 @@
 --   * A signed-in user can read and change only their own rows in
 --     entries, error_events and profiles.
 --   * A user cannot write rows that belong to someone else.
---   * error_events cannot be updated or deleted by the client.
+--   * error_events cannot be inserted, updated or deleted by the client.
+--     Only the correct-entry Edge Function writes them (migration 0003).
+--   * ai_call_logs and prompt_versions are invisible to the client, and the
+--     client cannot call save_correction().
 --   * A request without sign-in (anon) sees and writes nothing.
 --
 -- How to run:
@@ -139,6 +142,37 @@ begin
   exception when insufficient_privilege then null;
   end;
 
+  -- Since migration 0003 only the Edge Function writes error events, even own ones.
+  begin
+    insert into public.error_events
+      (user_id, entry_id, category, rule_id, entry_error_count, entry_word_count,
+       input_method, prompt_version)
+    values (a, 'e000000a-0000-4000-8000-00000000000a', 'Kasus', 'fake', 1, 1, 'typed', 'test');
+    raise exception 'RLS test failed: user A inserted own error event';
+  exception when insufficient_privilege then null;
+  end;
+
+  -- Server-only tables: nothing visible, nothing writable.
+  if (select count(*) from public.prompt_versions) <> 0 then
+    raise exception 'RLS test failed: user A can read prompt_versions';
+  end if;
+  if (select count(*) from public.ai_call_logs) <> 0 then
+    raise exception 'RLS test failed: user A can read ai_call_logs';
+  end if;
+  begin
+    insert into public.ai_call_logs (function_name, provider, model, attempt, latency_ms, validation_result)
+    values ('fake', 'fake', 'fake', 1, 1, 'valid');
+    raise exception 'RLS test failed: user A inserted an ai_call_logs row';
+  exception when insufficient_privilege then null;
+  end;
+
+  begin
+    perform public.save_correction(
+      'e000000a-0000-4000-8000-00000000000a', now(), 'fake', '[]'::jsonb, '[]'::jsonb);
+    raise exception 'RLS test failed: user A called save_correction';
+  exception when insufficient_privilege then null;
+  end;
+
   -- Sanity check: A can still change own data, so the tests above are not empty.
   update public.entries set original_text = 'Heute war ich im Garten.' where user_id = a;
   get diagnostics n = row_count;
@@ -195,6 +229,51 @@ begin
   if (select count(*) from public.error_events
       where user_id = '0000000b-0000-4000-8000-00000000000b') <> 1 then
     raise exception 'RLS test failed: user B''s error event was deleted';
+  end if;
+  if (select count(*) from public.ai_call_logs) <> 0 then
+    raise exception 'RLS test failed: a client wrote ai_call_logs';
+  end if;
+
+  -- save_correction(), as the Edge Function would call it.
+  -- A stale updated_at changes nothing.
+  if public.save_correction('e000000a-0000-4000-8000-00000000000a', '2000-01-01',
+       'stale', '[]'::jsonb, '[]'::jsonb) then
+    raise exception 'RLS test failed: save_correction accepted a stale updated_at';
+  end if;
+  -- The current updated_at stores the correction and replaces the error events.
+  if not public.save_correction(
+       'e000000a-0000-4000-8000-00000000000a',
+       (select updated_at from public.entries where id = 'e000000a-0000-4000-8000-00000000000a'),
+       'Heute war ich im Garten!',
+       '[{"category":"other","rule_id":"x","original":".","corrected":"!","explanation":"x"}]'::jsonb,
+       '[{"category":"Genus","rule_id":"genus.test","entry_error_count":2,"entry_word_count":5,
+          "input_method":"typed","possible_stt_artifact":false,"transcript_edit_ratio":null,
+          "prompt_version":"v1"},
+         {"category":"Kasus","rule_id":"kasus.test","entry_error_count":2,"entry_word_count":5,
+          "input_method":"typed","possible_stt_artifact":false,"transcript_edit_ratio":null,
+          "prompt_version":"v1"}]'::jsonb) then
+    raise exception 'RLS test failed: save_correction rejected a current updated_at';
+  end if;
+  if (select corrected_text from public.entries
+      where id = 'e000000a-0000-4000-8000-00000000000a') <> 'Heute war ich im Garten!' then
+    raise exception 'RLS test failed: save_correction did not store corrected_text';
+  end if;
+  if (select count(*) from public.error_events
+      where entry_id = 'e000000a-0000-4000-8000-00000000000a') <> 2
+     or exists (select 1 from public.error_events
+                where entry_id = 'e000000a-0000-4000-8000-00000000000a' and rule_id = 'test') then
+    raise exception 'RLS test failed: save_correction did not replace the error events';
+  end if;
+
+  -- Changing the text clears the stored correction and its error events.
+  update public.entries set original_text = 'Neuer Text.'
+   where id = 'e000000a-0000-4000-8000-00000000000a';
+  if exists (select 1 from public.entries
+             where id = 'e000000a-0000-4000-8000-00000000000a'
+               and (corrected_text is not null or corrections is not null))
+     or exists (select 1 from public.error_events
+                where entry_id = 'e000000a-0000-4000-8000-00000000000a') then
+    raise exception 'RLS test failed: new entry text kept the old correction';
   end if;
   raise notice 'All RLS tests passed.';
 end $$;
