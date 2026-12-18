@@ -59,7 +59,8 @@ final class AuthModel {
             linkError = nil
         } catch {
             Logger.supabase.error("Magic link failed: \(Self.describe(error), privacy: .public)")
-            linkError = String(localized: "This link has expired or was already used. Send a new one.")
+            // English key; the view looks it up in the interface language.
+            linkError = "This link has expired or was already used. Send a new one."
         }
     }
 

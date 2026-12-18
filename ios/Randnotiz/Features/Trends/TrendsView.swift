@@ -15,6 +15,7 @@ struct TrendsView: View {
     @State private var isLoading = true
     @State private var includeVoicePunctuation = false
     @State private var categoryFilter: ErrorCategory?
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
 
     var body: some View {
         NavigationStack {
@@ -87,17 +88,17 @@ struct TrendsView: View {
                         x: .value("Week", point.weekStart, unit: .weekOfYear),
                         y: .value("Errors", point.count)
                     )
-                    .foregroundStyle(by: .value("Category", point.category.displayName))
+                    .foregroundStyle(by: .value("Category", categoryName(point.category)))
                     .interpolationMethod(.catmullRom)
                     PointMark(
                         x: .value("Week", point.weekStart, unit: .weekOfYear),
                         y: .value("Errors", point.count)
                     )
-                    .foregroundStyle(by: .value("Category", point.category.displayName))
+                    .foregroundStyle(by: .value("Category", categoryName(point.category)))
                     .symbolSize(24)
                 }
                 .chartForegroundStyleScale(
-                    domain: visibleCategories.map(\.displayName),
+                    domain: visibleCategories.map(categoryName),
                     range: Array(Theme.chartSeries.prefix(visibleCategories.count))
                 )
                 .chartLegend(position: .bottom, alignment: .leading)
@@ -146,7 +147,7 @@ struct TrendsView: View {
             Picker("Category", selection: $categoryFilter) {
                 Text("Top categories").tag(ErrorCategory?.none)
                 ForEach(ErrorCategory.allCases) { category in
-                    Text(category.displayName).tag(Optional(category))
+                    Text(LocalizedStringKey(category.displayName)).tag(Optional(category))
                 }
             }
         } label: {
@@ -155,6 +156,11 @@ struct TrendsView: View {
                 : "line.3.horizontal.decrease.circle.fill")
         }
         .tint(Theme.Colors.accent)
+    }
+
+    /// Category names as plain strings, which Charts needs for its legend and colour domain.
+    private func categoryName(_ category: ErrorCategory) -> String {
+        language.localized(category.displayName)
     }
 
     private func load() async {

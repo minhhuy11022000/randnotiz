@@ -31,7 +31,7 @@ struct SignInView: View {
                 .padding(.top, 48)
 
                 if let linkError = auth.linkError {
-                    message(linkError)
+                    message(LocalizedStringKey(linkError))
                 }
 
                 if case .sent(let address) = phase {
@@ -115,7 +115,7 @@ struct SignInView: View {
         }
     }
 
-    private func message(_ text: String) -> some View {
+    private func message(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(Theme.Fonts.meta)
             .foregroundStyle(Theme.Colors.primaryText)

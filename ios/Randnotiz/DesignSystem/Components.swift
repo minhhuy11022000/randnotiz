@@ -47,7 +47,7 @@ struct CategoryTag: View {
     let category: ErrorCategory
 
     var body: some View {
-        Text(category.displayName)
+        Text(LocalizedStringKey(category.displayName))
             .font(Theme.Fonts.caption)
             .foregroundStyle(Theme.Colors.onHighlight)
             .padding(.horizontal, 8)

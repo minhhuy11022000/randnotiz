@@ -6,6 +6,7 @@ struct RandnotizApp: App {
     /// `nil` when no Supabase project is configured. The app then runs on mock data without sign-in.
     @State private var auth: AuthModel?
     @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .system
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
 
     init() {
         if let config = SupabaseConfig.fromMainBundle() {
@@ -33,6 +34,7 @@ struct RandnotizApp: App {
             }
             .environment(\.services, services)
             .environment(\.auth, auth)
+            .environment(\.locale, language.locale)
             .onAppear { appearance.apply() }
             .onChange(of: appearance) { appearance.apply() }
         }

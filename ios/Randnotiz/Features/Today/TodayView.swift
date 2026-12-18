@@ -101,8 +101,9 @@ private struct TodayContent: View {
                     // TextEditor has its own inset of about 5 pt horizontally and 8 pt vertically.
                     .padding(.horizontal, Theme.Spacing.card - 5)
                     .padding(.vertical, Theme.Spacing.card - 8)
-                    .accessibilityLabel(Text("Today's entry"))
+                    // German for the editor's spelling and keyboard; the label stays in the interface language.
                     .environment(\.locale, Locale(identifier: "de_DE"))
+                    .accessibilityLabel(Text("Today's entry"))
             }
         }
         .frame(maxHeight: .infinity)
@@ -180,7 +181,8 @@ private struct TodayContent: View {
     }
 
     private func errorBanner(_ message: String) -> some View {
-        Label(message, systemImage: "wifi.exclamationmark")
+        // `message` is the English text; look it up so it follows the interface language.
+        Label(LocalizedStringKey(message), systemImage: "wifi.exclamationmark")
             .font(Theme.Fonts.meta)
             .foregroundStyle(Theme.Colors.primaryText)
             .padding(12)

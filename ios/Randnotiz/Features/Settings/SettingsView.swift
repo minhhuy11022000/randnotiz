@@ -12,10 +12,23 @@ struct SettingsView: View {
     @State private var confirmsDelete = false
     @State private var mockOptions = MockBackend.Options()
     @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .system
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Picker("Language", selection: $language) {
+                        ForEach(AppLanguage.allCases) { option in
+                            Text(verbatim: option.nativeName).tag(option)
+                        }
+                    }
+                } header: {
+                    Text("Interface language")
+                } footer: {
+                    Text("Correction explanations are in English for now.")
+                }
+
                 Section {
                     Picker("Theme", selection: $appearance) {
                         ForEach(AppearanceMode.allCases) { mode in
@@ -42,7 +55,7 @@ struct SettingsView: View {
 
                 Section("Dictation") {
                     Toggle("Dictation", isOn: $dictationOn)
-                    LabeledContent("Language", value: "German")
+                    LabeledContent("Language") { Text("German") }
                 }
 
                 Section("Account") {
@@ -60,18 +73,14 @@ struct SettingsView: View {
                 }
 
                 Section("Privacy") {
-                    LabeledContent("What is stored", value: "Entries and corrections")
+                    LabeledContent("What is stored") { Text("Entries and corrections") }
                     Text("Your entries are stored on our server. When you save, the text is sent to an AI service for correction.")
                         .font(Theme.Fonts.meta)
                         .foregroundStyle(Theme.Colors.secondaryText)
                 }
 
                 Section("Subscription") {
-                    LabeledContent("Plan", value: "Free")
-                }
-
-                Section("Interface language") {
-                    LabeledContent("Language", value: "English")
+                    LabeledContent("Plan") { Text("Free") }
                 }
 
                 if services.mockBackend != nil {
