@@ -1,6 +1,6 @@
 // Supabase Edge Function: correct-entry (development plan section 5.3).
 //
-// POST { "entry_id": uuid, "language"?: "en" | "vi", "transcript_edit_ratio"?: number }
+// POST { "entry_id": uuid, "language"?: "en" | "de" | "vi", "transcript_edit_ratio"?: number }
 // with the user's access token in Authorization: Bearer <token>.
 //
 // Config (Edge Function secrets):

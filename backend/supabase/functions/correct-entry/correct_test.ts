@@ -226,7 +226,7 @@ Deno.test("another user's entry is not found", async () => {
 
 Deno.test("bad bodies are rejected", async () => {
   for (
-    const body of ["{", { entry_id: "nope" }, { entry_id: ENTRY_ID, language: "de" }, {
+    const body of ["{", { entry_id: "nope" }, { entry_id: ENTRY_ID, language: "fr" }, {
       entry_id: ENTRY_ID,
       transcript_edit_ratio: -1,
     }]
@@ -250,6 +250,12 @@ Deno.test("Vietnamese explanations are asked for in the prompt", async () => {
   const store = new FakeStore();
   const { calls } = await run(store, [JSON.stringify(VALID)], { entry_id: ENTRY_ID, language: "vi" });
   assertEquals(calls[0][2][0].content, "Explain in Vietnamese.");
+});
+
+Deno.test("German explanations are asked for in the prompt", async () => {
+  const store = new FakeStore();
+  const { calls } = await run(store, [JSON.stringify(VALID)], { entry_id: ENTRY_ID, language: "de" });
+  assertEquals(calls[0][2][0].content, "Explain in German.");
 });
 
 Deno.test("voice entries flag punctuation corrections and keep the edit ratio", async () => {

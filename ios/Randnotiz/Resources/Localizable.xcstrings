@@ -242,16 +242,6 @@
         }
       }
     },
-    "Correction explanations are in English for now." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erklärungen zu Korrekturen gibt es vorerst nur auf Englisch."
-          }
-        }
-      }
-    },
     "Correction isn't available right now. Your entry is saved." : {
       "localizations" : {
         "de" : {
@@ -579,6 +569,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hell"
+          }
+        }
+      }
+    },
+    "New corrections are explained in this language too." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Korrekturen werden auch in dieser Sprache erklärt."
           }
         }
       }

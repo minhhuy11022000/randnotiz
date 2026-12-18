@@ -9,12 +9,15 @@ struct SupabaseCorrectionService: CorrectionService {
     static let functionName = "correct-entry"
 
     let client: SupabaseClient
-    /// The language of the explanations. Stays English even when the interface is German:
-    /// the Edge Function accepts only "en" and "vi" so far.
-    var explanationLanguage = "en"
+    /// The language of the explanations. `nil` follows the interface language picked
+    /// in Settings, read at request time so a switch applies to the next save.
+    var explanationLanguage: String?
 
     func requestCorrection(for entry: Entry) async -> CorrectionOutcome {
-        let body = CorrectEntryRequest(entryID: entry.id, language: explanationLanguage)
+        let body = CorrectEntryRequest(
+            entryID: entry.id,
+            language: explanationLanguage ?? AppLanguage.current().rawValue
+        )
         do {
             let data = try await client.functions.invoke(
                 Self.functionName,

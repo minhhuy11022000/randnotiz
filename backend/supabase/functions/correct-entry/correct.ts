@@ -120,13 +120,21 @@ export async function handleRequest(request: Request, deps: Deps): Promise<Respo
   });
 }
 
-type Input = { entryId: string; language: "en" | "vi"; transcriptEditRatio: number | null };
+/** Languages the explanations can be written in, by request code. */
+const EXPLANATION_LANGUAGES = { en: "English", de: "German", vi: "Vietnamese" } as const;
+type ExplanationLanguage = keyof typeof EXPLANATION_LANGUAGES;
+
+function isExplanationLanguage(value: unknown): value is ExplanationLanguage {
+  return typeof value === "string" && Object.hasOwn(EXPLANATION_LANGUAGES, value);
+}
+
+type Input = { entryId: string; language: ExplanationLanguage; transcriptEditRatio: number | null };
 
 function parseBody(body: unknown): Input | null {
   if (typeof body !== "object" || body === null) return null;
   const { entry_id, language, transcript_edit_ratio } = body as Record<string, unknown>;
   if (typeof entry_id !== "string" || !UUID.test(entry_id)) return null;
-  if (language !== undefined && language !== "en" && language !== "vi") return null;
+  if (language !== undefined && !isExplanationLanguage(language)) return null;
   const ratio = transcript_edit_ratio ?? null;
   if (ratio !== null && (typeof ratio !== "number" || !Number.isFinite(ratio) || ratio < 0)) return null;
   return { entryId: entry_id, language: language ?? "en", transcriptEditRatio: ratio };
@@ -135,7 +143,7 @@ function parseBody(body: unknown): Input | null {
 async function correctWithRetry(
   entry: EntryRecord,
   prompt: PromptVersion,
-  language: "en" | "vi",
+  language: ExplanationLanguage,
   deps: Deps,
 ): Promise<CorrectionResult | null> {
   const now = deps.now ?? (() => performance.now());
@@ -144,7 +152,7 @@ async function correctWithRetry(
       role: "system" as const,
       content: prompt.systemPrompt.replaceAll(
         "{{explanation_language}}",
-        language === "vi" ? "Vietnamese" : "English",
+        EXPLANATION_LANGUAGES[language],
       ),
     },
     { role: "user" as const, content: entry.originalText },

@@ -26,7 +26,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Interface language")
                 } footer: {
-                    Text("Correction explanations are in English for now.")
+                    Text("New corrections are explained in this language too.")
                 }
 
                 Section {
