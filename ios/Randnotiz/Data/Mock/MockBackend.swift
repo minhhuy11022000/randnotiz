@@ -3,7 +3,7 @@ import Foundation
 /// In-memory stand-in for Supabase and the `correct-entry` Edge Function.
 /// One actor implements every data protocol so entries, corrections and
 /// error events stay consistent with each other.
-actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService {
+actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, ProfileRepository {
     struct Options: Sendable {
         var latency: Duration = .milliseconds(900)
         var simulateSaveFailure = false
@@ -19,6 +19,7 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService {
     private var entries: [UUID: Entry] = [:]
     private var corrections: [UUID: CorrectionOutcome] = [:]
     private var events: [ErrorEvent] = []
+    private var privacyAccepted: Date?
 
     init(
         options: Options = Options(),
@@ -34,6 +35,7 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService {
             entries = seed.entries
             corrections = seed.corrections
             events = seed.events
+            privacyAccepted = calendar.date(byAdding: .day, value: -30, to: now())
         }
     }
 
@@ -119,6 +121,18 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService {
 
     func storedCorrection(for entryID: UUID) async -> CorrectionOutcome? {
         corrections[entryID]
+    }
+
+    // MARK: ProfileRepository
+
+    func privacyAcceptedAt() async throws -> Date? {
+        try await simulateNetwork(fast: true)
+        return privacyAccepted
+    }
+
+    func acceptPrivacyNotice() async throws {
+        try await simulateNetwork(fast: true)
+        privacyAccepted = now()
     }
 
     // MARK: Private

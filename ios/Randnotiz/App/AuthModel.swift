@@ -13,7 +13,7 @@ final class AuthModel {
         /// Waiting for the first session event at launch.
         case loading
         case signedOut
-        case signedIn(email: String?)
+        case signedIn(userID: UUID, email: String?)
     }
 
     private(set) var state: State = .loading
@@ -27,14 +27,14 @@ final class AuthModel {
     }
 
     var email: String? {
-        if case .signedIn(let email) = state { return email }
+        if case .signedIn(_, let email) = state { return email }
         return nil
     }
 
     /// Follows the SDK's session events for as long as the calling task lives.
     func observe() async {
         for await (_, session) in client.auth.authStateChanges {
-            state = session.map { .signedIn(email: $0.user.email) } ?? .signedOut
+            state = session.map { .signedIn(userID: $0.user.id, email: $0.user.email) } ?? .signedOut
         }
     }
 
