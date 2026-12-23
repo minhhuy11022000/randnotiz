@@ -11,8 +11,10 @@ struct TrendsView: View {
 
     @Environment(\.services) private var services
     @State private var events: [ErrorEvent] = []
+    @State private var correctedEntryDates: [Date] = []
     @State private var entryCount = 0
     @State private var isLoading = true
+    @State private var loadFailed = false
     @State private var includeVoicePunctuation = false
     @State private var categoryFilter: ErrorCategory?
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
@@ -25,6 +27,10 @@ struct TrendsView: View {
                         ProgressView()
                             .frame(maxWidth: .infinity)
                             .padding(.top, 80)
+                    } else if loadFailed {
+                        GentleMessage(systemImage: "cloud", message: "Couldn't load your trends. Check your connection and try again.")
+                        Button("Try again") { Task { await load() } }
+                            .buttonStyle(.randnotizSecondary)
                     } else if entryCount < Self.minimumEntries {
                         GentleMessage(systemImage: "chart.line.uptrend.xyaxis", message: "Trends appear after a few entries. Keep writing.")
                     } else {
@@ -47,7 +53,7 @@ struct TrendsView: View {
             .background(Theme.Colors.background)
             .navigationTitle("Trends")
             .toolbar {
-                if !isLoading && entryCount >= Self.minimumEntries {
+                if !isLoading && !loadFailed && entryCount >= Self.minimumEntries {
                     filterMenu
                 }
             }
@@ -58,7 +64,11 @@ struct TrendsView: View {
     // MARK: Derived data
 
     private var weeklyCounts: [WeeklyCategoryCount] {
-        TrendService.weeklyCounts(events: events, includeVoicePunctuation: includeVoicePunctuation)
+        TrendService.weeklyCounts(
+            events: events,
+            correctedEntryDates: correctedEntryDates,
+            includeVoicePunctuation: includeVoicePunctuation
+        )
     }
 
     private var visibleCategories: [ErrorCategory] {
@@ -83,34 +93,44 @@ struct TrendsView: View {
                 Text("Errors per week")
                     .font(Theme.Fonts.sectionTitle)
                     .foregroundStyle(Theme.Colors.primaryText)
-                Chart(chartData) { point in
-                    LineMark(
-                        x: .value("Week", point.weekStart, unit: .weekOfYear),
-                        y: .value("Errors", point.count)
-                    )
-                    .foregroundStyle(by: .value("Category", categoryName(point.category)))
-                    .interpolationMethod(.catmullRom)
-                    PointMark(
-                        x: .value("Week", point.weekStart, unit: .weekOfYear),
-                        y: .value("Errors", point.count)
-                    )
-                    .foregroundStyle(by: .value("Category", categoryName(point.category)))
-                    .symbolSize(24)
+                if chartData.isEmpty {
+                    Text("No errors in the last \(Self.weeksShown) weeks.")
+                        .font(Theme.Fonts.meta)
+                        .foregroundStyle(Theme.Colors.secondaryText)
+                } else {
+                    chart
                 }
-                .chartForegroundStyleScale(
-                    domain: visibleCategories.map(categoryName),
-                    range: Array(Theme.chartSeries.prefix(visibleCategories.count))
-                )
-                .chartLegend(position: .bottom, alignment: .leading)
-                .chartXAxis {
-                    AxisMarks(values: .stride(by: .weekOfYear, count: 2)) {
-                        AxisGridLine()
-                        AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                    }
-                }
-                .frame(height: 220)
             }
         }
+    }
+
+    private var chart: some View {
+        Chart(chartData) { point in
+            LineMark(
+                x: .value("Week", point.weekStart, unit: .weekOfYear),
+                y: .value("Errors", point.count)
+            )
+            .foregroundStyle(by: .value("Category", categoryName(point.category)))
+            .interpolationMethod(.monotone)
+            PointMark(
+                x: .value("Week", point.weekStart, unit: .weekOfYear),
+                y: .value("Errors", point.count)
+            )
+            .foregroundStyle(by: .value("Category", categoryName(point.category)))
+            .symbolSize(24)
+        }
+        .chartForegroundStyleScale(
+            domain: visibleCategories.map(categoryName),
+            range: Array(Theme.chartSeries.prefix(visibleCategories.count))
+        )
+        .chartLegend(position: .bottom, alignment: .leading)
+        .chartXAxis {
+            AxisMarks(values: .stride(by: .weekOfYear, count: 2)) {
+                AxisGridLine()
+                AxisValueLabel(format: .dateTime.month(.abbreviated).day())
+            }
+        }
+        .frame(height: 220)
     }
 
     private var recurringCard: some View {
@@ -125,17 +145,20 @@ struct TrendsView: View {
                         .foregroundStyle(Theme.Colors.secondaryText)
                 } else {
                     ForEach(recurring.prefix(3)) { error in
-                        HStack(alignment: .firstTextBaseline) {
-                            CategoryTag(category: error.category)
-                            Text(error.ruleID)
-                                .font(Theme.Fonts.code)
-                                .foregroundStyle(Theme.Colors.secondaryText)
-                                .lineLimit(1)
-                            Spacer()
-                            Text(error.entryCount == 1 ? "1 entry" : "\(error.entryCount) entries")
-                                .font(Theme.Fonts.meta)
-                                .foregroundStyle(Theme.Colors.primaryText)
+                        NavigationLink {
+                            RecurringErrorDetailView(error: error)
+                        } label: {
+                            RecurringErrorRow(error: error)
                         }
+                        .buttonStyle(.plain)
+                    }
+                    if recurring.count > 3 {
+                        NavigationLink("See all") {
+                            RecurringErrorsView(errors: recurring)
+                        }
+                        .font(Theme.Fonts.button)
+                        .tint(Theme.Colors.accent)
+                        .frame(minHeight: 44)
                     }
                 }
             }
@@ -164,17 +187,27 @@ struct TrendsView: View {
     }
 
     private func load() async {
-        defer { isLoading = false }
-        guard let since = Calendar.current.date(byAdding: .weekOfYear, value: -Self.weeksShown, to: .now) else { return }
+        // Data from an earlier visit stays on screen while it refreshes.
+        isLoading = entryCount == 0
+        let now = Date.now
+        let since = TrendService.windowStart(weeks: Self.weeksShown, now: now)
+        // The end of this week, so today's entry is inside the interval.
+        let end = Calendar.current.dateInterval(of: .weekOfYear, for: now)?.end ?? now
         do {
             async let fetchedEvents = services.errorEvents.fetchEvents(since: since)
+            async let windowEntries = services.entries.fetchEntries(in: DateInterval(start: since, end: end))
             async let recent = services.entries.fetchRecent(limit: Self.minimumEntries)
-            let (loadedEvents, recentEntries) = try await (fetchedEvents, recent)
+            let (loadedEvents, entries, recentEntries) = try await (fetchedEvents, windowEntries, recent)
             events = loadedEvents
+            correctedEntryDates = entries.filter { $0.correctedText != nil }.map(\.entryDate)
             entryCount = recentEntries.count
+            loadFailed = false
         } catch {
-            events = []
+            // Left the tab while loading: not a failure, the next visit loads again.
+            if Task.isCancelled { return }
+            loadFailed = entryCount == 0
         }
+        isLoading = false
     }
 }
 

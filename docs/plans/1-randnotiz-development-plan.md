@@ -239,12 +239,12 @@ Verify:
 
 ## 6. Phase 3: Error tracking
 
-- [ ] Build the category and rule taxonomy as a versioned file in `backend/prompts/taxonomy-v1.json`. Requirements open question 8 needs an answer before this step. Start with the categories in the schema above.
-- [ ] Implement `TrendService` that reads `error_events` for the current user and returns counts per category per week.
-- [ ] Build D3 (Trends) with a line chart, no more than four series at once. Use Swift Charts.
-- [ ] Build D4 (Recurring errors): a rule is "recurring" when it appears in at least three entries in the last 30 days. Make the threshold a constant so it can be changed after testing.
-- [ ] Filter out `possible_stt_artifact = true` rows from the default trend view. Add the toggle "Include voice punctuation".
-- [ ] Verify: insert synthetic error events for a test user, confirm the chart and recurring list match a hand count.
+- [x] Build the category and rule taxonomy as a versioned file in `backend/prompts/taxonomy-v1.json`. Requirements open question 8 needs an answer before this step. Start with the categories in the schema above.
+- [x] Implement `TrendService` that reads `error_events` for the current user and returns counts per category per week.
+- [x] Build D3 (Trends) with a line chart, no more than four series at once. Use Swift Charts.
+- [x] Build D4 (Recurring errors): a rule is "recurring" when it appears in at least three entries in the last 30 days. Make the threshold a constant so it can be changed after testing.
+- [x] Filter out `possible_stt_artifact = true` rows from the default trend view. Add the toggle "Include voice punctuation".
+- [x] Verify: insert synthetic error events for a test user, confirm the chart and recurring list match a hand count.
 
 ## 7. Phase 4: Retention features
 

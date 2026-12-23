@@ -31,7 +31,7 @@ enum MockCorrector {
         Rule(wrong: "Gestern ich habe", right: "Gestern habe ich", category: .wortstellung, ruleID: "wortstellung.v2",
              explanation: "In a main clause the verb comes second. After „Gestern“, the verb comes before the subject."),
         Rule(wrong: "freue mich über das Wochenende", right: "freue mich auf das Wochenende", category: .verbPraeposition,
-             ruleID: "verbprep.freuen.auf",
+             ruleID: "verbprep.praeposition",
              explanation: "„sich freuen auf“ is for something in the future. „sich freuen über“ is for something that already happened."),
         Rule(wrong: "Strasse", right: "Straße", category: .rechtschreibung, ruleID: "rechtschreibung.ss.eszett",
              explanation: "After a long vowel, German writes „ß“: Straße."),

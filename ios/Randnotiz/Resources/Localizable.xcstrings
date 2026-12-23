@@ -252,12 +252,32 @@
         }
       }
     },
+    "Couldn't load examples right now." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispiele können gerade nicht geladen werden."
+          }
+        }
+      }
+    },
     "Couldn't load your account. Check your connection and try again." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dein Konto konnte nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal."
+          }
+        }
+      }
+    },
+    "Couldn't load your trends. Check your connection and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Trends konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal."
           }
         }
       }
@@ -443,6 +463,16 @@
         }
       }
     },
+    "Examples" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispiele"
+          }
+        }
+      }
+    },
     "Export flashcards" : {
       "localizations" : {
         "de" : {
@@ -523,6 +553,16 @@
         }
       }
     },
+    "In %lld entries in the last %lld days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %1$lld Einträgen in den letzten %2$lld Tagen"
+          }
+        }
+      }
+    },
     "Include voice punctuation" : {
       "localizations" : {
         "de" : {
@@ -563,6 +603,16 @@
         }
       }
     },
+    "Last seen %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt am %@"
+          }
+        }
+      }
+    },
     "Light" : {
       "localizations" : {
         "de" : {
@@ -599,6 +649,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Korrekturen nötig. Schön geschrieben!"
+          }
+        }
+      }
+    },
+    "No errors in the last %lld weeks." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Fehler in den letzten %lld Wochen."
           }
         }
       }
@@ -694,6 +754,16 @@
         }
       }
     },
+    "Recurring errors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederkehrende Fehler"
+          }
+        }
+      }
+    },
     "Recurring this month" : {
       "localizations" : {
         "de" : {
@@ -740,6 +810,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird gespeichert…"
+          }
+        }
+      }
+    },
+    "See all" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle ansehen"
           }
         }
       }

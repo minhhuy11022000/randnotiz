@@ -4,20 +4,18 @@ import SwiftUI
 struct CorrectionDetailSheet: View {
     let correction: Correction
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
                 CategoryTag(category: correction.category)
-                Text(correction.ruleID)
-                    .font(Theme.Fonts.code)
+                Text(RuleTaxonomy.shared.name(for: correction.ruleID, in: language))
+                    .font(Theme.Fonts.meta)
                     .foregroundStyle(Theme.Colors.secondaryText)
             }
 
-            HStack(spacing: 12) {
-                fragment(title: "You wrote", text: correction.original, highlighted: false)
-                fragment(title: "Better", text: correction.corrected, highlighted: true)
-            }
+            CorrectionFragments(correction: correction)
 
             Text(correction.explanation)
                 .font(Theme.Fonts.diary)
@@ -35,6 +33,18 @@ struct CorrectionDetailSheet: View {
         .background(Theme.Colors.background)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+    }
+}
+
+/// "You wrote" and "Better", side by side.
+struct CorrectionFragments: View {
+    let correction: Correction
+
+    var body: some View {
+        HStack(spacing: 12) {
+            fragment(title: "You wrote", text: correction.original, highlighted: false)
+            fragment(title: "Better", text: correction.corrected, highlighted: true)
+        }
     }
 
     private func fragment(title: LocalizedStringKey, text: String, highlighted: Bool) -> some View {

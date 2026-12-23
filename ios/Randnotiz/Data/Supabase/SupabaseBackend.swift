@@ -78,12 +78,21 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository
 
     func fetchEvents(since date: Date) async throws -> [ErrorEvent] {
         try await run("fetchEvents") {
-            let rows: [ErrorEventRow] = try await client.from("error_events")
-                .select()
-                .gte("created_at", value: PostgresDates.timestampString(from: date))
-                .execute()
-                .value
-            return try rows.map { try $0.event() }
+            // Supabase returns at most 1000 rows per request, and drops the rest silently.
+            let pageSize = 1000
+            var events: [ErrorEvent] = []
+            while true {
+                let rows: [ErrorEventRow] = try await client.from("error_events")
+                    .select()
+                    .gte("created_at", value: PostgresDates.timestampString(from: date))
+                    .order("created_at", ascending: true)
+                    .order("id", ascending: true)
+                    .range(from: events.count, to: events.count + pageSize - 1)
+                    .execute()
+                    .value
+                events += try rows.map { try $0.event() }
+                if rows.count < pageSize { return events }
+            }
         }
     }
 
