@@ -2,6 +2,7 @@
 // The iOS client checks the same rules in CorrectionResponseValidator.swift.
 
 import { z } from "zod";
+import { normalizeRule, RULES } from "../_shared/taxonomy.ts";
 
 export const CATEGORIES = [
   "Kasus",
@@ -47,7 +48,7 @@ export const correctionJSONSchema = {
         required: ["category", "rule_id", "original", "corrected", "explanation"],
         properties: {
           category: { type: "string", enum: [...CATEGORIES] },
-          rule_id: { type: "string" },
+          rule_id: { type: "string", enum: RULES.map((rule) => rule.id) },
           original: { type: "string" },
           corrected: { type: "string" },
           explanation: { type: "string" },
@@ -64,6 +65,7 @@ export type ValidationOutcome =
 /**
  * Parses and validates a raw model reply. The detail names the failing path only,
  * never a value, so it can be logged without leaking entry text.
+ * Rule ids come back normalized to the taxonomy.
  */
 export function validateReply(raw: string): ValidationOutcome {
   let json: unknown;
@@ -78,5 +80,6 @@ export function validateReply(raw: string): ValidationOutcome {
     const path = issue?.path.join(".") || "(root)";
     return { ok: false, reason: "schema_mismatch", detail: `${path}: ${issue?.code ?? "invalid"}` };
   }
-  return { ok: true, result: parsed.data };
+  const result = { ...parsed.data, corrections: parsed.data.corrections.map(normalizeRule) };
+  return { ok: true, result };
 }

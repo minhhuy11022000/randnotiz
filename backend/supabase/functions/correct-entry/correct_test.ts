@@ -2,7 +2,8 @@
 import { assert, assertEquals, assertFalse } from "@std/assert";
 import { type CallModel, makeCallModel, type ModelReply, ProviderError } from "../_shared/model-adapter.ts";
 import { type CallLog, countWords, type EntryRecord, handleRequest, type Store } from "./correct.ts";
-import type { CorrectionResult } from "./schema.ts";
+import { CATEGORIES, correctionJSONSchema, type CorrectionResult } from "./schema.ts";
+import { normalizeRule, RULES } from "../_shared/taxonomy.ts";
 
 const USER = "0000000a-0000-4000-8000-00000000000a";
 const OTHER = "0000000b-0000-4000-8000-00000000000b";
@@ -279,6 +280,80 @@ Deno.test("the prompt in migration 0003 matches backend/prompts/correction-v1.md
   );
   const inMigration = migration.match(/\$prompt\$([\s\S]*?)\$prompt\$/)?.[1];
   assertEquals(inMigration, prompt);
+});
+
+// ---------------------------------------------------------------------------
+// Rule taxonomy and prompt v2
+// ---------------------------------------------------------------------------
+
+type TaxonomyRule = { id: string; category: string; name: { en: string; de: string } };
+
+const TAXONOMY_URL = new URL("../../../prompts/taxonomy-v1.json", import.meta.url);
+
+async function readTaxonomy(): Promise<TaxonomyRule[]> {
+  return JSON.parse(await Deno.readTextFile(TAXONOMY_URL)).rules;
+}
+
+Deno.test("the taxonomy has unique ids, known categories and a name in both languages", async () => {
+  const rules = await readTaxonomy();
+  assertEquals(new Set(rules.map((r) => r.id)).size, rules.length);
+  assertEquals(new Set(rules.map((r) => r.category)), new Set<string>(CATEGORIES));
+  for (const rule of rules) assert(rule.name.en.trim() && rule.name.de.trim(), rule.id);
+});
+
+Deno.test("the function, the app and the model schema use the same taxonomy", async () => {
+  const rules = await readTaxonomy();
+  assertEquals(RULES.map((r) => ({ ...r })), rules.map(({ id, category }) => ({ id, category })));
+  const appCopy = new URL("../../../../ios/Randnotiz/Resources/taxonomy-v1.json", import.meta.url);
+  assertEquals(await Deno.readTextFile(appCopy), await Deno.readTextFile(TAXONOMY_URL));
+  assertEquals(
+    [...correctionJSONSchema.properties.corrections.items.properties.rule_id.enum],
+    rules.map((r) => r.id),
+  );
+});
+
+Deno.test("prompt v2 lists every rule under its category and matches migration 0004", async () => {
+  const prompt = await Deno.readTextFile(new URL("../../../prompts/correction-v2.md", import.meta.url));
+  const rules = await readTaxonomy();
+  const list = CATEGORIES.map((category) =>
+    `${category}:\n` + rules.filter((r) => r.category === category).map((r) => `- ${r.id}: ${r.name.en}\n`).join("")
+  ).join("\n");
+  assert(prompt.includes(`Rules by category:\n\n${list}`));
+  assert(prompt.includes("{{explanation_language}}"));
+
+  const migration = await Deno.readTextFile(
+    new URL("../../migrations/0004_correction_prompt_v2.sql", import.meta.url),
+  );
+  assertEquals(migration.match(/\$prompt\$([\s\S]*?)\$prompt\$/)?.[1], prompt);
+});
+
+Deno.test("every category has a catch-all that is in the taxonomy", () => {
+  for (const category of CATEGORIES) {
+    const { rule_id } = normalizeRule({ category, rule_id: "made.up" });
+    assertEquals(RULES.find((r) => r.id === rule_id)?.category, category);
+    assert(rule_id.endsWith("sonstiges"));
+  }
+});
+
+Deno.test("a known rule decides the category, and made-up punctuation stays punctuation", () => {
+  assertEquals(normalizeRule({ category: "Genus", rule_id: " Kasus.Dativ.Mit " }), {
+    category: "Kasus",
+    rule_id: "kasus.dativ.mit",
+  });
+  assertEquals(normalizeRule({ category: "Nebensatz", rule_id: "zeichensetzung.punkt" }), {
+    category: "other",
+    rule_id: "zeichensetzung.sonstiges",
+  });
+});
+
+Deno.test("a made-up rule is normalized in the reply, the stored correction and the events", async () => {
+  const reply = structuredClone(VALID);
+  reply.corrections[1].rule_id = "kasus.dativ.nach.mit";
+  const store = new FakeStore();
+  const { json } = await run(store, [JSON.stringify(reply)]);
+  assertEquals(json.corrections[1].rule_id, "kasus.sonstiges");
+  assertEquals(store.saved[0].result.corrections[1].rule_id, "kasus.sonstiges");
+  assertEquals(store.saved[0].events[1].rule_id, "kasus.sonstiges");
 });
 
 // ---------------------------------------------------------------------------

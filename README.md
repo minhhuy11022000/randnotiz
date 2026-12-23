@@ -72,6 +72,8 @@ To sign in on the simulator, open the magic link email on your Mac, copy the lin
 6. otherwise stores `corrected_text` and `corrections` on the entry and replaces its `error_events` in one transaction (`save_correction()`),
 7. writes one `ai_call_logs` row per model call: model, tokens, latency, validation result. Never entry text.
 
+Every correction names a rule from the taxonomy in `backend/prompts/taxonomy-v1.json`, so the same mistake gets the same `rule_id` in every entry. The function turns a made-up rule into its category's catch-all (`….sonstiges`). The rule ids are also in prompt v2 and `functions/_shared/taxonomy.ts`, and the app has a copy of the file for the rule names. The Deno tests fail when they differ. To change the rules, add a new prompt version in a new migration.
+
 Only the function writes `error_events`, `ai_call_logs` and corrections. The app cannot.
 
 ### Deploy
@@ -82,7 +84,7 @@ Needs the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/
 cd backend
 supabase login
 supabase link --project-ref <your-project-ref>
-supabase db push                                   # runs migration 0003
+supabase db push                                   # runs the new migrations
 supabase secrets set GROQ_API_KEY=<your-groq-key>
 supabase functions deploy correct-entry
 ```
@@ -90,6 +92,10 @@ supabase functions deploy correct-entry
 Run migration 0003 before installing an app build from this version: the app now clears the `corrections` column on every save, and that column only exists after 0003.
 
 Optional secrets: `AI_MODEL` (default `openai/gpt-oss-120b`), `AI_PROVIDER` (default `groq`), and `GROQ_JSON_MODE=json_object` for a Groq model without strict structured outputs. The Groq key lives only in the function's secrets, never in the app or the repo.
+
+### Trends
+
+The Trends tab reads the last 8 calendar weeks of `error_events` (`TrendService`). A week with a corrected entry but no error of a category counts as 0; a week without corrected entries has no point. A rule is recurring when it appears in at least 3 entries in the last 30 days (`recurringEntryThreshold`, `recurringWindowDays`). Catch-all rules never count as recurring, because they collect unrelated mistakes.
 
 ### Tests
 
