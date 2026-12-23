@@ -37,6 +37,27 @@ struct Correction: Identifiable, Codable, Hashable, Sendable {
     }
 }
 
+/// Identical corrections of one entry, shown as a single card.
+struct CorrectionGroup: Identifiable, Hashable, Sendable {
+    var id: String { correction.id }
+
+    let correction: Correction
+    var count: Int
+
+    /// Groups corrections with the same id, in the order they first appear.
+    static func grouping(_ corrections: [Correction]) -> [CorrectionGroup] {
+        var groups: [CorrectionGroup] = []
+        for correction in corrections {
+            if let index = groups.firstIndex(where: { $0.id == correction.id }) {
+                groups[index].count += 1
+            } else {
+                groups.append(CorrectionGroup(correction: correction, count: 1))
+            }
+        }
+        return groups
+    }
+}
+
 /// The validated response of the correction service.
 struct CorrectionResult: Codable, Hashable, Sendable {
     let correctedText: String

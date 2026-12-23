@@ -63,11 +63,11 @@ struct EntryCorrectionSection: View {
             Text(corrections.count == 1 ? "1 correction" : "\(corrections.count) corrections")
                 .font(Theme.Fonts.sectionTitle)
                 .foregroundStyle(Theme.Colors.primaryText)
-            ForEach(corrections) { correction in
+            ForEach(CorrectionGroup.grouping(corrections)) { group in
                 Button {
-                    selectedCorrection = correction
+                    selectedCorrection = group.correction
                 } label: {
-                    CorrectionRow(correction: correction)
+                    CorrectionRow(correction: group.correction, count: group.count)
                 }
                 .buttonStyle(.plain)
             }
@@ -77,11 +77,20 @@ struct EntryCorrectionSection: View {
 
 private struct CorrectionRow: View {
     let correction: Correction
+    /// How often the entry has this same mistake.
+    let count: Int
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 8) {
-                CategoryTag(category: correction.category)
+                HStack(spacing: 8) {
+                    CategoryTag(category: correction.category)
+                    if count > 1 {
+                        Text(verbatim: "×\(count)")
+                            .font(Theme.Fonts.caption)
+                            .foregroundStyle(Theme.Colors.secondaryText)
+                    }
+                }
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(correction.original)
                         .strikethrough(color: Theme.Colors.secondaryText)

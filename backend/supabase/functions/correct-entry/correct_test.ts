@@ -356,6 +356,45 @@ Deno.test("a made-up rule is normalized in the reply, the stored correction and 
   assertEquals(store.saved[0].events[1].rule_id, "kasus.sonstiges");
 });
 
+const JUNGLE: CorrectionResult["corrections"][number] = {
+  category: "Rechtschreibung",
+  rule_id: "rechtschreibung.sonstiges",
+  original: "der Jungle",
+  corrected: "im Dschungel",
+  explanation: "Use the German word „Dschungel“.",
+};
+
+async function correctedJungle(originalText: string, corrections: CorrectionResult["corrections"]) {
+  const store = new FakeStore();
+  store.entry.originalText = originalText;
+  const { json } = await run(store, [JSON.stringify({ corrected_text: "Im Dschungel.", corrections })]);
+  assertEquals(store.saved[0].result.corrections, json.corrections);
+  assertEquals(store.saved[0].events.length, json.corrections.length);
+  assertEquals(store.saved[0].events[0].entry_error_count, json.corrections.length);
+  return json.corrections;
+}
+
+Deno.test("a correction listed more often than its fragment occurs loses the surplus copies", async () => {
+  const other = { ...JUNGLE, original: "draußend", corrected: "draußen" };
+  // A reworded explanation is still the same correction.
+  const copy = { ...JUNGLE, explanation: "Reworded." };
+  assertEquals(await correctedJungle("Wir waren der Jungle und draußend.", [JUNGLE, other, copy]), [JUNGLE, other]);
+});
+
+Deno.test("a mistake made twice in the entry keeps both corrections", async () => {
+  const text = "Wir waren der Jungle. Danach wieder der Jungle.";
+  assertEquals(await correctedJungle(text, [JUNGLE, JUNGLE, JUNGLE]), [JUNGLE, JUNGLE]);
+});
+
+Deno.test("a misquoted fragment keeps one correction", async () => {
+  assertEquals(await correctedJungle("Wir waren in Jungle.", [JUNGLE, JUNGLE]), [JUNGLE]);
+});
+
+Deno.test("two different corrections of the same fragment are both kept", async () => {
+  const kasus = { ...JUNGLE, category: "Kasus" as const, rule_id: "kasus.wechselpraeposition" };
+  assertEquals(await correctedJungle("Wir waren der Jungle.", [JUNGLE, kasus]), [JUNGLE, kasus]);
+});
+
 // ---------------------------------------------------------------------------
 // Groq adapter
 // ---------------------------------------------------------------------------

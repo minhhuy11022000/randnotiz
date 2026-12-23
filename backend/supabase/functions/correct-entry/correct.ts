@@ -178,7 +178,7 @@ async function correctWithRetry(
       const validation = validateReply(reply.content);
       const tokens = { inputTokens: reply.inputTokens, outputTokens: reply.outputTokens };
       if (validation.ok) {
-        result = validation.result;
+        result = dropSurplusCopies(validation.result, entry.originalText);
         log = { ...base, ...tokens, validationResult: "valid", errorDetail: null };
       } else {
         log = { ...base, ...tokens, validationResult: validation.reason, errorDetail: validation.detail };
@@ -194,6 +194,26 @@ async function correctWithRetry(
     if (result) return result;
   }
   return null;
+}
+
+/**
+ * The model sometimes lists one mistake several times. Keeps at most as many copies of a
+ * correction as its fragment occurs in the entry, so a mistake made twice still counts twice.
+ * A fragment that isn't found (misquoted by the model) keeps one copy.
+ */
+function dropSurplusCopies(result: CorrectionResult, originalText: string): CorrectionResult {
+  const text = originalText.normalize("NFC");
+  const kept = new Map<string, number>();
+  const corrections = result.corrections.filter(({ rule_id, original, corrected }) => {
+    // The same identity as Correction.id in the app. Explanations may be worded differently.
+    const key = JSON.stringify([rule_id, original, corrected]);
+    const count = kept.get(key) ?? 0;
+    const occurrences = text.split(original.normalize("NFC")).length - 1;
+    if (count >= Math.max(occurrences, 1)) return false;
+    kept.set(key, count + 1);
+    return true;
+  });
+  return { ...result, corrections };
 }
 
 async function safeLog(store: Store, log: CallLog) {

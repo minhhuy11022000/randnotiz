@@ -63,6 +63,23 @@ struct CorrectionResponseValidatorTests {
     }
 }
 
+struct CorrectionGroupTests {
+    private func correction(_ original: String, rule: String = "rechtschreibung.sonstiges") -> Correction {
+        Correction(category: .rechtschreibung, ruleID: rule, original: original, corrected: "x", explanation: "e")
+    }
+
+    @Test func identicalCorrectionsShareACardInFirstSeenOrder() {
+        let groups = CorrectionGroup.grouping([correction("a"), correction("b"), correction("c"), correction("b")])
+        #expect(groups.map(\.correction.original) == ["a", "b", "c"])
+        #expect(groups.map(\.count) == [1, 2, 1])
+    }
+
+    @Test func differentRulesOnTheSameFragmentStaySeparate() {
+        let groups = CorrectionGroup.grouping([correction("a"), correction("a", rule: "rechtschreibung.umlaut")])
+        #expect(groups.map(\.count) == [1, 1])
+    }
+}
+
 struct TranscriptEditRatioTests {
     @Test func identicalTextIsZero() {
         #expect(TranscriptEditRatio.compute(rawTranscript: "Hallo Welt", savedText: "Hallo Welt") == 0)

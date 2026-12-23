@@ -67,7 +67,7 @@ To sign in on the simulator, open the magic link email on your Mac, copy the lin
 1. checks the caller's access token and that the entry is theirs,
 2. loads the active prompt from `prompt_versions` (canonical text in `backend/prompts/`),
 3. calls the model through `callModel(provider, model, messages)` in `functions/_shared/model-adapter.ts`,
-4. validates the JSON against schema version 1 and retries once,
+4. validates the JSON against schema version 1 and retries once, then drops copies of a correction beyond the number of times its fragment occurs in the entry,
 5. returns `{"status":"unavailable"}` if both attempts fail, and stores nothing,
 6. otherwise stores `corrected_text` and `corrections` on the entry and replaces its `error_events` in one transaction (`save_correction()`),
 7. writes one `ai_call_logs` row per model call: model, tokens, latency, validation result. Never entry text.
