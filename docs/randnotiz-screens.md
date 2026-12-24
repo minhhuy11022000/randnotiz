@@ -197,6 +197,10 @@ Screens are grouped by flow. Each screen lists its purpose, components, and stat
 - Components: list rows with category, rule, count, last seen. Tap a row to see examples from past entries (correction only, no quoting full entries).
 - States: empty (no recurring errors yet, encouraging message), populated.
 
+### Practice
+
+The Practice tab sits between Calendar and Trends. Its screens and Stitch prompts are in [practice-screens.md](practice-screens.md).
+
 ### Flow E: Flashcards
 
 **E1. Export flashcards**

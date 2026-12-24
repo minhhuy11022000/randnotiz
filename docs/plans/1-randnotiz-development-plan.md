@@ -80,6 +80,8 @@ Setup steps:
 | 6. Subscription and limits | Paywall, free quota, trial | Sandbox purchase works, quota enforced server side |
 | 7. Internal test | One month with testers | Success criteria in requirements section 16 measured |
 
+The Practice tab (preposition exercises) was added on 2026-12-24 and has its own plan: [2-practice-tab-spec.md](2-practice-tab-spec.md).
+
 Phase 1 should start only after Phase 0 is finished. Phases 4 and 5 can overlap once Phase 3 is stable.
 
 ## 3. Phase 0: Setup
