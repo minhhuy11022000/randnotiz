@@ -3,18 +3,36 @@ import Foundation
 /// The explanation under a finished question (spec section 3.5). Built from the question's
 /// stored facts, never by AI, so it always agrees with the answer.
 enum PracticeExplanation {
-    /// One to three short lines, in the interface language.
-    static func lines(
-        for question: PracticeQuestion,
-        prepositionWasWrong: Bool,
+    /// A German phrase and what it means: "aus etwas stammen", "to come from something".
+    struct Meaning: Hashable, Sendable {
+        let phrase: String
+        let meaning: String
+    }
+
+    /// What the whole phrase means, after right and wrong answers alike. A case question
+    /// without a stored phrase falls back to its preposition.
+    static func meaning(
+        of question: PracticeQuestion,
         in language: AppLanguage,
         syllabus: PracticeSyllabus = .shared
-    ) -> [String] {
-        var lines = [rule(for: question, in: language) + " " + change(of: question, in: language)]
-        if prepositionWasWrong, question.verbPhrase == nil,
-           let gloss = syllabus.gloss(of: question.preposition, in: language) {
-            lines.append("\(question.preposition): \(gloss)")
+    ) -> Meaning? {
+        if let phrase = question.verbPhrase {
+            return syllabus.meaning(ofPhrase: phrase, in: language).map { Meaning(phrase: phrase, meaning: $0) }
         }
+        let stored = switch language {
+        case .english: question.phraseEnglish
+        case .german: question.phraseGerman
+        }
+        if let phrase = question.phrase, let stored {
+            return Meaning(phrase: phrase, meaning: stored)
+        }
+        return syllabus.gloss(of: question.preposition, in: language)
+            .map { Meaning(phrase: question.preposition, meaning: $0) }
+    }
+
+    /// The rule behind the answer in one or two short lines, in the interface language.
+    static func lines(for question: PracticeQuestion, in language: AppLanguage) -> [String] {
+        var lines = [rule(for: question, in: language) + " " + change(of: question, in: language)]
         if let contraction = question.contraction {
             lines.append("\(question.preposition) + \(question.determiner) = \(contraction)")
         }

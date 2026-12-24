@@ -35,6 +35,7 @@ struct PracticeSyllabus: Sendable {
             let phrase: String
             let topic: PracticeTopic
             let from_level: PracticeLevel
+            let gloss: LocalizedText
         }
 
         let topics: [Topic]
@@ -88,6 +89,11 @@ struct PracticeSyllabus: Sendable {
     /// The topics open at `level`, in their fixed order.
     func openTopics(at level: PracticeLevel) -> [PracticeTopic] {
         PracticeTopic.allCases.filter { firstLevel(of: $0) <= level }
+    }
+
+    /// What a verb or noun with its preposition means: "to wait for" for "warten auf".
+    func meaning(ofPhrase phrase: String, in language: AppLanguage) -> String? {
+        phrases.first { $0.phrase == phrase }?.gloss[language]
     }
 
     /// What a preposition means, for example "with, by (transport)".

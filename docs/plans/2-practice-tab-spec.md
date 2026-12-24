@@ -148,7 +148,11 @@ Built in the app from the question's stored facts, in the interface language.
 | Two-way, time | Wann? With a time, "vor" takes the dative. | Wann? Bei der Zeit steht „vor“ mit Dativ. |
 | Verb | "warten" goes with "auf" + accusative. der Bus → den Bus | „warten“ steht mit „auf“ + Akkusativ. der Bus → den Bus |
 
-- After a wrong preposition in a case topic, add the gloss of the right one, for example "mit: with, by (transport)".
+- **Meaning.** After right and wrong answers alike, the card first says what the whole phrase means: "aus etwas stammen: to come from something", "warten auf: to wait for" (Dylan, 2026-12-24). It uses the interface language; in German it says the same in other words.
+  - Verbs and nouns: `gloss` in `syllabus-v1.json`.
+  - Case topics: each question has its own phrase in the columns `phrase`, `phrase_en` and `phrase_de`. The source is `backend/practice/meanings-v1.txt`. `backend/scripts/build_practice_meanings.ts` turns it into migration `0012_practice_meanings.sql`.
+  - A case question without a phrase shows the gloss of its preposition: "mit: with, by (transport)".
+  - Claude wrote the meanings. No German speaker has read them yet.
 - After a contraction, add "an + dem = am".
 - With *mein*, *ein* and so on, the last part shows that article: "mein Chef → meinem Chef".
 - When both forms are the same (*die Wand → die Wand*), show the form once with the case: "die Wand (accusative)".
@@ -289,6 +293,8 @@ Reply format, enforced with a strict JSON schema:
 ```
 
 `article` is the dictionary form (*der*, *ein*, *mein* …). `noun` is the form in the sentence, such as *Kindern*, and `noun_base` the nominative with its definite article, such as *die Kinder*. `use` is `direction`, `place` or `time` for two-way prepositions, else `null`. Groq's strict mode needs every field listed as required, so unused fields are `null`.
+
+For case topics the format also needs `phrase`, `phrase_en` and `phrase_de` (section 3.5). For verb and noun topics they stay `null`.
 
 ### 5.3 Check
 

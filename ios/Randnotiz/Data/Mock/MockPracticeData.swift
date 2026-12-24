@@ -10,7 +10,9 @@ enum MockPracticeData {
             preposition: "mit", prepositionOptions: ["aus", "für", "mit", "seit"],
             determiner: "dem", determinerOptions: ["dem", "den", "der"],
             article: "der", nounBase: "der Bus", gender: .masculine, plural: false,
-            grammaticalCase: .dative, twoWayUse: nil, verbPhrase: nil
+            grammaticalCase: .dative, twoWayUse: nil, verbPhrase: nil,
+            phrase: "mit dem Bus fahren", phraseEnglish: "to go by bus",
+            phraseGerman: "den Bus nehmen"
         ),
         PracticeQuestion(
             id: id(2), topic: .caseDative, level: .a1,
@@ -18,7 +20,9 @@ enum MockPracticeData {
             preposition: "bei", prepositionOptions: ["aus", "bei", "seit", "um"],
             determiner: "einer", determinerOptions: ["eine", "einen", "einer"],
             article: "ein", nounBase: "die Bank", gender: .feminine, plural: false,
-            grammaticalCase: .dative, twoWayUse: nil, verbPhrase: nil
+            grammaticalCase: .dative, twoWayUse: nil, verbPhrase: nil,
+            phrase: "bei einer Bank arbeiten", phraseEnglish: "to work for a bank",
+            phraseGerman: "eine Bank ist der Arbeitgeber"
         ),
         PracticeQuestion(
             id: id(3), topic: .caseAccusative, level: .a1,
@@ -26,7 +30,9 @@ enum MockPracticeData {
             preposition: "für", prepositionOptions: ["aus", "durch", "für", "um"],
             determiner: "die", determinerOptions: ["den", "der", "die"],
             article: "der", nounBase: "die Lehrerin", gender: .feminine, plural: false,
-            grammaticalCase: .accusative, twoWayUse: nil, verbPhrase: nil
+            grammaticalCase: .accusative, twoWayUse: nil, verbPhrase: nil,
+            phrase: "ein Geschenk für jemanden sein", phraseEnglish: "to be a present for someone",
+            phraseGerman: "jemand soll das Geschenk bekommen"
         ),
         PracticeQuestion(
             id: id(4), topic: .caseAccusative, level: .a1,
@@ -34,7 +40,9 @@ enum MockPracticeData {
             preposition: "durch", prepositionOptions: ["durch", "für", "ohne", "seit"],
             determiner: "den", determinerOptions: ["dem", "den", "der"],
             article: "der", nounBase: "der Park", gender: .masculine, plural: false,
-            grammaticalCase: .accusative, twoWayUse: nil, verbPhrase: nil
+            grammaticalCase: .accusative, twoWayUse: nil, verbPhrase: nil,
+            phrase: "durch den Park laufen", phraseEnglish: "to run through the park",
+            phraseGerman: "auf den Wegen im Park laufen"
         ),
         PracticeQuestion(
             id: id(5), topic: .caseTwoWay, level: .a1,
@@ -42,7 +50,9 @@ enum MockPracticeData {
             preposition: "an", prepositionOptions: ["an", "aus", "durch", "in"],
             determiner: "der", determinerOptions: ["den", "der", "die"],
             article: "der", nounBase: "die Wand", gender: .feminine, plural: false,
-            grammaticalCase: .dative, twoWayUse: .place, verbPhrase: nil
+            grammaticalCase: .dative, twoWayUse: .place, verbPhrase: nil,
+            phrase: "an der Wand hängen", phraseEnglish: "to hang on the wall",
+            phraseGerman: "an der Wand fest sein"
         ),
         PracticeQuestion(
             id: id(6), topic: .caseTwoWay, level: .a2,
@@ -50,7 +60,9 @@ enum MockPracticeData {
             preposition: "an", prepositionOptions: ["an", "in", "mit", "zwischen"],
             determiner: "die", determinerOptions: ["den", "der", "die"],
             article: "der", nounBase: "die Wand", gender: .feminine, plural: false,
-            grammaticalCase: .accusative, twoWayUse: .direction, verbPhrase: nil
+            grammaticalCase: .accusative, twoWayUse: .direction, verbPhrase: nil,
+            phrase: "etwas an die Wand hängen", phraseEnglish: "to hang something on the wall",
+            phraseGerman: "etwas an der Wand festmachen"
         ),
         PracticeQuestion(
             id: id(7), topic: .caseGenitive, level: .b1,
@@ -58,7 +70,9 @@ enum MockPracticeData {
             preposition: "wegen", prepositionOptions: ["innerhalb", "statt", "trotz", "wegen"],
             determiner: "der", determinerOptions: ["den", "der", "die"],
             article: "der", nounBase: "die Grippe", gender: .feminine, plural: false,
-            grammaticalCase: .genitive, twoWayUse: nil, verbPhrase: nil
+            grammaticalCase: .genitive, twoWayUse: nil, verbPhrase: nil,
+            phrase: "wegen der Grippe", phraseEnglish: "because of the flu",
+            phraseGerman: "die Grippe ist der Grund"
         ),
         PracticeQuestion(
             id: id(8), topic: .caseGenitive, level: .b1,
@@ -66,7 +80,9 @@ enum MockPracticeData {
             preposition: "trotz", prepositionOptions: ["außerhalb", "innerhalb", "statt", "trotz"],
             determiner: "des", determinerOptions: ["den", "der", "des"],
             article: "der", nounBase: "der Regen", gender: .masculine, plural: false,
-            grammaticalCase: .genitive, twoWayUse: nil, verbPhrase: nil
+            grammaticalCase: .genitive, twoWayUse: nil, verbPhrase: nil,
+            phrase: "trotz des Regens", phraseEnglish: "despite the rain",
+            phraseGerman: "obwohl es regnet"
         ),
         PracticeQuestion(
             id: id(9), topic: .verbAccusative, level: .a2,

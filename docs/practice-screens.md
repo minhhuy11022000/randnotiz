@@ -291,6 +291,7 @@ The suggested topic is not repeated in "All topics".
 | Step 2 open | Second gap active, three buttons |
 | Finished, both right | P3c |
 | Finished, a mistake | In the sentence, the wrong word is struck through in red and the right one follows in soft yellow: "Ich warte schon lange ~~für~~ auf den Bus." A word that was right stays plain. With a contraction the whole answer is corrected: "~~in dem~~" shows as "~~im~~ am". The card shows "~~für~~ den → auf den" and the explanation. |
+| Meaning | After right and wrong answers, the card first says what the whole phrase means, with the phrase in semibold: "**aus etwas stammen:** to come from something". The rule follows below it. |
 | Contraction | The sentence shows "am Ausflug". The card adds "an + dem = am". |
 | Reported | The link becomes "Reported. Thank you!" with a check and cannot be tapped again. |
 | Last question | The button says "See result" instead of "Next" |

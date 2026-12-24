@@ -79,6 +79,11 @@ struct PracticeQuestion: Identifiable, Codable, Hashable, Sendable {
     let twoWayUse: TwoWayUse?
     /// For example "warten auf", or "Mitleid mit" in the noun topic. `nil` in case topics.
     let verbPhrase: String?
+    /// The words around the preposition in dictionary form, "in der Küche sein", and what they
+    /// mean. Only in case topics, and `nil` before migration 0012.
+    var phrase: String? = nil
+    var phraseEnglish: String? = nil
+    var phraseGerman: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case id, topic, level, sentence, preposition, determiner, article, gender, plural
@@ -88,6 +93,9 @@ struct PracticeQuestion: Identifiable, Codable, Hashable, Sendable {
         case grammaticalCase = "grammatical_case"
         case twoWayUse = "two_way_use"
         case verbPhrase = "verb_phrase"
+        case phrase
+        case phraseEnglish = "phrase_en"
+        case phraseGerman = "phrase_de"
     }
 
     private static let gaps = "{prep} {det}"

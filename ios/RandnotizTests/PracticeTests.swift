@@ -26,12 +26,14 @@ struct PracticeQuestionTests {
          "preposition_options":["an","in","mit","zwischen"],"determiner":"die",
          "determiner_options":["den","der","die"],"article":"der","noun_base":"die Wand","gender":"f",
          "plural":false,"grammatical_case":"accusative","two_way_use":"direction","verb_phrase":null,
+         "phrase":"etwas an die Wand hängen","phrase_en":"to hang something on the wall","phrase_de":"x",
          "source":"curated","status":"active","sentence_key":"x","generation_run_id":null,
          "created_at":"2026-12-24T09:00:00+00:00","updated_at":"2026-12-24T09:00:00+00:00"}
         """
         let decoded = try JSONDecoder().decode(PracticeQuestion.self, from: Data(json.utf8))
         #expect(decoded.topic == .caseTwoWay)
         #expect(decoded.twoWayUse == .direction)
+        #expect(decoded.phraseEnglish == "to hang something on the wall")
         #expect(decoded.finishedSentence == "Ich hänge das Bild an die Wand.")
     }
 
@@ -166,8 +168,8 @@ struct PracticeMistakeTests {
 }
 
 struct PracticeExplanationTests {
-    private func lines(_ start: String, _ language: AppLanguage, wrong: Bool = false) throws -> [String] {
-        PracticeExplanation.lines(for: try question(start), prepositionWasWrong: wrong, in: language)
+    private func lines(_ start: String, _ language: AppLanguage) throws -> [String] {
+        PracticeExplanation.lines(for: try question(start), in: language)
     }
 
     @Test func everyTemplateInBothLanguages() throws {
@@ -188,9 +190,24 @@ struct PracticeExplanationTests {
         #expect(try lines("Ich denke", .english) == ["“denken” goes with “an” + accusative. meine Großeltern (accusative)"])
     }
 
-    @Test func glossAfterAWrongPrepositionAndContraction() throws {
-        #expect(try lines("Ich fahre", .english, wrong: true).last == "mit: with, by (transport)")
-        #expect(try lines("Viele Schüler", .german, wrong: true) == [
+    @Test func theWholePhraseIsExplained() throws {
+        func meaning(_ start: String, _ language: AppLanguage) throws -> PracticeExplanation.Meaning? {
+            PracticeExplanation.meaning(of: try question(start), in: language)
+        }
+        #expect(try meaning("Ich fahre", .english) == .init(phrase: "mit dem Bus fahren", meaning: "to go by bus"))
+        #expect(try meaning("Ich fahre", .german) == .init(phrase: "mit dem Bus fahren", meaning: "den Bus nehmen"))
+        #expect(try meaning("Ich warte", .english) == .init(phrase: "warten auf", meaning: "to wait for"))
+        #expect(try meaning("Ich habe Mitleid", .english) == .init(phrase: "Mitleid mit", meaning: "pity for, sympathy for"))
+    }
+
+    @Test func withoutAStoredPhraseThePrepositionIsExplained() throws {
+        var bus = try question("Ich fahre")
+        bus.phrase = nil
+        #expect(PracticeExplanation.meaning(of: bus, in: .english) == .init(phrase: "mit", meaning: "with, by (transport)"))
+    }
+
+    @Test func contractionLine() throws {
+        #expect(try lines("Viele Schüler", .german) == [
             "„teilnehmen“ steht mit „an“ + Dativ. der Ausflug → dem Ausflug",
             "an + dem = am",
         ])

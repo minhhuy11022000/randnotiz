@@ -12,9 +12,24 @@ export type Syllabus = {
   two_way_uses: Record<TwoWayUse, Level>;
   topics: { id: string; kind: "case" | "verb" | "noun"; case: Case | null; from_level: Level; rules: string[] }[];
   prepositions: { preposition: string; topic: string; from_level: Level }[];
-  verbs: { phrase: string; verb: string; preposition: string; topic: string; from_level: Level }[];
+  verbs: {
+    phrase: string;
+    verb: string;
+    preposition: string;
+    topic: string;
+    from_level: Level;
+    gloss: { en: string; de: string };
+  }[];
   /** Nouns with a fixed preposition. The case belongs to the noun, not to the topic. */
-  nouns: { phrase: string; noun: string; preposition: string; case: Case; topic: string; from_level: Level }[];
+  nouns: {
+    phrase: string;
+    noun: string;
+    preposition: string;
+    case: Case;
+    topic: string;
+    from_level: Level;
+    gloss: { en: string; de: string };
+  }[];
 };
 
 /** A question as the generator or a person writes it. */

@@ -172,7 +172,14 @@ private struct PracticeQuestionView: View {
                 if !item.isCorrect {
                     PracticeAnswerChange(item: item)
                 }
-                ForEach(explanation, id: \.self) { line in
+                if let meaning = PracticeExplanation.meaning(of: item.question, in: language) {
+                    // The meaning can be German too, so only the weight sets the phrase apart.
+                    (Text(verbatim: meaning.phrase + ": ").font(Theme.Fonts.sans(16, .semibold, relativeTo: .body))
+                        + Text(verbatim: meaning.meaning).font(Theme.Fonts.body))
+                        .foregroundStyle(Theme.Colors.primaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ForEach(PracticeExplanation.lines(for: item.question, in: language), id: \.self) { line in
                     Text(verbatim: line)
                         .font(Theme.Fonts.body)
                         .foregroundStyle(Theme.Colors.secondaryText)
@@ -180,14 +187,6 @@ private struct PracticeQuestionView: View {
                 }
             }
         }
-    }
-
-    private var explanation: [String] {
-        PracticeExplanation.lines(
-            for: item.question,
-            prepositionWasWrong: item.prepositionCorrect == false,
-            in: language
-        )
     }
 
     @ViewBuilder
