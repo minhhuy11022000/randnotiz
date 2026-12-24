@@ -56,7 +56,7 @@ In the Supabase dashboard:
 2. Authentication → Sign In / Providers: enable Email.
 3. Authentication → URL Configuration: add `randnotiz://auth-callback` to Redirect URLs.
 
-After every new migration, run the RLS tests in `backend/supabase/tests/rls_test.sql` (paste into the SQL Editor, or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/supabase/tests/rls_test.sql`). They run in a transaction that rolls back, so nothing is saved. A failure stops with an error starting with "RLS test failed:".
+After every new migration, run the RLS tests in `backend/supabase/tests/rls_test.sql` (paste into the SQL Editor, or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/supabase/tests/rls_test.sql`), and `practice_test.sql` the same way. They run in a transaction that rolls back, so nothing is saved. A failure stops with an error starting with "RLS test failed:".
 
 To sign in on the simulator, open the magic link email on your Mac, copy the link, and run `xcrun simctl openurl booted "<link>"`.
 
@@ -101,8 +101,17 @@ The Trends tab reads the last 8 calendar weeks of `error_events` (`TrendService`
 
 ```sh
 cd backend/supabase/functions/correct-entry
-deno test --allow-read .
+deno test --allow-read . ../_shared
 ```
 
 The tests use a fake store and a scripted model, so they need no network or keys.
 
+## Practice questions
+
+The Practice tab (in progress, see `docs/plans/2-practice-tab-spec.md`) takes its questions from `public.practice_questions`. The 400 starting questions are written in `backend/practice/questions-v1.txt`. This checks them and rebuilds migration `0007`:
+
+```
+deno run --allow-read --allow-write backend/scripts/build_practice_bank.ts
+```
+
+Once `0007` has run on a shared environment, change questions with a new migration instead.

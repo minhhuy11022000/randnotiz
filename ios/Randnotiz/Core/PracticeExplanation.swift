@@ -1,0 +1,73 @@
+import Foundation
+
+/// The explanation under a finished question (spec section 3.5). Built from the question's
+/// stored facts, never by AI, so it always agrees with the answer.
+enum PracticeExplanation {
+    /// One to three short lines, in the interface language.
+    static func lines(
+        for question: PracticeQuestion,
+        prepositionWasWrong: Bool,
+        in language: AppLanguage,
+        syllabus: PracticeSyllabus = .shared
+    ) -> [String] {
+        var lines = [rule(for: question, in: language) + " " + change(of: question, in: language)]
+        if prepositionWasWrong, question.verbPhrase == nil,
+           let gloss = syllabus.gloss(of: question.preposition, in: language) {
+            lines.append("\(question.preposition): \(gloss)")
+        }
+        if let contraction = question.contraction {
+            lines.append("\(question.preposition) + \(question.determiner) = \(contraction)")
+        }
+        return lines
+    }
+
+    private static func rule(for question: PracticeQuestion, in language: AppLanguage) -> String {
+        let preposition = question.preposition
+        let caseName = name(of: question.grammaticalCase, in: language)
+
+        if let phrase = question.verbPhrase {
+            // "sich freuen auf" is the verb "sich freuen" and its preposition.
+            let verb = phrase.split(separator: " ").dropLast().joined(separator: " ")
+            return switch language {
+            case .english: "“\(verb)” goes with “\(preposition)” + \(caseName)."
+            case .german: "„\(verb)“ steht mit „\(preposition)“ + \(caseName)."
+            }
+        }
+        return switch (question.twoWayUse, language) {
+        case (.direction, .english): "Wohin? Movement towards a place takes the accusative."
+        case (.direction, .german): "Wohin? Bei einer Richtung steht der Akkusativ."
+        case (.place, .english): "Wo? A fixed place takes the dative."
+        case (.place, .german): "Wo? Bei einem Ort steht der Dativ."
+        case (.time, .english): "Wann? With a time, “\(preposition)” takes the dative."
+        case (.time, .german): "Wann? Bei der Zeit steht „\(preposition)“ mit Dativ."
+        case (nil, .english): "“\(preposition)” takes the \(caseName)."
+        case (nil, .german): "„\(preposition)“ steht mit \(caseName)."
+        }
+    }
+
+    /// "der Bus → den Bus", or "die Wand (accusative)" when nothing changes.
+    private static func change(of question: PracticeQuestion, in language: AppLanguage) -> String {
+        let base = nominative(of: question)
+        let answer = "\(question.determiner) \(question.noun)"
+        return base == answer ? "\(answer) (\(name(of: question.grammaticalCase, in: language)))" : "\(base) → \(answer)"
+    }
+
+    /// The noun in the nominative with the sentence's own article: "der Bus", "mein Chef".
+    private static func nominative(of question: PracticeQuestion) -> String {
+        guard question.article != "der" else { return question.nounBase }
+        let noun = question.nounBase.split(separator: " ").dropFirst().joined(separator: " ")
+        let ending = question.plural || question.gender == .feminine ? "e" : ""
+        return "\(question.article)\(ending) \(noun)"
+    }
+
+    private static func name(of grammaticalCase: PracticeQuestion.GrammaticalCase, in language: AppLanguage) -> String {
+        switch (grammaticalCase, language) {
+        case (.accusative, .english): "accusative"
+        case (.dative, .english): "dative"
+        case (.genitive, .english): "genitive"
+        case (.accusative, .german): "Akkusativ"
+        case (.dative, .german): "Dativ"
+        case (.genitive, .german): "Genitiv"
+        }
+    }
+}

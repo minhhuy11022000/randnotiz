@@ -199,3 +199,120 @@ struct ProfilePrivacyUpsert: Encodable, Sendable {
         case privacyAcceptedAt = "privacy_accepted_at"
     }
 }
+
+// MARK: - Practice
+
+struct ProfilePracticeLevelRow: Decodable, Sendable {
+    let practiceLevel: PracticeLevel?
+
+    enum CodingKeys: String, CodingKey {
+        case practiceLevel = "practice_level"
+    }
+}
+
+/// Only these two columns are sent, so the other profile columns keep their values.
+struct ProfilePracticeLevelUpsert: Encodable, Sendable {
+    let userID: UUID
+    let practiceLevel: PracticeLevel
+
+    enum CodingKeys: String, CodingKey {
+        case userID = "user_id"
+        case practiceLevel = "practice_level"
+    }
+}
+
+/// The arguments of `get_practice_round`.
+struct PracticeRoundRequest: Encodable, Sendable {
+    let topic: String
+    let level: PracticeLevel
+
+    enum CodingKeys: String, CodingKey {
+        case topic = "p_topic"
+        case level = "p_level"
+    }
+}
+
+/// A row of `get_practice_overview()`.
+struct PracticeOverviewRow: Decodable, Sendable {
+    let topic: String
+    let journalEntries: Int
+    let lastJournalAt: String?
+    let answered: Int
+    let correct: Int
+
+    enum CodingKeys: String, CodingKey {
+        case topic, answered, correct
+        case journalEntries = "journal_entries"
+        case lastJournalAt = "last_journal_at"
+    }
+
+    /// `nil` for a topic added on the server before the app knows it.
+    func stats() throws -> PracticeTopicStats? {
+        guard let topic = PracticeTopic(rawValue: topic) else { return nil }
+        let last = lastJournalAt.map(PostgresDates.timestamp)
+        if case .some(.none) = last {
+            throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Invalid last_journal_at"))
+        }
+        return PracticeTopicStats(
+            topic: topic,
+            journalEntries: journalEntries,
+            lastJournalMistake: last ?? nil,
+            answered: answered,
+            correct: correct
+        )
+    }
+}
+
+/// A row for `public.practice_answers`.
+struct PracticeAnswerInsert: Encodable, Sendable {
+    let userID: UUID
+    let answer: PracticeAnswer
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case userID = "user_id"
+        case questionID = "question_id"
+        case roundID = "round_id"
+        case chosenPreposition = "chosen_preposition"
+        case chosenDeterminer = "chosen_determiner"
+        case prepositionCorrect = "preposition_correct"
+        case determinerCorrect = "determiner_correct"
+        case isRetry = "is_retry"
+        case answeredAt = "answered_at"
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(answer.id, forKey: .id)
+        try container.encode(userID, forKey: .userID)
+        try container.encode(answer.questionID, forKey: .questionID)
+        try container.encode(answer.roundID, forKey: .roundID)
+        try container.encode(answer.chosenPreposition, forKey: .chosenPreposition)
+        try container.encode(answer.chosenDeterminer, forKey: .chosenDeterminer)
+        try container.encode(answer.prepositionCorrect, forKey: .prepositionCorrect)
+        try container.encode(answer.determinerCorrect, forKey: .determinerCorrect)
+        try container.encode(answer.isRetry, forKey: .isRetry)
+        try container.encode(PostgresDates.timestampString(from: answer.answeredAt), forKey: .answeredAt)
+    }
+}
+
+/// A row for `public.practice_question_reports`.
+struct PracticeReportInsert: Encodable, Sendable {
+    let userID: UUID
+    let questionID: UUID
+    let reason: String
+    let comment: String?
+
+    init(userID: UUID, report: PracticeReport) {
+        self.userID = userID
+        questionID = report.questionID
+        reason = report.reason.rawValue
+        comment = report.trimmedComment.isEmpty ? nil : report.trimmedComment
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case reason, comment
+        case userID = "user_id"
+        case questionID = "question_id"
+    }
+}

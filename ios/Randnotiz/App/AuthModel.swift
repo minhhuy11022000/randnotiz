@@ -35,6 +35,7 @@ final class AuthModel {
     func observe() async {
         for await (_, session) in client.auth.authStateChanges {
             state = session.map { .signedIn(userID: $0.user.id, email: $0.user.email) } ?? .signedOut
+            if session == nil { await PendingAnswerStore.standard.clear() }
         }
     }
 

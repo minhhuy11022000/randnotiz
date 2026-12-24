@@ -2,10 +2,10 @@ import Foundation
 import OSLog
 import Supabase
 
-/// Entries, error events and the profile from Supabase, for the signed-in user.
+/// Entries, error events, the profile and practice from Supabase, for the signed-in user.
 /// Row level security limits every query to the user's own rows, so no
 /// `user_id` filter is needed when reading.
-struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository {
+struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository, PracticeRepository {
     let client: SupabaseClient
     var calendar: Calendar = .current
     var now: @Sendable () -> Date = { .now }
@@ -122,6 +122,73 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository
             try await client.from("profiles")
                 .upsert(row, onConflict: "user_id")
                 .execute()
+        }
+    }
+
+    // MARK: PracticeRepository
+
+    func practiceLevel() async throws -> PracticeLevel? {
+        try await run("practiceLevel") {
+            let userID = try await client.auth.session.user.id
+            let rows: [ProfilePracticeLevelRow] = try await client.from("profiles")
+                .select("practice_level")
+                .eq("user_id", value: userID)
+                .limit(1)
+                .execute()
+                .value
+            return rows.first?.practiceLevel
+        }
+    }
+
+    func setPracticeLevel(_ level: PracticeLevel) async throws {
+        try await run("setPracticeLevel") {
+            let row = ProfilePracticeLevelUpsert(userID: try await client.auth.session.user.id, practiceLevel: level)
+            try await client.from("profiles")
+                .upsert(row, onConflict: "user_id")
+                .execute()
+        }
+    }
+
+    func practiceOverview() async throws -> [PracticeTopicStats] {
+        try await run("practiceOverview") {
+            let rows: [PracticeOverviewRow] = try await client.rpc("get_practice_overview")
+                .execute()
+                .value
+            return try rows.compactMap { try $0.stats() }
+        }
+    }
+
+    func loadRound(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion] {
+        try await run("loadRound") {
+            try await client.rpc("get_practice_round", params: PracticeRoundRequest(topic: choice.serverID, level: level))
+                .execute()
+                .value
+        }
+    }
+
+    func saveAnswers(_ answers: [PracticeAnswer]) async throws {
+        guard !answers.isEmpty else { return }
+        try await run("saveAnswers") {
+            let userID = try await client.auth.session.user.id
+            // Answers cannot be changed later: one that already arrived is left alone.
+            try await client.from("practice_answers")
+                .upsert(
+                    answers.map { PracticeAnswerInsert(userID: userID, answer: $0) },
+                    onConflict: "id",
+                    ignoreDuplicates: true
+                )
+                .execute()
+        }
+    }
+
+    func report(_ report: PracticeReport) async throws {
+        try await run("report") {
+            let row = PracticeReportInsert(userID: try await client.auth.session.user.id, report: report)
+            do {
+                try await client.from("practice_question_reports").insert(row).execute()
+            } catch let error as PostgrestError where error.code == "23505" {
+                // Already reported and still open. For the learner that is a sent report.
+            }
         }
     }
 

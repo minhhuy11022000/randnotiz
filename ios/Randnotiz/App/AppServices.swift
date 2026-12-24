@@ -8,6 +8,9 @@ struct AppServices: Sendable {
     let errorEvents: any ErrorEventRepository
     let corrections: any CorrectionService
     let profiles: any ProfileRepository
+    let practice: any PracticeRepository
+    /// Saves practice answers, also after a lost connection.
+    let practiceAnswers: PracticeAnswerSync
     /// Set only when running on mock data, for the developer switches in Settings.
     let mockBackend: MockBackend?
 
@@ -20,6 +23,8 @@ struct AppServices: Sendable {
             errorEvents: backend,
             corrections: SupabaseCorrectionService(client: client),
             profiles: backend,
+            practice: backend,
+            practiceAnswers: PracticeAnswerSync(repository: backend, store: .standard),
             mockBackend: nil
         )
     }
@@ -27,7 +32,19 @@ struct AppServices: Sendable {
     /// In-memory mock data. Used when no Supabase project is configured, and in previews and tests.
     static func mock(options: MockBackend.Options = .init(), seeded: Bool = true) -> AppServices {
         let backend = MockBackend(options: options, seeded: seeded)
-        return AppServices(entries: backend, errorEvents: backend, corrections: backend, profiles: backend, mockBackend: backend)
+        // Its own file for every mock, so previews and tests don't share answers.
+        let pending = PendingAnswerStore(
+            file: URL.temporaryDirectory.appending(path: "practice-mock-\(UUID().uuidString).json")
+        )
+        return AppServices(
+            entries: backend,
+            errorEvents: backend,
+            corrections: backend,
+            profiles: backend,
+            practice: backend,
+            practiceAnswers: PracticeAnswerSync(repository: backend, store: pending),
+            mockBackend: backend
+        )
     }
 
     /// Fast, seeded mock for SwiftUI previews.

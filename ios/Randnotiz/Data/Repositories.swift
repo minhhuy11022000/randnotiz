@@ -23,3 +23,17 @@ protocol ProfileRepository: Sendable {
     /// Records that the user accepted the privacy notice, with the current time.
     func acceptPrivacyNotice() async throws
 }
+
+/// The Practice tab (docs/plans/2-practice-tab-spec.md).
+protocol PracticeRepository: Sendable {
+    /// The level the user picked, or `nil` before the first visit.
+    func practiceLevel() async throws -> PracticeLevel?
+    func setPracticeLevel(_ level: PracticeLevel) async throws
+    /// Journal mistakes and scores, one element per topic.
+    func practiceOverview() async throws -> [PracticeTopicStats]
+    /// Up to 10 questions. Empty when the bank has none left for the user.
+    func loadRound(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion]
+    /// Saving an answer again does nothing, so a failed call can be repeated.
+    func saveAnswers(_ answers: [PracticeAnswer]) async throws
+    func report(_ report: PracticeReport) async throws
+}

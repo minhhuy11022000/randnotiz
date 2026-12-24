@@ -1,0 +1,449 @@
+# The starting question bank (docs/plans/2-practice-tab-spec.md, section 3.6).
+# All sentences are newly written. Nothing here is copied from a textbook.
+#
+# "## topic level" starts a group. Each line is:
+#   sentence with [preposition article noun] | three wrong prepositions | noun | extra
+# "pl" after the noun means plural. The extra field is the use for two-way prepositions
+# (place, direction or time) or the verb for verb topics.
+#
+# After a change, run: deno run --allow-read --allow-write backend/scripts/build_practice_bank.ts
+
+## case_dative A1
+Ich fahre [mit dem Bus] zur Arbeit. | aus für seit | der Bus
+Ich wohne [bei meinen Eltern]. | aus um seit | die Eltern pl
+Heute gehe ich [zu der Ärztin]. | aus seit um | die Ärztin
+Sie kommt [aus der Schweiz]. | mit seit um | die Schweiz
+Er lernt [seit einem Jahr] Deutsch. | aus zu bei | das Jahr
+Wir trinken [nach dem Essen] einen Kaffee. | aus durch um | das Essen
+Das ist ein Foto [von meiner Schwester]. | seit aus um | die Schwester
+Er arbeitet [bei einer Bank]. | seit aus um | die Bank
+Wir fahren am Samstag [zu unserer Oma]. | aus seit um | die Oma
+Ich telefoniere heute [mit meinem Bruder]. | aus seit um | der Bruder
+Er nimmt die Milch [aus dem Kühlschrank]. | mit seit um | der Kühlschrank
+Das Kind spielt [mit dem Ball]. | aus seit zu | der Ball
+Die Kinder kommen um eins [aus der Schule]. | seit um für | die Schule
+Ich schreibe [mit einem Bleistift]. | aus seit zu | der Bleistift
+Meine Tante wohnt [seit einer Woche] in Köln. | aus zu bei | die Woche
+Ich trinke Tee [mit einer Freundin]. | aus seit um | die Freundin
+Mein Mann ist heute [bei dem Zahnarzt]. | aus seit um | der Zahnarzt
+Das Geschenk ist [von meinem Vater]. | seit um aus | der Vater
+Wir gehen [nach dem Kurs] ins Café. | um durch zu | der Kurs
+Sie fährt [mit dem Fahrrad] zur Schule. | aus seit zu | das Fahrrad
+
+## case_accusative A1
+Das Geschenk ist [für die Lehrerin]. | um durch aus | die Lehrerin
+Er geht heute [ohne seine Frau] ins Kino. | um durch aus | die Frau
+Wir laufen jeden Morgen [durch den Park]. | ohne für seit | der Park
+Die Kinder sitzen [um den Tisch]. | durch ohne für | der Tisch
+Ich kaufe Blumen [für meine Mutter]. | um durch aus | die Mutter
+Der Kuchen ist [für die Kinder]. | um durch aus | die Kinder pl
+Ich kann [ohne meine Brille] nicht lesen. | um aus für | die Brille
+Er kommt heute [ohne seinen Sohn]. | um durch aus | der Sohn
+Wir gehen [durch die Stadt]. | ohne für seit | die Stadt
+Sie braucht einen Stuhl [für das Kinderzimmer]. | um durch ohne | das Kinderzimmer
+Der Hund läuft [um das Haus]. | ohne für seit | das Haus
+Ich suche ein Geschenk [für einen Freund]. | um durch aus | der Freund
+Das Buch ist [für den Deutschkurs]. | um durch ohne | der Deutschkurs
+Die Katze springt [durch das Fenster]. | für ohne seit | das Fenster
+Ich gehe nie [ohne mein Handy] aus dem Haus. | um durch für | das Handy
+Wir machen einen Spaziergang [um den See]. | für ohne seit | der See
+Ich lerne viel [für die Prüfung]. | um gegen an | die Prüfung
+Wir fahren mit dem Auto [durch einen Tunnel]. | für ohne seit | der Tunnel
+Er kocht heute [für seine Familie]. | um durch aus | die Familie
+Sie macht die Übung [ohne ihr Wörterbuch]. | um aus seit | das Wörterbuch
+
+## case_two_way A1
+Das Buch liegt [auf dem Tisch]. | in an aus | der Tisch | place
+Meine Eltern sind [in der Küche]. | auf an aus | die Küche | place
+Das Bild hängt [an der Wand]. | in aus durch | die Wand | place
+Die Kinder spielen [in dem Garten]. | auf aus seit | der Garten | place
+Wir essen heute [in einem Restaurant]. | auf aus durch | das Restaurant | place
+Ich warte [an der Haltestelle]. | aus durch seit | die Haltestelle | place
+Die Milch steht [in dem Kühlschrank]. | aus um durch | der Kühlschrank | place
+Die Katze schläft [auf dem Sofa]. | an aus durch | das Sofa | place
+Der Lehrer steht [an der Tafel]. | in aus durch | die Tafel | place
+Mein Schlüssel ist [in meiner Tasche]. | aus um durch | die Tasche | place
+Meine Schwester ist heute [in der Schule]. | aus um durch | die Schule | place
+Im Sommer sind wir oft [an dem Meer]. | aus durch seit | das Meer | place
+Die Lampe steht [auf dem Schreibtisch]. | in aus durch | der Schreibtisch | place
+Viele Leute sitzen [in dem Zug]. | auf aus um | der Zug | place
+Das Kind sitzt [auf dem Stuhl]. | an aus durch | der Stuhl | place
+Frau Berger arbeitet [in einem Büro]. | auf um durch | das Büro | place
+Das Auto steht [auf dem Parkplatz]. | aus durch seit | der Parkplatz | place
+Ich habe die Fotos [auf meinem Handy]. | an um durch | das Handy | place
+Wir wohnen [in einer Wohnung]. | auf aus um | die Wohnung | place
+Die Kleider sind [in dem Schrank]. | aus um durch | der Schrank | place
+
+## case_dative A2
+Die Apotheke ist [gegenüber dem Bahnhof]. | aus seit durch | der Bahnhof
+Das Hotel liegt [gegenüber der Kirche]. | aus seit ab | die Kirche
+Ich arbeite [ab dem Sommer] in Berlin. | aus gegenüber zu | der Sommer
+Wir gehen [ab der Haltestelle] zu Fuß. | aus seit bei | die Haltestelle
+Ich bringe das Paket [zu der Post]. | aus seit ab | die Post
+Wir räumen [nach der Party] zusammen auf. | aus gegenüber durch | die Party
+Sie hat [seit dem Unfall] Angst vor Autos. | zu bei aus | der Unfall
+Das Kleid ist [aus einem Geschäft] in der Altstadt. | seit zu mit | das Geschäft
+Ich habe die Nachricht [von meiner Chefin] bekommen. | seit aus gegenüber | die Chefin
+Nina macht ein Praktikum [bei einer Zeitung]. | seit aus ab | die Zeitung
+Er ist [mit seinen Kollegen] in die Kantine gegangen. | seit aus gegenüber | die Kollegen pl
+Wir treffen uns [nach der Arbeit] im Biergarten. | aus gegenüber mit | die Arbeit
+Kommst du morgen [zu meiner Feier]? | aus seit gegenüber | die Feier
+Das Brot ist frisch [aus dem Ofen]. | seit bei zu | der Ofen
+Ich habe [seit einem Monat] eine neue Wohnung. | aus gegenüber bei | der Monat
+Er schneidet das Brot [mit einem Messer]. | aus seit bei | das Messer
+Wie komme ich [zu dem Rathaus]? | ab seit mit | das Rathaus
+Sie ist gerade [bei ihrer Freundin] zu Besuch. | aus seit durch | die Freundin
+Die Tasche ist [von meinem Großvater]. | seit gegenüber ab | der Großvater
+Paul hat [nach dem Frühstück] die Zeitung gelesen. | aus gegenüber für | das Frühstück
+
+## case_accusative A2
+Das Auto ist [gegen einen Baum] gefahren. | für ohne aus | der Baum
+Ich nehme eine Tablette [gegen die Kopfschmerzen]. | um durch aus | die Kopfschmerzen pl
+Unsere Mannschaft spielt morgen [gegen den Meister]. | um durch aus | der Meister
+Wir haben eine Radtour [um den Bodensee] gemacht. | ohne gegen für | der Bodensee
+Sie spart Geld [für eine Reise]. | um gegen aus | die Reise
+Er hat die Wohnung [ohne einen Makler] gefunden. | um gegen für | der Makler
+Der Weg führt [durch einen Wald]. | gegen ohne für | der Wald
+Der Ball ist [gegen das Fenster] geflogen. | ohne um für | das Fenster
+Ich habe Karten [für das Konzert] gekauft. | gegen um durch | das Konzert
+Sie ist [ohne ihren Koffer] in den Zug gestiegen. | gegen um durch | der Koffer
+Wir sind mit dem Fahrrad [durch das Dorf] gefahren. | gegen für ohne | das Dorf
+Ich brauche einen Termin [für meine Tochter]. | gegen um durch | die Tochter
+Dieser Tee hilft [gegen den Husten]. | um ohne aus | der Husten
+Sie trägt einen Schal [um den Hals]. | gegen ohne durch | der Hals
+Das Zimmer ist zu klein [für unsere Möbel]. | um gegen aus | die Möbel pl
+Wir mussten [ohne unseren Reiseführer] weiterfahren. | um durch für | der Reiseführer
+Der Einbrecher ist [durch den Keller] ins Haus gekommen. | gegen ohne für | der Keller
+Sie lehnt das Fahrrad [gegen die Mauer]. | für ohne um | die Mauer
+Er hat [für den Test] die ganze Nacht gelernt. | um gegen aus | der Test
+Die Kinder tanzen [um den Weihnachtsbaum]. | gegen für ohne | der Weihnachtsbaum
+
+## case_two_way A2
+Ich hänge das Bild [an die Wand]. | in zwischen mit | die Wand | direction
+Stell die Flasche bitte [in den Kühlschrank]. | aus durch um | der Kühlschrank | direction
+Er legt die Zeitung [auf den Tisch]. | in zwischen an | der Tisch | direction
+Die Katze ist vor dem Hund [unter das Bett] geflohen. | zwischen mit seit | das Bett | direction
+Der Hund liegt [unter dem Tisch]. | zwischen in durch | der Tisch | place
+Wir sind mit dem Auto [über die Brücke] gefahren. | in zwischen aus | die Brücke | direction
+Der Parkplatz ist [hinter dem Supermarkt]. | zwischen aus durch | der Supermarkt | place
+Wir treffen uns um acht [vor dem Kino]. | zwischen aus durch | das Kino | place
+Ich stehe [zwischen meinen Brüdern] auf dem Foto. | in aus durch | die Brüder pl | place
+Die Lampe hängt [über dem Esstisch]. | zwischen in aus | der Esstisch | place
+Die Bank ist [neben der Post]. | zwischen aus durch | die Post | place
+Setz dich doch [neben deine Schwester]. | in aus durch | die Schwester | direction
+Ich war [vor einem Jahr] in Wien. | zwischen auf neben | das Jahr | time
+Wir ziehen [in einem Monat] um. | auf neben zwischen | der Monat | time
+Was machst du [an dem Wochenende]? | in auf neben | das Wochenende | time
+Er wäscht sich [vor dem Essen] die Hände. | auf neben zwischen | das Essen | time
+Wir gehen heute Abend [in das Theater]. | zwischen aus über | das Theater | direction
+Stell die Mülltonne bitte [hinter das Haus]. | zwischen seit mit | das Haus | direction
+Mein Handy ist [hinter das Sofa] gefallen. | zwischen mit seit | das Sofa | direction
+Der Bus hält direkt [vor der Schule]. | zwischen aus durch | die Schule | place
+
+## verb_accusative A2
+Ich warte schon lange [auf den Bus]. | für über um | der Bus | warten
+Wir warten seit zehn Minuten [auf die Kellnerin]. | für an über | die Kellnerin | warten
+Er wartet noch [auf eine Antwort]. | für über an | die Antwort | warten
+Ich denke oft [an meine Großeltern]. | auf für um | die Großeltern pl | denken
+Denkst du bitte [an den Termin]? | auf für um | der Termin | denken
+Sie denkt jeden Tag [an ihren Freund]. | auf für um | der Freund | denken
+Die Kinder freuen sich schon sehr [auf die Ferien]. | an für um | die Ferien pl | sich freuen
+Ich freue mich [auf das Wochenende]. | für an um | das Wochenende | sich freuen
+Er hat sich sehr [über das Geschenk] gefreut. | an um in | das Geschenk | sich freuen
+Meine Oma freut sich immer [über einen Besuch]. | an um für | der Besuch | sich freuen
+Ich interessiere mich [für die Geschichte] der Stadt. | an über auf | die Geschichte | sich interessieren
+Interessierst du dich [für den Kurs]? | an über um | der Kurs | sich interessieren
+Mein Bruder interessiert sich nur [für sein Motorrad]. | an über auf | das Motorrad | sich interessieren
+Wer kümmert sich [um die Katze]? | für an über | die Katze | sich kümmern
+Sie kümmert sich am Nachmittag [um ihre Geschwister]. | für an auf | die Geschwister pl | sich kümmern
+Wir haben lange [über den Film] gesprochen. | für an um | der Film | sprechen
+Die Kollegen sprechen oft [über ihre Chefin]. | an um in | die Chefin | sprechen
+Ich ärgere mich [über das Wetter]. | für an um | das Wetter | sich ärgern
+Er hat sich [über seinen Nachbarn] geärgert. | für an um | der Nachbar | sich ärgern
+Ich danke Ihnen [für die Einladung]. | über an um | die Einladung | danken
+
+## verb_dative A2
+Ich möchte kurz [mit dem Arzt] sprechen. | an nach aus | der Arzt | sprechen
+Hast du schon [mit deiner Lehrerin] gesprochen? | an aus nach | die Lehrerin | sprechen
+Sie telefoniert jeden Abend [mit ihrer Mutter]. | an zu aus | die Mutter | telefonieren
+Er hat eine Stunde [mit seinem Chef] telefoniert. | an zu aus | der Chef | telefonieren
+Ich treffe mich heute [mit einem Freund]. | an zu von | der Freund | sich treffen
+Wir treffen uns morgen [mit den Nachbarn]. | an von nach | die Nachbarn pl | sich treffen
+Wir fangen jetzt [mit der Übung] an. | von aus zu | die Übung | anfangen
+Wann fängst du [mit der Arbeit] an? | von aus zu | die Arbeit | anfangen
+Ich habe heute Nacht [von einem Haus] am Meer geträumt. | aus nach zu | das Haus | träumen
+Sie träumt [von einer Reise] nach Japan. | aus zu an | die Reise | träumen
+Opa erzählt gern [von seiner Kindheit]. | nach zu bei | die Kindheit | erzählen
+Erzähl mir doch [von deinem Urlaub]! | zu an mit | der Urlaub | erzählen
+Eine Touristin hat mich [nach dem Weg] gefragt. | an von mit | der Weg | fragen
+Er fragt den Verkäufer [nach dem Preis]. | an von mit | der Preis | fragen
+Lena hat mich [zu ihrer Party] eingeladen. | an von mit | die Party | einladen
+Ich möchte dich [zu einem Kaffee] einladen. | an von bei | der Kaffee | einladen
+Kannst du mir [bei den Hausaufgaben] helfen? | an zu von | die Hausaufgaben pl | helfen
+Mein Vater hilft uns [bei dem Umzug]. | an zu von | der Umzug | helfen
+Der Kollege hat mir [bei der Bewerbung] geholfen. | an zu von | die Bewerbung | helfen
+Ich fange morgen [mit dem Sprachkurs] an. | von aus zu | der Sprachkurs | anfangen
+
+## case_dative B1
+Er besucht [außer dem Deutschkurs] noch einen Kochkurs. | aus seit zu | der Deutschkurs
+Alle waren pünktlich da, [außer meinem Kollegen]. | seit zu aus | der Kollege
+Sie hat [außer einem Apfel] auch zwei Birnen gegessen. | seit zu mit | der Apfel
+Wir haben [seit dem Umzug] kaum noch Kontakt zu unseren alten Nachbarn. | aus mit gegenüber | der Umzug
+Meine Schwester lebt [seit ihrer Scheidung] allein in einer kleinen Wohnung. | aus mit zu | die Scheidung
+Er ist direkt [nach dem Abitur] für ein Jahr nach Australien gegangen. | aus gegenüber durch | das Abitur
+Die Firma sucht [ab dem Herbst] neue Auszubildende. | aus zu gegenüber | der Herbst
+Das neue Kino liegt genau [gegenüber dem Einkaufszentrum]. | aus seit ab | das Einkaufszentrum
+Ich habe die Information [von einer Mitarbeiterin] der Stadt bekommen. | seit zu außer | die Mitarbeiterin
+Sie hat drei Jahre [bei einem Verlag] in München gearbeitet. | seit aus zu | der Verlag
+Der Schmuck stammt [aus dem Besitz] meiner Urgroßmutter. | seit mit bei | der Besitz
+Kommen Sie bitte mit Ihren Unterlagen [zu dem Gespräch]. | aus seit ab | das Gespräch
+Er hat die Tür [mit einem Draht] geöffnet, weil er den Schlüssel verloren hatte. | seit bei ab | der Draht
+Wir wurden [von unseren Freunden] am Flughafen abgeholt. | seit aus zu | die Freunde pl
+Sie hat sich [bei dem Sport] am Knie verletzt. | aus zu ab | der Sport
+Das Paket lag [seit einer Woche] bei den Nachbarn. | aus mit zu | die Woche
+Der Tisch wurde [aus dem Holz] alter Schiffe gebaut. | seit bei gegenüber | das Holz
+Ich bin [mit der Entscheidung] meiner Eltern einverstanden. | aus seit ab | die Entscheidung
+Biegen Sie bitte [nach der Brücke] links ab. | aus seit außer | die Brücke
+Meine Großmutter war [bei der Geburt] ihrer Enkelin dabei. | aus ab durch | die Geburt
+
+## case_accusative B1
+Der Arzt hat ihr ein Mittel [gegen die Allergie] verschrieben. | um ohne durch | die Allergie
+Ich könnte mir ein Leben [ohne meine Freunde] nicht vorstellen. | um gegen durch | die Freunde pl
+Sie hat den Job [durch eine Freundin] bekommen. | um gegen ohne | die Freundin
+Er hat sich [für seine Verspätung] entschuldigt. | um gegen durch | die Verspätung
+Wir sind stundenlang [durch die Altstadt] gelaufen und haben kein Café gefunden. | gegen für ohne | die Altstadt
+Das Paar hat [gegen den Willen] der Eltern geheiratet. | um durch für | der Wille
+Es gibt rund [um den See] einen schönen Wanderweg. | gegen ohne für | der See
+Diese Wohnung ist ideal [für eine Familie] mit kleinen Kindern. | um gegen durch | die Familie
+Ich schaffe die Prüfung nicht [ohne deine Hilfe]. | um gegen für | die Hilfe
+Die Firma hat [durch den Umzug] viele Kunden verloren. | um gegen für | der Umzug
+Er ist mit dem Kopf [gegen die Tür] gestoßen. | für ohne um | die Tür
+Der Kellner hat sich [um einen Euro] verrechnet. | gegen ohne für | der Euro
+Sie hat das Formular [für ihren Vater] ausgefüllt, weil er wenig Deutsch spricht. | um gegen durch | der Vater
+Ich bin zum ersten Mal [ohne meine Eltern] in den Urlaub gefahren. | um gegen durch | die Eltern pl
+Das Wasser ist [durch die Decke] ins Wohnzimmer getropft. | gegen für ohne | die Decke
+Wir haben das alte Sofa [gegen einen Sessel] getauscht. | um durch ohne | der Sessel
+Die Kinder haben sich [um das Feuer] gesetzt und Lieder gesungen. | durch für ohne | das Feuer
+Ich habe mir [für das Vorstellungsgespräch] eine neue Jacke gekauft. | um gegen durch | das Vorstellungsgespräch
+Er hat den Schrank [ohne eine Anleitung] aufgebaut. | um gegen für | die Anleitung
+Das Konzert wurde [durch den Regen] unterbrochen. | um ohne für | der Regen
+
+## case_two_way B1
+Ich habe den Brief gestern [in den Briefkasten] geworfen. | zwischen aus seit | der Briefkasten | direction
+Die Unterlagen liegen [in der Schublade] neben den Stiften. | aus zwischen durch | die Schublade | place
+Sie hat den Spiegel [über das Waschbecken] gehängt. | zwischen aus mit | das Waschbecken | direction
+Das Dorf liegt [an einem Fluss] in der Nähe von Passau. | zwischen aus durch | der Fluss | place
+Er hat sich im Bus [neben eine Dame] mit Hund gesetzt. | in aus durch | die Dame | direction
+Die Kinder haben sich [hinter dem Vorhang] versteckt. | zwischen aus durch | der Vorhang | place
+Wir haben den Teppich [unter den Tisch] gelegt. | zwischen aus mit | der Tisch | direction
+Bitte stellen Sie das Auto nicht [vor die Einfahrt]! | zwischen aus durch | die Einfahrt | direction
+Wir müssen [vor der Abfahrt] noch tanken. | auf neben zwischen | die Abfahrt | time
+Er hat [in der Nacht] schlecht geschlafen. | auf neben zwischen | die Nacht | time
+Die Wohnung liegt genau [über einer Bäckerei]. | zwischen aus durch | die Bäckerei | place
+Der Bauernhof liegt [zwischen den Feldern] am Rand des Dorfes. | aus durch mit | die Felder pl | place
+Ich habe meine Brille [zwischen die Bücher] gelegt. | aus durch mit | die Bücher pl | direction
+Wir sind mit der Seilbahn [auf den Berg] gefahren. | unter zwischen aus | der Berg | direction
+Viele Familien fahren im August [an die Küste]. | aus unter zwischen | die Küste | direction
+Sie arbeitet seit Kurzem [an einer Universität] in Graz. | zwischen aus durch | die Universität | place
+Das Fest findet [auf dem Marktplatz] statt. | zwischen aus durch | der Marktplatz | place
+Der Kellner hat den Kaffee [über meine Hose] geschüttet. | zwischen aus seit | die Hose | direction
+Die Prüfung ist schon [in einer Woche]. | auf neben zwischen | die Woche | time
+Ich habe den Schlüssel [unter der Matte] gefunden. | zwischen aus durch | die Matte | place
+
+## case_genitive B1
+Ich kann heute [wegen der Grippe] nicht arbeiten. | trotz statt innerhalb | die Grippe
+Der Flug fällt [wegen eines Streiks] aus. | trotz statt innerhalb | der Streik
+Wir sind [trotz des Regens] spazieren gegangen. | statt innerhalb außerhalb | der Regen
+Bitte schalten Sie [während des Unterrichts] Ihr Handy aus. | trotz statt anhand | der Unterricht
+Sie hat [statt des Autos] das Fahrrad genommen. | während anhand innerhalb | das Auto
+Niemand darf [während der Prüfung] sprechen. | statt trotz anhand | die Prüfung
+Er ist [trotz seiner Erkältung] zur Arbeit gegangen. | statt anhand innerhalb | die Erkältung
+Die Straße ist [wegen einer Baustelle] gesperrt. | statt trotz während | die Baustelle
+Ich habe [während meines Studiums] in einem Café gejobbt. | anhand mithilfe laut | das Studium
+Das Spiel findet [trotz des Wetters] statt. | anhand mithilfe innerhalb | das Wetter
+Wir nehmen [statt des Aufzugs] die Treppe. | während anhand innerhalb | der Aufzug
+Sie blieb [wegen ihrer Kinder] zu Hause. | während anhand innerhalb | die Kinder pl
+Viele Geschäfte haben [während der Feiertage] geschlossen. | anhand statt mithilfe | die Feiertage pl
+Der Zug kam [wegen eines Unfalls] zu spät. | statt anhand innerhalb | der Unfall
+Er trinkt morgens [statt eines Kaffees] lieber einen Tee. | während innerhalb anhand | der Kaffee
+Das Paar kaufte das Haus [trotz des Preises]. | während innerhalb mithilfe | der Preis
+Ich habe [während der Fahrt] geschlafen. | anhand mithilfe laut | die Fahrt
+Sie ruft [wegen der Rechnung] noch einmal an. | während innerhalb mithilfe | die Rechnung
+Wir haben [trotz des Lärms] gut geschlafen. | innerhalb anhand mithilfe | der Lärm
+Nimm doch [statt des Zuckers] etwas Honig. | während innerhalb trotz | der Zucker
+
+## verb_accusative B1
+Ich erinnere mich gern [an meine Schulzeit]. | auf über um | die Schulzeit | sich erinnern
+Kannst du dich noch [an den Namen] des Hotels erinnern? | auf über für | der Name | sich erinnern
+Nach einem Monat hat er sich [an das Klima] gewöhnt. | auf über für | das Klima | sich gewöhnen
+Sie muss sich erst [an ihre Brille] gewöhnen. | auf um über | die Brille | sich gewöhnen
+Achten Sie bitte [auf die Stufe]! | an über um | die Stufe | achten
+Beim Einkaufen achtet sie immer [auf den Preis]. | an um für | der Preis | achten
+Er hat noch nicht [auf meine Nachricht] geantwortet. | an über für | die Nachricht | antworten
+Warum antwortest du nicht [auf meine Frage]? | an über um | die Frage | antworten
+Der Gast bittet [um die Rechnung]. | für über an | die Rechnung | bitten
+Darf ich Sie [um einen Gefallen] bitten? | für an auf | der Gefallen | bitten
+Die Nachbarn haben sich [über den Lärm] beschwert. | für um an | der Lärm | sich beschweren
+Ein Kunde beschwert sich [über die Lieferung]. | für um auf | die Lieferung | sich beschweren
+Mein Bruder hat sich [um eine Stelle] in Hamburg beworben. | über an in | die Stelle | sich bewerben
+Sie bewirbt sich [um ein Stipendium]. | über an in | das Stipendium | sich bewerben
+Wir haben uns [für das Haus] am See entschieden. | um über an | das Haus | sich entscheiden
+Er hat sich im Urlaub [in eine Italienerin] verliebt. | an um für | die Italienerin | sich verlieben
+Als Kind habe ich [an den Weihnachtsmann] geglaubt. | auf um über | der Weihnachtsmann | glauben
+Ich kann mich bei der Musik nicht [auf meine Arbeit] konzentrieren. | an für über | die Arbeit | sich konzentrieren
+Die Klasse bereitet sich [auf die Prüfung] vor. | an über um | die Prüfung | sich vorbereiten
+Er hat sich zu Hause gut [auf das Gespräch] vorbereitet. | an über um | das Gespräch | sich vorbereiten
+
+## verb_dative B1
+Viele Schüler nehmen [an dem Ausflug] teil. | auf für über | der Ausflug | teilnehmen
+Möchten Sie [an einem Sprachkurs] teilnehmen? | auf mit zu | der Sprachkurs | teilnehmen
+Sie hat letztes Jahr [an der Konferenz] teilgenommen. | auf mit zu | die Konferenz | teilnehmen
+Dieser Schlüssel gehört [zu dem Auto] meines Vaters. | an mit aus | das Auto | gehören
+Ein Ei gehört für mich [zu einem Frühstück] am Sonntag. | an mit von | das Frühstück | gehören
+Wir gratulieren dir herzlich [zu der Hochzeit]. | an von mit | die Hochzeit | gratulieren
+Alle haben ihm [zu seinem Erfolg] gratuliert. | an von mit | der Erfolg | gratulieren
+Er hat sich [von seinen Kollegen] verabschiedet. | an aus zu | die Kollegen pl | sich verabschieden
+Ich möchte mich noch [von deiner Mutter] verabschieden. | an aus zu | die Mutter | sich verabschieden
+Sie beschäftigt sich in ihrer Freizeit [mit der Geschichte] ihrer Familie. | an von zu | die Geschichte | sich beschäftigen
+Der Artikel beschäftigt sich [mit dem Problem] der hohen Mieten. | an von zu | das Problem | sich beschäftigen
+Unser Ausflug hängt [von dem Wetter] ab. | an aus mit | das Wetter | abhängen
+Die Kosten hängen [von der Größe] der Wohnung ab. | an aus mit | die Größe | abhängen
+Die Prüfung besteht [aus einem Gespräch] und zwei Texten. | von an mit | das Gespräch | bestehen
+Das Frühstück besteht bei uns meistens [aus einem Brot] mit Käse. | von an zu | das Brot | bestehen
+Mein kleiner Sohn fürchtet sich [vor dem Gewitter]. | an von aus | das Gewitter | sich fürchten
+Viele Kinder fürchten sich [vor einem Hund] ohne Leine. | an aus von | der Hund | sich fürchten
+Sie leidet sehr [unter dem Stress] im Büro. | aus von zu | der Stress | leiden
+Er leidet [unter der Trennung] von seiner Freundin. | aus von zu | die Trennung | leiden
+Wir beschäftigen uns heute [mit den Adjektiven]. | an von zu | die Adjektive pl | sich beschäftigen
+
+## case_dative B2
+Die Zahl der Radfahrer ist [laut einer Studie] deutlich gestiegen. | außer gegenüber bei | die Studie
+Der Zug soll [laut dem Fahrplan] um zehn Uhr abfahren. | außer aus bei | der Fahrplan
+Es wird [laut dem Wetterbericht] am Abend schneien. | außer gegenüber mit | der Wetterbericht
+Die Firma zahlt [außer dem Gehalt] auch einen Bonus. | aus seit zu | das Gehalt
+Er hat [außer seiner Muttersprache] noch vier weitere Sprachen gelernt. | seit laut ab | die Muttersprache
+Sie verhält sich [gegenüber ihren Kollegen] immer sehr höflich. | laut aus außer | die Kollegen pl
+Die Firma ist [gegenüber der Konkurrenz] deutlich im Vorteil. | aus seit zu | die Konkurrenz
+Das Unternehmen hat [seit der Gründung] mehr als tausend Mitarbeiter eingestellt. | außer gegenüber aus | die Gründung
+Die neue Regelung gilt [ab dem Zeitpunkt] der Veröffentlichung. | aus laut gegenüber | der Zeitpunkt
+Der Roman wurde [aus dem Französischen] übersetzt. | seit bei laut | das Französische
+Das Projekt wurde [von der Stiftung] finanziell unterstützt. | aus seit gegenüber | die Stiftung
+Er hat den Vertrag erst [nach einer Beratung] mit seinem Anwalt unterschrieben. | aus gegenüber außer | die Beratung
+Wir stehen [mit dem Hersteller] in regelmäßigem Kontakt. | aus ab seit | der Hersteller
+Die Künstlerin hat [bei einem Wettbewerb] den ersten Preis gewonnen. | aus gegenüber laut | der Wettbewerb
+Sie ist [zu der Überzeugung] gelangt, dass sie kündigen muss. | aus seit gegenüber | die Überzeugung
+Die Daten stammen [aus einer Umfrage] unter Studierenden. | mit laut zu | die Umfrage
+Das Museum ist [seit der Renovierung] wieder für Besucher geöffnet. | aus außer gegenüber | die Renovierung
+Die Ware wird [ab einem Bestellwert] von fünfzig Euro kostenlos geliefert. | aus gegenüber seit | der Bestellwert
+Er reagierte [mit einem Lächeln] auf die unfreundliche Bemerkung. | seit gegenüber laut | das Lächeln
+Das Gebäude wurde [nach den Plänen] einer jungen Architektin errichtet. | seit aus gegenüber | die Pläne pl
+
+## case_accusative B2
+Die Anwohner protestieren [gegen den Bau] einer Autobahn. | um ohne durch | der Bau
+Die Firma konnte ihren Umsatz [durch den Verkauf] im Internet verdoppeln. | um gegen für | der Verkauf
+Der Umsatz ist im letzten Jahr [um ein Drittel] gestiegen. | gegen durch ohne | das Drittel
+Das Verfahren wurde [ohne eine Begründung] eingestellt. | um gegen für | die Begründung
+Er hat [gegen die Regeln] der Hausordnung verstoßen. | um für ohne | die Regeln pl
+Die Ergebnisse sind [für die Forschung] von großer Bedeutung. | um gegen ohne | die Forschung
+Das Medikament wurde [durch einen Zufall] entdeckt. | gegen um für | der Zufall
+Sie hat sich [durch ihre Erfahrung] schnell in das Thema eingearbeitet. | um gegen für | die Erfahrung
+Wir tauschen die defekte Ware selbstverständlich [gegen ein Neugerät] um. | durch ohne aus | das Neugerät
+Das Team kann die Frist [ohne die Unterstützung] der Kollegen nicht einhalten. | um gegen für | die Unterstützung
+Die Versicherung zahlt nur [für den Schaden] am Fahrzeug. | um gegen durch | der Schaden
+Der Prozess dreht sich [um eine Erbschaft] in Millionenhöhe. | gegen ohne durch | die Erbschaft
+Der Vorschlag wurde [gegen die Stimmen] der Mieter angenommen. | um aus für | die Stimmen pl
+Das Licht fällt [durch ein Fenster] in der Decke. | um ohne für | das Fenster
+Er wurde [für seine Verdienste] um die Stadt geehrt. | gegen ohne aus | die Verdienste pl
+Die Veranstaltung musste [um einen Tag] verschoben werden. | gegen durch ohne | der Tag
+Die Stadt hat [durch das Hochwasser] große Schäden erlitten. | um für ohne | das Hochwasser
+Man kann das Gerät auch [ohne ein Passwort] benutzen. | um gegen durch | das Passwort
+Die Kritik richtet sich vor allem [gegen die Leitung] des Hauses. | um durch ohne | die Leitung
+Es gibt seit Wochen Streit [um das Grundstück] am See. | durch gegen ohne | das Grundstück
+
+## case_two_way B2
+Der Konzern hat seinen Hauptsitz [in die Schweiz] verlegt. | unter zwischen neben | die Schweiz | direction
+Die Kosten liegen deutlich [über dem Durchschnitt]. | an zwischen neben | der Durchschnitt | place
+Der Autor beschreibt das Leben [in einem Dorf] an der Nordsee. | zwischen unter durch | das Dorf | place
+Die Temperatur ist in der Nacht [unter den Gefrierpunkt] gefallen. | zwischen neben an | der Gefrierpunkt | direction
+Der Fahrer hat das Taxi direkt [vor den Eingang] gestellt. | zwischen aus durch | der Eingang | direction
+Der Gärtner hat die Werkzeuge [hinter den Schuppen] geräumt. | zwischen seit durch | der Schuppen | direction
+Die Zeugin saß im Gerichtssaal [neben ihrem Anwalt]. | in zwischen durch | der Anwalt | place
+Der Dirigent trat [vor das Publikum] und verbeugte sich. | zwischen aus seit | das Publikum | direction
+Der Tunnel [zwischen den Inseln] wurde erst vor wenigen Jahren eröffnet. | über aus mit | die Inseln pl | place
+Das Schiff ist am Morgen [in den Hafen] gefahren. | auf über unter | der Hafen | direction
+Der Wissenschaftler hat mehrere Jahre [an einem Institut] in Zürich geforscht. | zwischen unter aus | das Institut | place
+Die Skulptur wurde [auf den Platz] vor dem Rathaus gestellt. | zwischen aus unter | der Platz | direction
+Die Kletterer übernachteten [in einer Hütte] auf dem Gipfel. | zwischen über aus | die Hütte | place
+Wir sollten das Thema [vor der Sitzung] noch einmal besprechen. | unter neben zwischen | die Sitzung | time
+Die Ausstellung wird [in einem Jahr] auch in Dresden gezeigt. | auf neben zwischen | das Jahr | time
+Er lehnte die Leiter vorsichtig [an den Apfelbaum]. | zwischen aus unter | der Apfelbaum | direction
+Das Archiv befindet sich [unter dem Museum]. | zwischen aus durch | das Museum | place
+Die Wanderer stiegen langsam [über den Zaun]. | zwischen aus mit | der Zaun | direction
+Die Band trat [auf einer Bühne] mitten im Wald auf. | unter zwischen aus | die Bühne | place
+Sie hat [an dem Abend] der Preisverleihung kein Wort gesagt. | auf neben zwischen | der Abend | time
+
+## case_genitive B2
+Die Veranstaltung wurde [aufgrund des Wetters] abgesagt. | anhand mithilfe innerhalb | das Wetter
+Bitte bezahlen Sie die Rechnung [innerhalb einer Woche]. | aufgrund anhand trotz | die Woche
+Das Hotel liegt etwas [außerhalb der Stadt]. | anhand aufgrund während | die Stadt
+Der Lehrer erklärt die Regel [anhand eines Beispiels]. | während innerhalb trotz | das Beispiel
+Wir konnten das Rätsel [mithilfe eines Computers] lösen. | während innerhalb außerhalb | der Computer
+Er hat die Stelle [aufgrund seiner Erfahrung] bekommen. | innerhalb außerhalb während | die Erfahrung
+Die Praxis ist [außerhalb der Sprechzeiten] telefonisch erreichbar. | anhand mithilfe aufgrund | die Sprechzeiten pl
+Sie hat ihre Dissertation [innerhalb eines Jahres] geschrieben. | anhand aufgrund mithilfe | das Jahr
+Die Polizei hat den Täter [anhand seiner Fingerabdrücke] identifiziert. | trotz während innerhalb | die Fingerabdrücke pl
+Viele Wege sind [aufgrund der Lawinengefahr] geschlossen. | anhand mithilfe innerhalb | die Lawinengefahr
+Man kann den Text [mithilfe einer App] übersetzen. | während innerhalb aufgrund | die App
+Der Antrag muss [innerhalb der Frist] eingereicht werden. | anhand aufgrund mithilfe | die Frist
+Das Unternehmen verlor [aufgrund eines Fehlers] viele Kunden. | anhand mithilfe innerhalb | der Fehler
+Die Forscher zeigen die Entwicklung [anhand einer Grafik]. | trotz während außerhalb | die Grafik
+Er lebt mit seiner Familie [außerhalb des Dorfes]. | anhand mithilfe während | das Dorf
+Die Mannschaft hat [trotz der Niederlage] gute Laune. | anhand mithilfe innerhalb | die Niederlage
+Sie hat den Schrank [mithilfe der Anleitung] in einer Stunde aufgebaut. | während außerhalb innerhalb | die Anleitung
+Rauchen ist nur [außerhalb des Gebäudes] erlaubt. | anhand aufgrund während | das Gebäude
+Er hat [statt eines Briefes] nur eine kurze Nachricht geschickt. | während innerhalb anhand | der Brief
+Die Zahl der Anfragen hat sich [während der Sommermonate] verdoppelt. | anhand statt mithilfe | die Sommermonate pl
+
+## verb_accusative B2
+Sie verzichtet seit einem Jahr [auf ihr Auto]. | an um für | das Auto | verzichten
+Wir können leider nicht [auf deine Hilfe] verzichten. | an für über | die Hilfe | verzichten
+Du kannst dich immer [auf deine Freunde] verlassen. | an um für | die Freunde pl | sich verlassen
+Ich habe mich [auf den Wetterbericht] verlassen und keinen Schirm mitgenommen. | an um über | der Wetterbericht | sich verlassen
+Die Firma hat bisher nicht [auf unsere Beschwerde] reagiert. | an um für | die Beschwerde | reagieren
+Manche Menschen reagieren empfindlich [auf die Sonne]. | an um für | die Sonne | reagieren
+Der Reiseleiter hat die Gäste [auf die Gefahr] hingewiesen. | an für um | die Gefahr | hinweisen
+Ein Schild weist die Besucher [auf den Notausgang] hin. | an für über | der Notausgang | hinweisen
+Der Autor bezieht sich [auf eine Studie] aus dem letzten Jahr. | an über für | die Studie | sich beziehen
+Diese Kritik bezieht sich nur [auf den Schluss] des Films. | an um für | der Schluss | sich beziehen
+Zu wenig Schlaf wirkt sich negativ [auf die Gesundheit] aus. | an für um | die Gesundheit | sich auswirken
+Der Lärm hat sich [auf seine Konzentration] ausgewirkt. | an für über | die Konzentration | sich auswirken
+Das Hotel verfügt [über einen Pool] und eine Sauna. | auf um für | der Pool | verfügen
+Die Bewerberin verfügt [über eine Ausbildung] als Köchin. | auf an für | die Ausbildung | verfügen
+Der Verein setzt sich [für die Rechte] von Mietern ein. | an um über | die Rechte pl | sich einsetzen
+Sie hat sich stark [für den Erhalt] des Parks eingesetzt. | an um auf | der Erhalt | sich einsetzen
+Bei dem Bild handelt es sich [um eine Fälschung]. | über an für | die Fälschung | sich handeln
+Es handelt sich dabei [um ein Missverständnis]. | über an auf | das Missverständnis | sich handeln
+Die Kollegin hat sich [für ihr Team] eingesetzt. | um über an | das Team | sich einsetzen
+Das Unternehmen reagierte schnell [auf die Kritik] der Kunden. | an um für | die Kritik | reagieren
+
+## verb_dative B2
+Er zweifelt [an der Echtheit] der Unterschrift. | von nach aus | die Echtheit | zweifeln
+Viele Fans zweifeln inzwischen [an dem Erfolg] der Mannschaft. | von nach mit | der Erfolg | zweifeln
+Die Polizei warnt [vor einem Betrüger] in der Innenstadt. | an nach zu | der Betrüger | warnen
+Der Arzt hat ihn [vor den Folgen] gewarnt. | an von zu | die Folgen pl | warnen
+Ich möchte mich [nach den Öffnungszeiten] erkundigen. | von an mit | die Öffnungszeiten pl | sich erkundigen
+Sie hat sich am Telefon [nach dem Zustand] des Patienten erkundigt. | von an mit | der Zustand | sich erkundigen
+Jeder kann etwas [zu dem Umweltschutz] beitragen. | an von nach | der Umweltschutz | beitragen
+Ihre Ideen haben viel [zu dem Gelingen] des Projekts beigetragen. | an von nach | das Gelingen | beitragen
+Stress kann auf Dauer [zu einer Krankheit] führen. | an von nach | die Krankheit | führen
+Das Gespräch hat leider nicht [zu einer Lösung] geführt. | an von nach | die Lösung | führen
+Wir gehen [von einem Irrtum] aus. | nach an zu | der Irrtum | ausgehen
+Die Experten gehen [von einer Erholung] der Wirtschaft aus. | nach an zu | die Erholung | ausgehen
+Das neue Modell unterscheidet sich kaum [von dem Vorgänger]. | zu aus nach | der Vorgänger | sich unterscheiden
+Worin unterscheidet sich dein Vorschlag [von meinem Plan]? | zu aus nach | der Plan | sich unterscheiden
+Die Verkäuferin hat mich [von der Qualität] des Stoffes überzeugt. | an nach zu | die Qualität | überzeugen
+Er konnte seine Eltern [von seiner Idee] überzeugen. | an nach zu | die Idee | überzeugen
+Der Fehler führte [zu einem Stromausfall] im ganzen Viertel. | an von nach | der Stromausfall | führen
+Das Radio warnt [vor dem Sturm]. | an zu aus | der Sturm | warnen
+Ich zweifle manchmal [an meinem Gedächtnis]. | von nach aus | das Gedächtnis | zweifeln
+Er erkundigte sich [nach einem Zimmer] mit Balkon. | von an mit | das Zimmer | sich erkundigen

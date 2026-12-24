@@ -1,6 +1,6 @@
 # Randnotiz: Practice Tab Spec (Präpositionen)
 
-Status: Draft v0.1, waiting for Dylan's review. No feature code exists yet.
+Status: Steps 1 to 4 of section 10 are built. The screens wait for the Stitch designs, and AI questions come after them.
 Last updated: 2026-12-24
 Companion to: [practice-screens.md](../practice-screens.md) (design and Stitch prompts), [1-randnotiz-development-plan.md](1-randnotiz-development-plan.md)
 
@@ -113,6 +113,8 @@ Rules for every question:
 
 The one-preposition rule is the easiest to break. *Das Geschenk ist ___ ___ Lehrerin* may not offer both *für* and *von*, because both work.
 
+Two prepositions double as conjunctions, which can make a second article right. *statt* is only used with nouns that show the genitive (*statt des Aufzugs*). *außer* is only used in the sense of "besides" (*außer dem Gehalt auch einen Bonus*).
+
 **Step 1** offers four prepositions: the answer and three wrong ones.
 
 **Step 2** offers three article forms, worked out by code and never by AI: the noun's own nominative, accusative and dative forms, filled up to three from the rest of the same article's forms. For `case_genitive` the dative form is left out, because many speakers do use the dative after *wegen* and *trotz*. Articles are *der*, *ein*, *mein*, *dein*, *sein*, *ihr* and *unser*.
@@ -136,7 +138,7 @@ Built in the app from the question's stored facts, in the interface language.
 
 | Situation | English | German |
 |---|---|---|
-| Fixed case | "mit" always takes the dative. der Bus → dem Bus | „mit“ steht immer mit Dativ. der Bus → dem Bus |
+| Fixed case | "mit" takes the dative. der Bus → dem Bus | „mit“ steht mit Dativ. der Bus → dem Bus |
 | Two-way, direction | Wohin? Movement towards a place takes the accusative. die Wand → die Wand | Wohin? Bei einer Richtung steht der Akkusativ. die Wand → die Wand |
 | Two-way, place | Wo? A fixed place takes the dative. die Wand → der Wand | Wo? Bei einem Ort steht der Dativ. die Wand → der Wand |
 | Two-way, time | Wann? With a time, "vor" takes the dative. | Wann? Bei der Zeit steht „vor“ mit Dativ. |
@@ -151,7 +153,7 @@ Built in the app from the question's stored facts, in the interface language.
 
 20 questions for each open topic and level. That is 20 combinations (3 at A1, 5 at A2, 6 at B1, 6 at B2) and **400 questions**.
 
-Claude writes them, and they pass the same checks as AI questions (section 5.3) before they are committed. The source of truth is `backend/practice/question-bank-v1.json`. A script generates the seed migration from it, and a test checks that both match.
+Claude wrote them. They pass the code checks of section 5.3 and were read through once more by Claude, but not yet by the AI check or a German speaker. The source of truth is `backend/practice/questions-v1.txt`. `backend/scripts/build_practice_bank.ts` checks it and generates the seed migration, and a test checks that both match.
 
 ## 4. How a round works
 
@@ -169,7 +171,7 @@ Leaving in the middle needs no confirmation. Every finished question is already 
 
 1. Look at the learner's `error_events` from the last 30 days. For each topic, count the different entries that contain one of its rules. Skip rows with `possible_stt_artifact`.
 2. Suggest the open topic with the highest count. On a tie, take the most recent mistake.
-3. No such mistakes: suggest the topic with the lowest share of correct answers, among topics with at least 10 answers.
+3. No such mistakes: suggest the topic with the lowest share of correct answers, among topics with at least 10 answers and at least one mistake.
 4. Neither: suggest the first open topic that has not been practised, in the order of section 3.1.
 
 The card says why: "From your journal: 4 entries in 30 days", "You found this one tricky" or "A good place to start".
@@ -320,7 +322,7 @@ Questions are retired, never deleted, because answers refer to them.
 
 ## 7. Data
 
-Migration `0006_practice.sql` creates the tables. `0007_practice_question_bank_v1.sql` adds the 400 questions. Use the next free numbers if others were added in the meantime.
+Migration `0006_practice.sql` creates the tables and functions. `0007_practice_question_bank_v1.sql` adds the 400 questions.
 
 ```sql
 create table public.practice_questions (
@@ -472,13 +474,13 @@ The mock backend needs about 12 questions covering all topics, and switches for 
 
 ## 10. Build order
 
-1. Syllabus file and article logic, with tests
-2. Migration 0006, SQL tests, the two database functions
-3. The 400 starting questions and migration 0007
-4. App logic, repository and mock data
-5. Screens, from the finished Stitch designs
-6. `grow-practice-bank`, the two prompts and the 100-question quality check
-7. Privacy text, then a run-through on a real iPhone
+1. [x] Syllabus file and article logic, with tests
+2. [x] Migration 0006, SQL tests, the two database functions
+3. [x] The 400 starting questions and migration 0007
+4. [x] App logic, repository and mock data
+5. [ ] Screens, from the finished Stitch designs
+6. [ ] `grow-practice-bank`, the two prompts and the 100-question quality check
+7. [ ] Privacy text, then a run-through on a real iPhone
 
 Steps 1 to 4 do not depend on the design. After step 5 the tab is usable with the starting bank, and step 6 makes it grow.
 

@@ -3,11 +3,15 @@ import Foundation
 /// In-memory stand-in for Supabase and the `correct-entry` Edge Function.
 /// One actor implements every data protocol so entries, corrections and
 /// error events stay consistent with each other.
-actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, ProfileRepository {
+actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, ProfileRepository, PracticeRepository {
     struct Options: Sendable {
         var latency: Duration = .milliseconds(900)
         var simulateSaveFailure = false
         var simulateCorrectionUnavailable = false
+        /// Every practice call fails, as without a connection.
+        var simulatePracticeOffline = false
+        /// The question bank is empty.
+        var simulateNoPracticeQuestions = false
     }
 
     static let promptVersion = "mock-v1"
@@ -20,6 +24,9 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
     private var corrections: [UUID: CorrectionOutcome] = [:]
     private var events: [ErrorEvent] = []
     private var privacyAccepted: Date?
+    private var level: PracticeLevel?
+    private(set) var practiceAnswers: [PracticeAnswer] = []
+    private(set) var practiceReports: [PracticeReport] = []
 
     init(
         options: Options = Options(),
@@ -133,6 +140,73 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
     func acceptPrivacyNotice() async throws {
         try await simulateNetwork(fast: true)
         privacyAccepted = now()
+    }
+
+    // MARK: PracticeRepository
+
+    func practiceLevel() async throws -> PracticeLevel? {
+        try await simulatePracticeNetwork()
+        return level
+    }
+
+    func setPracticeLevel(_ level: PracticeLevel) async throws {
+        try await simulatePracticeNetwork()
+        self.level = level
+    }
+
+    func practiceOverview() async throws -> [PracticeTopicStats] {
+        try await simulatePracticeNetwork()
+        let since = now().addingTimeInterval(-30 * 86_400)
+        let reported = Set(practiceReports.map(\.questionID))
+        let topics = Dictionary(uniqueKeysWithValues: MockPracticeData.questions.map { ($0.id, $0.topic) })
+        return PracticeTopic.allCases.map { topic in
+            let mistakes = events.filter {
+                $0.createdAt >= since && !$0.possibleSTTArtifact
+                    && MockPracticeData.journalRules[topic, default: []].contains($0.ruleID)
+            }
+            let answers = practiceAnswers
+                .filter { !$0.isRetry && !reported.contains($0.questionID) && topics[$0.questionID] == topic }
+                .suffix(20)
+            return PracticeTopicStats(
+                topic: topic,
+                journalEntries: Set(mistakes.map(\.entryID)).count,
+                lastJournalMistake: mistakes.map(\.createdAt).max(),
+                answered: answers.count,
+                correct: answers.count { $0.prepositionCorrect && $0.determinerCorrect }
+            )
+        }
+    }
+
+    /// Simpler than `get_practice_round`: missed questions first, then the rest at random.
+    func loadRound(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion] {
+        try await simulatePracticeNetwork()
+        if options.simulateNoPracticeQuestions { return [] }
+        let reported = Set(practiceReports.map(\.questionID))
+        let lastAnswers = Dictionary(practiceAnswers.map { ($0.questionID, $0) }, uniquingKeysWith: { _, last in last })
+        func isMissed(_ question: PracticeQuestion) -> Bool {
+            lastAnswers[question.id].map { !($0.prepositionCorrect && $0.determinerCorrect) } ?? false
+        }
+        let open = MockPracticeData.questions.filter {
+            $0.level <= level && !reported.contains($0.id) && (choice == .mixed || choice == .topic($0.topic))
+        }
+        return Array((open.filter(isMissed) + open.filter { !isMissed($0) }.shuffled()).prefix(10))
+    }
+
+    func saveAnswers(_ answers: [PracticeAnswer]) async throws {
+        try await simulatePracticeNetwork()
+        for answer in answers where !practiceAnswers.contains(where: { $0.id == answer.id }) {
+            practiceAnswers.append(answer)
+        }
+    }
+
+    func report(_ report: PracticeReport) async throws {
+        try await simulatePracticeNetwork()
+        practiceReports.append(report)
+    }
+
+    private func simulatePracticeNetwork() async throws {
+        try await simulateNetwork(fast: true)
+        if options.simulatePracticeOffline { throw RandnotizError.network }
     }
 
     // MARK: Private
