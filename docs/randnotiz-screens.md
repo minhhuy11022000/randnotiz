@@ -21,7 +21,7 @@ This file describes the screens, components, and states for the Randnotiz iOS MV
 - Surface (cards, input area): #F0EDE5.
 - Primary text: #2F3A46 (slate). Secondary text: #5B6670. Not pure black.
 - Primary accent (Save and main actions): #3F6F9C (dusty blue). One accent only.
-- Correction highlight: #FCE7A1 (soft yellow). Not red.
+- Correction highlight: #FCE7A1 (soft yellow). Not red. One exception: the learner's wrong words in Practice are struck through in red (#B3261E light, #F28B82 dark).
 - Dark mode: background #1E2630, accent #7FA7CC. Do not invert colours directly.
 - Accessibility: pastel is pleasant but must still work. Body text must meet WCAG AA contrast (at least 4.5:1 against its background). Test every text and background pair, especially for correction highlights.
 

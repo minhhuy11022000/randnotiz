@@ -36,6 +36,30 @@ struct PracticeRound: Sendable {
 
         /// Right only when both steps were right on the first try.
         var isCorrect: Bool { prepositionCorrect == true && determinerCorrect == true }
+
+        /// What to strike through and what to put next to it. `nil` until both steps
+        /// are answered, and when both were right.
+        var mistake: Mistake? {
+            guard !isCorrect, let chosenPreposition, let chosenDeterminer, let chosenText else { return nil }
+            // "im" and "am" cannot be split, so they are corrected as a whole.
+            let canSplit = chosenText.contains(" ") && question.contraction == nil
+            if canSplit, determinerCorrect == true {
+                return Mistake(before: nil, wrong: chosenPreposition, right: question.preposition, after: chosenDeterminer)
+            }
+            if canSplit, prepositionCorrect == true {
+                return Mistake(before: chosenPreposition, wrong: chosenDeterminer, right: question.determiner, after: nil)
+            }
+            return Mistake(before: nil, wrong: chosenText, right: question.answerText, after: nil)
+        }
+    }
+
+    /// The wrong part of an answer. The part that was right stays outside the correction:
+    /// "gegenüber einem" for "bei einem" is wrong "gegenüber", right "bei", after "einem".
+    struct Mistake: Hashable, Sendable {
+        let before: String?
+        let wrong: String
+        let right: String
+        let after: String?
     }
 
     let id: UUID

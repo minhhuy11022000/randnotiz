@@ -34,6 +34,10 @@ enum Theme {
         static let highlight = Color(light: 0xFCE7A1, dark: 0x4A4126)
         /// Text on `highlight`. Dark 8.0:1.
         static let onHighlight = Color(light: 0x2F3A46, dark: 0xF3E6B3)
+
+        /// The learner's wrong words in Practice, always struck through. The only red in the
+        /// app. Light 6.2:1 on background and 5.6:1 on surface, dark 6.4:1 and 5.3:1.
+        static let mistake = Color(light: 0xB3261E, dark: 0xF28B82)
     }
 
     enum Radius {

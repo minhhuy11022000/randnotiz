@@ -121,18 +121,8 @@ private struct PracticeQuestionView: View {
         case .preposition:
             options("Choose the preposition", item.prepositionOptions, columns: 2) { session.choosePreposition($0) }
         case .determiner:
-            VStack(alignment: .leading, spacing: 12) {
-                if item.prepositionCorrect == false {
-                    Label {
-                        Text("“\(item.question.preposition)” fits here")
-                    } icon: {
-                        Image(systemName: "pencil")
-                    }
-                    .font(Theme.Fonts.body)
-                    .foregroundStyle(Theme.Colors.primaryText)
-                }
-                options("Choose the article", item.determinerOptions, columns: 3) { session.chooseDeterminer($0) }
-            }
+            // Whether the preposition was right shows only once both words are chosen.
+            options("Choose the article", item.determinerOptions, columns: 3) { session.chooseDeterminer($0) }
         case .finished:
             VStack(spacing: 4) {
                 explanationCard
@@ -232,18 +222,16 @@ private struct PracticeQuestionView: View {
         switch step {
         case .preposition:
             // The next question. The sentence itself is read when the learner reaches it.
-            break
+            return
         case .determiner:
-            announce(stepWasCorrect: item.prepositionCorrect == true, right: item.question.preposition)
+            AccessibilityNotification.Announcement(language.localized("Choose the article")).post()
+            return
         case .finished:
-            announce(stepWasCorrect: item.determinerCorrect == true, right: item.question.answerText)
+            break
         }
-    }
-
-    private func announce(stepWasCorrect: Bool, right: String) {
-        var message = AttributedString(language.localized(stepWasCorrect ? "Correct" : "Not quite") + ". ")
-        if !stepWasCorrect {
-            message += german(right)
+        var message = AttributedString(language.localized(item.isCorrect ? "Correct" : "Not quite") + ". ")
+        if !item.isCorrect {
+            message += german(item.question.answerText)
             message += AttributedString(" " + language.localized("fits here"))
         }
         AccessibilityNotification.Announcement(message).post()

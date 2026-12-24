@@ -27,7 +27,7 @@ These were not discussed in detail. Change any of them before the build starts.
 
 1. A round has 10 questions.
 2. Tapping an option answers at once. There is no separate "Check" button.
-3. If the preposition is wrong, the right one is filled in, and the learner still answers the article.
+3. A wrong preposition stays in the sentence without comment, and the learner still answers the article. Right and wrong show only once both words are chosen (Dylan, 2026-12-24).
 4. The noun's gender is always shown (*der Bus*). This tab trains prepositions and case, not gender.
 5. Explanations come from fixed templates, not from AI, so an explanation cannot contradict the answer.
 6. Starting a round needs a network connection. A round that has started keeps working without one.
@@ -180,10 +180,10 @@ App builds from before this topic cannot read its questions, so a Mixed round at
 1. The learner opens Practice. On the first visit they pick a level. It is stored and can be changed at any time.
 2. The home screen suggests one topic and lists the others.
 3. They start a round. The app loads up to 10 questions.
-4. For each question: pick the preposition, see at once if it is right, pick the article, see the finished sentence and the explanation, tap Next.
+4. For each question: pick the preposition, pick the article, then see what was right or wrong with the explanation, tap Next. Wrong words are struck through in red, with the right ones to their right.
 5. The result screen shows the score and the missed questions, with "Practise missed questions" and "Done".
 
-A question counts as correct only when both steps are right on the first try. Each step's result is stored separately.
+A question counts as correct only when both steps are right on the first try. Each step's result is stored separately, compared with the finished sentence: after a wrong preposition, an article that fits only that preposition counts as wrong too.
 
 Leaving in the middle needs no confirmation. Every finished question is already saved.
 

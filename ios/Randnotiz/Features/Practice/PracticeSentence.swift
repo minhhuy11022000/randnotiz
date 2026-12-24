@@ -12,9 +12,13 @@ struct PracticeSentence: View {
     private enum Piece {
         case word(String)
         case gap(isActive: Bool)
-        /// The first gap after its step, with a small icon.
-        case filled(String, isCorrect: Bool)
-        case answer(String, isCorrect: Bool)
+        /// The learner's first choice while the second step is open. Neutral, so it does
+        /// not say yet whether it is right.
+        case chosen(String)
+        case right(String)
+        /// A wrong choice, struck through. The right words follow as `correction`.
+        case wrong(String)
+        case correction(String)
     }
 
     var body: some View {
@@ -34,11 +38,21 @@ struct PracticeSentence: View {
         case .preposition:
             [.gap(isActive: true), .gap(isActive: false)]
         case .determiner:
-            [.filled(question.preposition, isCorrect: item.prepositionCorrect == true), .gap(isActive: true)]
+            [.chosen(item.chosenPreposition ?? ""), .gap(isActive: true)]
         case .finished:
-            [.answer(question.answerText, isCorrect: item.isCorrect)]
+            answer
         }
         return words(question.textBeforeGaps) + gaps + words(question.textAfterGaps)
+    }
+
+    private var answer: [Piece] {
+        guard let mistake = item.mistake else { return [.right(item.question.answerText)] }
+        return [
+            mistake.before.map { .word($0) },
+            .wrong(mistake.wrong),
+            .correction(mistake.right),
+            mistake.after.map { .word($0) },
+        ].compactMap { $0 }
     }
 
     private func words(_ text: String) -> [Piece] {
@@ -61,29 +75,22 @@ struct PracticeSentence: View {
                         .fill(isActive ? Theme.Colors.accent : Theme.Colors.secondaryText.opacity(0.6))
                         .frame(height: isActive ? 2 : 1)
                 }
-        case .filled(let word, let isCorrect):
-            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                answerText(word, isCorrect: isCorrect)
-                Image(systemName: isCorrect ? "checkmark" : "pencil")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(isCorrect ? Theme.Colors.accent : Theme.Colors.secondaryText)
-            }
-        case .answer(let answer, let isCorrect):
-            answerText(answer, isCorrect: isCorrect)
-        }
-    }
-
-    private func text(_ string: String, weight: Theme.Fonts.Weight = .regular) -> Text {
-        Text(verbatim: string)
-            .font(Theme.Fonts.sans(size, weight, relativeTo: .title2))
-    }
-
-    @ViewBuilder
-    private func answerText(_ answer: String, isCorrect: Bool) -> some View {
-        if isCorrect {
+        case .chosen(let word):
+            text(word, weight: .semibold)
+                .foregroundStyle(Theme.Colors.primaryText)
+                .overlay(alignment: .bottom) {
+                    Rectangle()
+                        .fill(Theme.Colors.secondaryText.opacity(0.6))
+                        .frame(height: 1)
+                }
+        case .right(let answer):
             text(answer, weight: .semibold)
                 .foregroundStyle(Theme.Colors.accent)
-        } else {
+        case .wrong(let answer):
+            text(answer)
+                .strikethrough()
+                .foregroundStyle(Theme.Colors.mistake)
+        case .correction(let answer):
             text(answer, weight: .semibold)
                 .underline()
                 .foregroundStyle(Theme.Colors.onHighlight)
@@ -95,7 +102,13 @@ struct PracticeSentence: View {
         }
     }
 
-    /// Reads an open gap as "blank" and the rest with a German voice.
+    private func text(_ string: String, weight: Theme.Fonts.Weight = .regular) -> Text {
+        Text(verbatim: string)
+            .font(Theme.Fonts.sans(size, weight, relativeTo: .title2))
+    }
+
+    /// Reads an open gap as "blank" and the rest with a German voice. A finished
+    /// sentence is read with the right answer only.
     private var spokenSentence: AttributedString {
         let question = item.question
         func german(_ text: String) -> AttributedString {
@@ -106,7 +119,7 @@ struct PracticeSentence: View {
         let blank = AttributedString(", " + language.localized("blank"))
         let gaps = switch item.step {
         case .preposition: blank + blank + AttributedString(", ")
-        case .determiner: german(" " + question.preposition) + blank + AttributedString(", ")
+        case .determiner: german(" " + (item.chosenPreposition ?? "")) + blank + AttributedString(", ")
         case .finished: german(" " + question.answerText + " ")
         }
         return german(question.textBeforeGaps.trimmingCharacters(in: .whitespaces))
@@ -115,17 +128,22 @@ struct PracticeSentence: View {
     }
 }
 
-/// "für den → auf den": the learner's answer struck through, then the right one.
+/// "für den → auf den": the learner's answer with its wrong part struck through, then the right one.
 struct PracticeAnswerChange: View {
     let item: PracticeRound.Item
 
     var body: some View {
-        if let chosen = item.chosenText {
+        if let chosen = item.chosenText, let mistake = item.mistake {
             let answer = item.question.answerText
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(verbatim: chosen)
-                    .strikethrough()
-                    .foregroundStyle(Theme.Colors.secondaryText)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    if let before = mistake.before { Text(verbatim: before) }
+                    Text(verbatim: mistake.wrong)
+                        .strikethrough()
+                        .foregroundStyle(Theme.Colors.mistake)
+                    if let after = mistake.after { Text(verbatim: after) }
+                }
+                .foregroundStyle(Theme.Colors.secondaryText)
                 Image(systemName: "arrow.right")
                     .font(.caption)
                     .foregroundStyle(Theme.Colors.secondaryText)

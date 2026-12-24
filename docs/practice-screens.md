@@ -6,6 +6,8 @@ Companion to: [Practice tab spec](plans/2-practice-tab-spec.md) (behaviour and d
 
 Part 1 is for running Stitch. Part 2 is the detail for checking the output and building the screens.
 
+**Changed after the designs (Dylan, 2026-12-24):** a wrong preposition is no longer corrected before the article step, and wrong words are struck through in red (`mistake` in `Theme.swift`), in the sentence and in the card. The cards of the round result show the corrected sentence only, without the line below it. Section 10 describes what is built. The prompts below keep the first version.
+
 # Part 1: Stitch
 
 ## 1. How to run it
@@ -235,7 +237,7 @@ The general checklist in section 5 of [randnotiz-screens.md](randnotiz-screens.m
 - [ ] German text is exactly as written in the prompt, with umlauts and ß.
 - [ ] The sentence and "der Bus" stay in the same place in P3, P3b, P3c and P3d.
 - [ ] Right and wrong differ by icon and words, not only by colour.
-- [ ] A mistake is soft yellow, never red.
+- [ ] The right words after a mistake are soft yellow. Red is only for the learner's wrong words, always struck through.
 - [ ] At most one filled button per screen. None while a question is open.
 - [ ] No game elements: points, hearts, stars, confetti, timers.
 - [ ] The tab bar shows five items on P1, and is hidden during a round.
@@ -285,11 +287,10 @@ The suggested topic is not repeated in "All topics".
 |---|---|
 | Loading a round | "Start round" shows a small progress indicator. The screen opens when the questions are there. |
 | Step 1 open | First gap active, four buttons |
-| Step 1 right | "auf" with a check, then step 2 |
-| Step 1 wrong | The gap fills with the right preposition in soft yellow with a pencil icon. A short line above the buttons says "“auf” fits here". Then step 2. |
+| Step 1 answered | The gap shows the chosen preposition in the normal text colour, right or wrong, with no icon. Then step 2. |
 | Step 2 open | Second gap active, three buttons |
 | Finished, both right | P3c |
-| Finished, a mistake | P3d. The struck-through text is what the learner chose in both steps. |
+| Finished, a mistake | In the sentence, the wrong word is struck through in red and the right one follows in soft yellow: "Ich warte schon lange ~~für~~ auf den Bus." A word that was right stays plain. With a contraction the whole answer is corrected: "~~in dem~~" shows as "~~im~~ am". The card shows "~~für~~ den → auf den" and the explanation. |
 | Contraction | The sentence shows "am Ausflug". The card adds "an + dem = am". |
 | Reported | The link becomes "Reported. Thank you!" with a check and cannot be tapped again. |
 | Last question | The button says "See result" instead of "Next" |
@@ -330,7 +331,8 @@ Use the names in `Theme.swift`. No new colours or fonts are needed.
 | Answer button (new) | 56 pt high, `surface`, `border`, `Radius.button`, `Fonts.sans(18, .medium)` |
 | Active gap (new) | 2 pt `accent` underline, `accent` at 10% behind it |
 | Right answer | `accent` text and a check icon |
-| Mistake | `highlight` with `onHighlight` text, underlined |
+| Learner's wrong words | `mistake`, struck through |
+| Right words after a mistake | `highlight` with `onHighlight` text, underlined |
 | Empty and error messages | `GentleMessage` |
 
 If Stitch returns slightly different values, `Theme.swift` wins.
@@ -338,7 +340,7 @@ If Stitch returns slightly different values, `Theme.swift` wins.
 ## 12. Accessibility
 
 - VoiceOver reads an open gap as "blank" ("Lücke"): "Ich warte schon lange, blank, blank, Bus." German text is marked as German so it is pronounced correctly.
-- After each step, VoiceOver announces the result, for example "Correct" or "Not quite. auf fits here."
+- After both steps, VoiceOver announces the result, for example "Correct" or "Not quite. auf den fits here."
 - At accessibility text sizes the answer buttons go into one column and the screen scrolls. "Next" stays visible.
 - Everything fits on an iPhone SE (375 × 667) at the default text size without scrolling, except the result list.
 
@@ -377,7 +379,6 @@ The interface exists in English and German, informal "du". Exercise sentences ar
 | 3 of 10 | 3 von 10 |
 | Choose the preposition | Wähle die Präposition |
 | Choose the article | Wähle den Artikel |
-| “auf” fits here | Hier passt „auf“ |
 | Richtig! | Richtig! |
 | Not quite | Nicht ganz |
 | Next / See result | Weiter / Ergebnis ansehen |

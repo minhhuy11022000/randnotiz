@@ -80,10 +80,9 @@ struct PracticeResultView: View {
             .padding(.top, 20)
         ForEach(round.missed, id: \.question.id) { item in
             SurfaceCard {
-                VStack(alignment: .leading, spacing: 12) {
-                    PracticeSentence(item: item, size: 18)
-                    PracticeAnswerChange(item: item)
-                }
+                PracticeSentence(item: item, size: 18)
+                    // The spoken sentence has only the right words.
+                    .accessibilityValue(Text("Your answer: \(item.chosenText ?? ""). Right answer: \(item.question.answerText)."))
             }
         }
     }

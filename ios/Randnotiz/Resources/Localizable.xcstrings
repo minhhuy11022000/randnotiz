@@ -2028,16 +2028,6 @@
         }
       }
     },
-    "“%@” fits here" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hier passt „%@“"
-          }
-        }
-      }
-    },
     "Your results appear here after your first round in Practice." : {
       "localizations" : {
         "de" : {
