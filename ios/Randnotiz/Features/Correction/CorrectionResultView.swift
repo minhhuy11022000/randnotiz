@@ -56,11 +56,7 @@ struct CorrectionResultView: View {
 
     private func load() async {
         guard outcome == nil else { return }
-        if mode == .showStored, let stored = await services.corrections.storedCorrection(for: entry.id) {
-            outcome = stored
-        } else {
-            outcome = await services.corrections.requestCorrection(for: entry)
-        }
+        outcome = await services.corrections.correction(for: entry, reuseStored: mode == .showStored)
     }
 }
 

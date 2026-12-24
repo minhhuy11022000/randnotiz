@@ -62,10 +62,18 @@ struct CorrectionGroup: Identifiable, Hashable, Sendable {
 struct CorrectionResult: Codable, Hashable, Sendable {
     let correctedText: String
     let corrections: [Correction]
+    /// The text this correction was made for, when it was read back from storage.
+    /// `nil` for a new correction, which belongs to the current text. Not in the AI response.
+    var sourceText: String?
 
     enum CodingKeys: String, CodingKey {
         case correctedText = "corrected_text"
         case corrections
+    }
+
+    /// Whether the entry was edited after this correction. It stays, because there is one a day.
+    func isOutdated(for entry: Entry) -> Bool {
+        sourceText.map { $0 != entry.originalText } ?? false
     }
 }
 
@@ -74,4 +82,6 @@ enum CorrectionOutcome: Hashable, Sendable {
     case corrected(CorrectionResult)
     /// The AI call failed or returned an invalid response. The entry is still saved.
     case unavailable
+    /// Today's correction was already made. The server allows one per person per day.
+    case limitReached
 }

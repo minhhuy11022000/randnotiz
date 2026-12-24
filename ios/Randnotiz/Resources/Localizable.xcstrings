@@ -633,6 +633,16 @@
         }
       }
     },
+    "Edited" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeitet"
+          }
+        }
+      }
+    },
     "Email" : {
       "localizations" : {
         "de" : {
@@ -1778,12 +1788,42 @@
         }
       }
     },
+    "You get one correction a day. This one is for your text before the edit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bekommst eine Korrektur pro Tag. Diese gehört zu deinem Text vor der Bearbeitung."
+          }
+        }
+      }
+    },
+    "You get one correction a day, so finish your entry before you save." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bekommst eine Korrektur pro Tag. Schreib deinen Eintrag also fertig, bevor du speicherst."
+          }
+        }
+      }
+    },
     "You wrote" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du hast geschrieben"
+          }
+        }
+      }
+    },
+    "You've used today's correction. Your entry is saved, and you can get a new one tomorrow." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast die Korrektur für heute schon genutzt. Dein Eintrag ist gespeichert, und morgen gibt es eine neue."
           }
         }
       }

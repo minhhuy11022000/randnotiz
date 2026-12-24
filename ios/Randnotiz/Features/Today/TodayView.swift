@@ -40,6 +40,14 @@ private struct TodayContent: View {
                 errorBanner(message)
                     .padding(.bottom, 10)
             }
+            if model.phase == .editing, !model.isEditingSavedEntry {
+                GentleNote(
+                    systemImage: "sparkles",
+                    text: "You get one correction a day, so finish your entry before you save."
+                )
+                .padding(.horizontal, 4)
+                .padding(.bottom, 12)
+            }
             actions
                 .padding(.bottom, 12)
         }

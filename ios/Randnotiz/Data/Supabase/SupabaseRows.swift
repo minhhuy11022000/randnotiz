@@ -84,7 +84,8 @@ struct EntryRow: Decodable, Sendable {
     }
 }
 
-/// The body of the upsert that creates or replaces today's entry.
+/// The body of the upsert that creates or replaces today's entry. It leaves the stored
+/// correction out, so an edit keeps it: there is only one correction a day.
 struct EntryUpsert: Encodable, Sendable {
     let userID: UUID
     let originalText: String
@@ -96,8 +97,6 @@ struct EntryUpsert: Encodable, Sendable {
     enum CodingKeys: String, CodingKey {
         case userID = "user_id"
         case originalText = "original_text"
-        case correctedText = "corrected_text"
-        case corrections
         case inputMethod = "input_method"
         case sttEngine = "stt_engine"
         case entryDate = "entry_date"
@@ -108,10 +107,6 @@ struct EntryUpsert: Encodable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(userID, forKey: .userID)
         try container.encode(originalText, forKey: .originalText)
-        // Always send null: a new save replaces the old correction (text and list).
-        // Omitting the key would keep the old corrected text on conflict.
-        try container.encodeNil(forKey: .correctedText)
-        try container.encodeNil(forKey: .corrections)
         try container.encode(inputMethod, forKey: .inputMethod)
         try container.encode(sttEngine, forKey: .sttEngine)
         try container.encode(entryDate, forKey: .entryDate)

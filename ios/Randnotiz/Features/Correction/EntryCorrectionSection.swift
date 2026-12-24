@@ -6,6 +6,8 @@ struct EntryCorrectionSection: View {
     enum TextVersion: Hashable {
         case original
         case corrected
+        /// The current text, when it was edited after the correction.
+        case edited
     }
 
     let entry: Entry
@@ -21,16 +23,36 @@ struct EntryCorrectionSection: View {
                 GentleNote(systemImage: "cloud", text: "Correction isn't available right now. Your entry is saved.")
                 textCard(Text(entry.originalText))
 
+            case .limitReached:
+                GentleNote(
+                    systemImage: "calendar",
+                    text: "You've used today's correction. Your entry is saved, and you can get a new one tomorrow."
+                )
+                textCard(Text(entry.originalText))
+
             case .corrected(let result):
+                let isOutdated = result.isOutdated(for: entry)
+                if isOutdated {
+                    GentleNote(
+                        systemImage: "calendar",
+                        text: "You get one correction a day. This one is for your text before the edit."
+                    )
+                }
+
                 Picker("Version", selection: $version) {
                     Text("Original").tag(TextVersion.original)
                     Text("Corrected").tag(TextVersion.corrected)
+                    if isOutdated {
+                        Text("Edited").tag(TextVersion.edited)
+                    }
                 }
                 .pickerStyle(.segmented)
 
-                textCard(version == .original
-                    ? Text(entry.originalText)
-                    : Text(CorrectionHighlighter.highlighted(result)))
+                switch version {
+                case .original: textCard(Text(result.sourceText ?? entry.originalText))
+                case .corrected: textCard(Text(CorrectionHighlighter.highlighted(result)))
+                case .edited: textCard(Text(entry.originalText))
+                }
 
                 if entry.inputMethod == .voice {
                     GentleNote(systemImage: "waveform", text: "Some punctuation changes may come from voice input.")

@@ -265,15 +265,15 @@ begin
     raise exception 'RLS test failed: save_correction did not replace the error events';
   end if;
 
-  -- Changing the text clears the stored correction and its error events.
-  update public.entries set original_text = 'Neuer Text.'
+  -- Changing the text keeps the stored correction and its error events (migration 0011).
+  update public.entries set original_text = 'Neuer Text.', corrected_text = null, corrections = null
    where id = 'e000000a-0000-4000-8000-00000000000a';
-  if exists (select 1 from public.entries
-             where id = 'e000000a-0000-4000-8000-00000000000a'
-               and (corrected_text is not null or corrections is not null))
-     or exists (select 1 from public.error_events
-                where entry_id = 'e000000a-0000-4000-8000-00000000000a') then
-    raise exception 'RLS test failed: new entry text kept the old correction';
+  if not exists (select 1 from public.entries
+                 where id = 'e000000a-0000-4000-8000-00000000000a'
+                   and corrected_text = 'Heute war ich im Garten!' and corrections is not null)
+     or (select count(*) from public.error_events
+         where entry_id = 'e000000a-0000-4000-8000-00000000000a') <> 2 then
+    raise exception 'RLS test failed: new entry text lost the correction';
   end if;
   raise notice 'All RLS tests passed.';
 end $$;

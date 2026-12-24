@@ -10,3 +10,15 @@ protocol CorrectionService: Sendable {
     /// The correction stored for an entry, or `nil` if it was never requested.
     func storedCorrection(for entryID: UUID) async -> CorrectionOutcome?
 }
+
+extension CorrectionService {
+    /// What to show for a saved entry. With `reuseStored`, asks for a new correction only if
+    /// none is stored. Once today's correction is used, falls back to the stored one,
+    /// which can be for the text before an edit (`CorrectionResult.isOutdated(for:)`).
+    func correction(for entry: Entry, reuseStored: Bool) async -> CorrectionOutcome {
+        if reuseStored, let stored = await storedCorrection(for: entry.id) { return stored }
+        let outcome = await requestCorrection(for: entry)
+        guard outcome == .limitReached else { return outcome }
+        return await storedCorrection(for: entry.id) ?? .limitReached
+    }
+}

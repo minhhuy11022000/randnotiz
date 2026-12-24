@@ -1,7 +1,7 @@
 // Run: cd backend/supabase/functions && deno test --allow-read correct-entry/
-import { assert, assertEquals, assertFalse } from "@std/assert";
+import { assert, assertEquals, assertFalse, assertRejects } from "@std/assert";
 import { type CallModel, makeCallModel, type ModelReply, ProviderError } from "../_shared/model-adapter.ts";
-import { type CallLog, countWords, type EntryRecord, handleRequest, type Store } from "./correct.ts";
+import { type CallLog, countWords, type EntryRecord, handleRequest, type Store, type TurnClaim } from "./correct.ts";
 import { CATEGORIES, correctionJSONSchema, type CorrectionResult } from "./schema.ts";
 import { normalizeRule, RULES } from "../_shared/taxonomy.ts";
 
@@ -52,6 +52,10 @@ class FakeStore implements Store {
   saveResult = true;
   saved: Parameters<Store["saveCorrection"]>[0][] = [];
   logs: CallLog[] = [];
+  /** What claiming today's correction answers. */
+  claim: TurnClaim = "claimed";
+  claims: string[][] = [];
+  releases: string[][] = [];
 
   userIdForToken(token: string) {
     return Promise.resolve(token === "good-token" ? USER : token === "other-token" ? OTHER : null);
@@ -61,6 +65,14 @@ class FakeStore implements Store {
   }
   loadActivePrompt() {
     return Promise.resolve(this.prompt);
+  }
+  claimTurn(userId: string, entryId: string) {
+    this.claims.push([userId, entryId]);
+    return Promise.resolve(this.claim);
+  }
+  releaseTurn(userId: string, entryId: string) {
+    this.releases.push([userId, entryId]);
+    return Promise.resolve();
   }
   saveCorrection(args: Parameters<Store["saveCorrection"]>[0]) {
     this.saved.push(args);
@@ -207,6 +219,59 @@ Deno.test("no active prompt returns unavailable without calling the model", asyn
   const { json, calls } = await run(store, []);
   assertEquals(json.status, "unavailable");
   assertEquals(calls.length, 0);
+});
+
+Deno.test("a stored correction uses up the day's turn", async () => {
+  const store = new FakeStore();
+  await run(store, [JSON.stringify(VALID)]);
+  assertEquals(store.claims, [[USER, ENTRY_ID]]);
+  assertEquals(store.releases, []);
+});
+
+for (
+  const [claim, reason] of [
+    ["used", "daily_limit"],
+    ["in_progress", "in_progress"],
+    ["too_many_attempts", "too_many_attempts"],
+    ["not_today", "not_today"],
+  ] as const
+) {
+  Deno.test(`a turn that is ${claim} never reaches the model`, async () => {
+    const store = new FakeStore();
+    store.claim = claim;
+    const { response, json, calls } = await run(store, []);
+    assertEquals(response.status, 200);
+    assertEquals(json, { status: "unavailable", reason });
+    assertEquals(calls.length, 0);
+    assertEquals(store.saved.length, 0);
+    // The turn belongs to another request, or is used up. It must not be given back.
+    assertEquals(store.releases, []);
+  });
+}
+
+Deno.test("a failed AI call gives the turn back", async () => {
+  const store = new FakeStore();
+  await run(store, [new ProviderError("HTTP 429"), "not json"]);
+  assertEquals(store.releases, [[USER, ENTRY_ID]]);
+});
+
+Deno.test("a correction that could not be stored gives the turn back", async () => {
+  const changed = new FakeStore();
+  changed.saveResult = false;
+  await run(changed, [JSON.stringify(VALID)]);
+  assertEquals(changed.releases.length, 1);
+
+  const broken = new FakeStore();
+  broken.saveCorrection = () => Promise.reject(new Error("save_correction failed"));
+  await assertRejects(() => run(broken, [JSON.stringify(VALID)]), Error, "save_correction failed");
+  assertEquals(broken.releases.length, 1);
+});
+
+Deno.test("a turn that can't be given back doesn't hide the answer", async () => {
+  const store = new FakeStore();
+  store.releaseTurn = () => Promise.reject(new Error("offline"));
+  const { json } = await run(store, ["{", "{"]);
+  assertEquals(json, { status: "unavailable", reason: "invalid_response" });
 });
 
 Deno.test("callers without a valid token are rejected", async () => {

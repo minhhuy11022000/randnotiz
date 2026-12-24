@@ -23,6 +23,8 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
     private var entries: [UUID: Entry] = [:]
     private var corrections: [UUID: CorrectionOutcome] = [:]
     private var events: [ErrorEvent] = []
+    /// The days whose correction was used, as in `correction_turns` on the server.
+    private var usedDays: Set<Date> = []
     private var privacyAccepted: Date?
     private var level: PracticeLevel?
     private(set) var practiceAnswers: [PracticeAnswer] = []
@@ -67,13 +69,10 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
         let today = calendar.startOfDay(for: timestamp)
         if var existing = entries.values.first(where: { $0.entryDate == today }) {
             existing.originalText = text
-            existing.correctedText = nil
             existing.inputMethod = inputMethod
             existing.updatedAt = timestamp
+            // The correction and its events stay: there is only one a day.
             entries[existing.id] = existing
-            // A new save replaces the old correction.
-            corrections[existing.id] = nil
-            events.removeAll { $0.entryID == existing.id }
             return existing
         }
 
@@ -116,11 +115,15 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
 
     func requestCorrection(for entry: Entry) async -> CorrectionOutcome {
         try? await Task.sleep(for: options.latency * 2)
+        if usedDays.contains(entry.entryDate) { return .limitReached }
         let outcome = options.simulateCorrectionUnavailable ? .unavailable : Self.runCorrection(for: entry)
-        corrections[entry.id] = outcome
-        events.removeAll { $0.entryID == entry.id }
-        if case .corrected(let result) = outcome {
+        // Like the server, stores nothing and keeps the turn when the correction failed.
+        if case .corrected(var result) = outcome {
+            result.sourceText = entry.originalText
+            corrections[entry.id] = .corrected(result)
+            usedDays.insert(entry.entryDate)
             entries[entry.id]?.correctedText = result.correctedText
+            events.removeAll { $0.entryID == entry.id }
             events += Self.makeEvents(for: entry, result: result)
         }
         return outcome

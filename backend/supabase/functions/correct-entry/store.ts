@@ -2,7 +2,7 @@
 // Every query filters by user explicitly, because the service role bypasses RLS.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { CallLog, EntryRecord, ErrorEventInput, PromptVersion, Store } from "./correct.ts";
+import type { CallLog, EntryRecord, ErrorEventInput, PromptVersion, Store, TurnClaim } from "./correct.ts";
 import type { CorrectionResult } from "./schema.ts";
 
 export class SupabaseStore implements Store {
@@ -40,6 +40,23 @@ export class SupabaseStore implements Store {
       .maybeSingle();
     if (error) throw new Error(`loadActivePrompt failed: ${error.code}`);
     return data ? { id: data.id, systemPrompt: data.system_prompt } : null;
+  }
+
+  async claimTurn(userId: string, entryId: string): Promise<TurnClaim> {
+    const { data, error } = await this.client.rpc("claim_correction_turn", {
+      p_user_id: userId,
+      p_entry_id: entryId,
+    });
+    if (error) throw new Error(`claim_correction_turn failed: ${error.code}`);
+    return data as TurnClaim;
+  }
+
+  async releaseTurn(userId: string, entryId: string): Promise<void> {
+    const { error } = await this.client.rpc("release_correction_turn", {
+      p_user_id: userId,
+      p_entry_id: entryId,
+    });
+    if (error) throw new Error(`release_correction_turn failed: ${error.code}`);
   }
 
   async saveCorrection(args: {

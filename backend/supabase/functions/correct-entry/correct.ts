@@ -43,12 +43,19 @@ export type CallLog = {
   errorDetail: string | null;
 };
 
+/** What claiming the day's correction answers. See claim_correction_turn() in migration 0011. */
+export type TurnClaim = "claimed" | "used" | "in_progress" | "too_many_attempts" | "not_today";
+
 export interface Store {
   /** The user id of a valid access token, or null. */
   userIdForToken(token: string): Promise<string | null>;
   /** The entry, only if it belongs to the user. */
   loadEntry(entryId: string, userId: string): Promise<EntryRecord | null>;
   loadActivePrompt(): Promise<PromptVersion | null>;
+  /** Takes the user's one correction for the entry's day. Ask before calling the model. */
+  claimTurn(userId: string, entryId: string): Promise<TurnClaim>;
+  /** Gives the turn back when no correction was stored. saveCorrection uses it up. */
+  releaseTurn(userId: string, entryId: string): Promise<void>;
   /** Returns false when the entry changed since it was loaded. */
   saveCorrection(args: {
     entryId: string;
@@ -97,27 +104,45 @@ export async function handleRequest(request: Request, deps: Deps): Promise<Respo
     return unavailable("no_prompt");
   }
 
-  // 3 and 4. Call the model and validate, with one retry.
-  const result = await correctWithRetry(entry, prompt, input.language, deps);
-  if (!result) return unavailable("invalid_response"); // 5.
+  // 3. One correction per person per day.
+  const claim = await deps.store.claimTurn(userId, entry.id);
+  if (claim !== "claimed") return unavailable(claim === "used" ? "daily_limit" : claim);
 
-  // 6. Store the correction and its error events.
-  const events = buildErrorEvents(entry, result, prompt.id, input.transcriptEditRatio);
-  const saved = await deps.store.saveCorrection({
-    entryId: entry.id,
-    expectedUpdatedAt: entry.updatedAt,
-    result,
-    events,
-  });
-  if (!saved) return unavailable("entry_changed");
+  let saved = false;
+  try {
+    // 4 and 5. Call the model and validate, with one retry.
+    const result = await correctWithRetry(entry, prompt, input.language, deps);
+    if (!result) return unavailable("invalid_response"); // 6.
 
-  // 7. Return it.
-  return json(200, {
-    status: "corrected",
-    corrected_text: result.corrected_text,
-    corrections: result.corrections,
-    prompt_version: prompt.id,
-  });
+    // 7. Store the correction and its error events. This uses up the turn.
+    const events = buildErrorEvents(entry, result, prompt.id, input.transcriptEditRatio);
+    saved = await deps.store.saveCorrection({
+      entryId: entry.id,
+      expectedUpdatedAt: entry.updatedAt,
+      result,
+      events,
+    });
+    if (!saved) return unavailable("entry_changed");
+
+    // 8. Return it.
+    return json(200, {
+      status: "corrected",
+      corrected_text: result.corrected_text,
+      corrections: result.corrections,
+      prompt_version: prompt.id,
+    });
+  } finally {
+    if (!saved) await safeRelease(deps.store, userId, entry.id);
+  }
+}
+
+async function safeRelease(store: Store, userId: string, entryId: string) {
+  try {
+    await store.releaseTurn(userId, entryId);
+  } catch (error) {
+    // The claim runs out by itself after two minutes.
+    console.error("correct-entry: could not release the turn", error);
+  }
 }
 
 /** Languages the explanations can be written in, by request code. */

@@ -58,7 +58,7 @@ struct SupabaseRowTests {
         #expect(entry.entryDate == cal.date(from: DateComponents(year: 2026, month: 12, day: 10)))
     }
 
-    @Test func upsertSendsNullCorrectedText() throws {
+    @Test func upsertLeavesTheCorrectionAlone() throws {
         let row = EntryUpsert(
             userID: UUID(),
             originalText: "Hallo",
@@ -68,11 +68,9 @@ struct SupabaseRowTests {
             updatedAt: "2026-12-10T15:50:56.386Z"
         )
         let object = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(row)) as? [String: Any])
-        // Present and null, so a second save clears yesterday's correction instead of keeping it.
-        #expect(object.keys.contains("corrected_text"))
-        #expect(object["corrected_text"] is NSNull)
-        #expect(object.keys.contains("corrections"))
-        #expect(object["corrections"] is NSNull)
+        // There is one correction a day, so a second save must not clear it.
+        #expect(!object.keys.contains("corrected_text"))
+        #expect(!object.keys.contains("corrections"))
         #expect(object["entry_date"] as? String == "2026-12-10")
         #expect(object["id"] == nil)
     }
@@ -155,6 +153,11 @@ struct CorrectEntryFunctionTests {
         #expect(CorrectEntryResponse.outcome(from: Data(body.utf8)) == .unavailable)
     }
 
+    @Test func dailyLimitIsNotAFailure() {
+        let body = #"{"status":"unavailable","reason":"daily_limit"}"#
+        #expect(CorrectEntryResponse.outcome(from: Data(body.utf8)) == .limitReached)
+    }
+
     @Test func requestBodyUsesSnakeCase() throws {
         let id = try #require(UUID(uuidString: "7C9E6679-7425-40DE-944B-E07FC1F90AE7"))
         let data = try JSONEncoder().encode(CorrectEntryRequest(entryID: id, language: "en"))
@@ -165,10 +168,10 @@ struct CorrectEntryFunctionTests {
 
     @Test func storedCorrectionIsReadFromTheEntryRow() throws {
         let json = """
-        [{"corrected_text":"Heute bin ich müde.",
+        [{"corrected_text":"Heute bin ich müde.","corrected_source":"Heute ich bin müde.",
           "corrections":[{"category":"Wortstellung","rule_id":"wortstellung.v2","original":"Heute ich bin",
                           "corrected":"Heute bin ich","explanation":"The verb comes second."}]},
-         {"corrected_text":null,"corrections":null}]
+         {"corrected_text":null,"corrections":null,"corrected_source":null}]
         """
         let rows = try JSONDecoder().decode([EntryCorrectionRow].self, from: Data(json.utf8))
         guard case .corrected(let result) = rows[0].outcome else {
@@ -176,6 +179,7 @@ struct CorrectEntryFunctionTests {
             return
         }
         #expect(result.corrections.count == 1)
+        #expect(result.sourceText == "Heute ich bin müde.")
         #expect(rows[1].outcome == nil)
     }
 }

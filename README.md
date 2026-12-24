@@ -56,7 +56,7 @@ In the Supabase dashboard:
 2. Authentication → Sign In / Providers: enable Email.
 3. Authentication → URL Configuration: add `randnotiz://auth-callback` to Redirect URLs.
 
-After every new migration, run the RLS tests in `backend/supabase/tests/rls_test.sql` (paste into the SQL Editor, or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/supabase/tests/rls_test.sql`), and `practice_test.sql` the same way. They run in a transaction that rolls back, so nothing is saved. A failure stops with an error starting with "RLS test failed:".
+After every new migration, run the RLS tests in `backend/supabase/tests/rls_test.sql` (paste into the SQL Editor, or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/supabase/tests/rls_test.sql`), and `practice_test.sql` and `correction_limit_test.sql` the same way. They run in a transaction that rolls back, so nothing is saved. A failure stops with an error starting with "RLS test failed:".
 
 To sign in on the simulator, open the magic link email on your Mac, copy the link, and run `xcrun simctl openurl booted "<link>"`.
 
@@ -66,15 +66,27 @@ To sign in on the simulator, open the magic link email on your Mac, copy the lin
 
 1. checks the caller's access token and that the entry is theirs,
 2. loads the active prompt from `prompt_versions` (canonical text in `backend/prompts/`),
-3. calls the model through `callModel(provider, model, messages)` in `functions/_shared/model-adapter.ts`,
-4. validates the JSON against schema version 1 and retries once, then drops copies of a correction beyond the number of times its fragment occurs in the entry,
-5. returns `{"status":"unavailable"}` if both attempts fail, and stores nothing,
-6. otherwise stores `corrected_text` and `corrections` on the entry and replaces its `error_events` in one transaction (`save_correction()`),
-7. writes one `ai_call_logs` row per model call: model, tokens, latency, validation result. Never entry text.
+3. takes the user's one correction for the day (`claim_correction_turn()`), or stops with `{"status":"unavailable","reason":"daily_limit"}`,
+4. calls the model through `callModel(provider, model, messages)` in `functions/_shared/model-adapter.ts`,
+5. validates the JSON against schema version 1 and retries once, then drops copies of a correction beyond the number of times its fragment occurs in the entry,
+6. returns `{"status":"unavailable"}` if both attempts fail, stores nothing and gives the turn back,
+7. otherwise stores `corrected_text` and `corrections` on the entry, replaces its `error_events` and uses up the turn, in one transaction (`save_correction()`),
+8. writes one `ai_call_logs` row per model call: model, tokens, latency, validation result. Never entry text.
 
 Every correction names a rule from the taxonomy in `backend/prompts/taxonomy-v1.json`, so the same mistake gets the same `rule_id` in every entry. The function turns a made-up rule into its category's catch-all (`….sonstiges`). The rule ids are also in the active prompt (v3) and `functions/_shared/taxonomy.ts`, and the app has a copy of the file for the rule names. The Deno tests fail when they differ. To change the rules, add a new prompt version in a new migration.
 
 Only the function writes `error_events`, `ai_call_logs` and corrections. The app cannot.
+
+### One correction a day
+
+Each person gets one correction a day. The server enforces it with `correction_turns` (migration `0011`); the app only shows it. The day is the entry's date, so it follows the user's own time zone. A failed AI call doesn't count, but after 10 failed requests the server stops trying for that day. Editing an entry keeps its correction, together with the text it was made for (`entries.corrected_source`).
+
+To test again on the same day, give yourself a new turn in the SQL Editor, then save the entry in the app:
+
+```sql
+delete from public.correction_turns
+where user_id = (select id from auth.users where email = '<your email>');
+```
 
 ### Deploy
 
@@ -90,6 +102,8 @@ supabase functions deploy correct-entry
 ```
 
 Run migration 0003 before installing an app build from this version: the app now clears the `corrections` column on every save, and that column only exists after 0003.
+
+Run migration 0011 before deploying its `correct-entry` and before installing its app build: both use what it creates.
 
 Optional secrets: `AI_MODEL` (default `openai/gpt-oss-120b`), `AI_PROVIDER` (default `groq`), and `GROQ_JSON_MODE=json_object` for a Groq model without strict structured outputs. The Groq key lives only in the function's secrets, never in the app or the repo.
 

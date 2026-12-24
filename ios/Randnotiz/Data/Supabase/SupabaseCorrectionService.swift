@@ -41,7 +41,7 @@ struct SupabaseCorrectionService: CorrectionService {
     func storedCorrection(for entryID: UUID) async -> CorrectionOutcome? {
         do {
             let rows: [EntryCorrectionRow] = try await client.from("entries")
-                .select("corrected_text, corrections")
+                .select("corrected_text, corrections, corrected_source")
                 .eq("id", value: entryID)
                 .limit(1)
                 .execute()
@@ -72,13 +72,14 @@ struct CorrectEntryRequest: Encodable, Sendable {
 enum CorrectEntryResponse {
     private struct Status: Decodable {
         let status: String
+        let reason: String?
     }
 
     /// Validates again on the client, so a bad server response is shown as unavailable, never half-drawn.
     static func outcome(from data: Data) -> CorrectionOutcome {
-        guard let status = try? JSONDecoder().decode(Status.self, from: data), status.status == "corrected" else {
-            return .unavailable
-        }
+        guard let status = try? JSONDecoder().decode(Status.self, from: data) else { return .unavailable }
+        if status.reason == "daily_limit" { return .limitReached }
+        guard status.status == "corrected" else { return .unavailable }
         do {
             return .corrected(try CorrectionResponseValidator.validate(data))
         } catch {
@@ -88,19 +89,25 @@ enum CorrectEntryResponse {
     }
 }
 
-/// The correction columns of `public.entries` (migration 0003).
+/// The correction columns of `public.entries` (migrations 0003 and 0011).
 struct EntryCorrectionRow: Decodable, Sendable {
     let correctedText: String?
     let corrections: [Correction]?
+    let correctedSource: String?
 
     enum CodingKeys: String, CodingKey {
         case correctedText = "corrected_text"
         case corrections
+        case correctedSource = "corrected_source"
     }
 
     /// `nil` when the entry has no stored correction. An unavailable result is never stored.
     var outcome: CorrectionOutcome? {
         guard let correctedText, let corrections else { return nil }
-        return .corrected(CorrectionResult(correctedText: correctedText, corrections: corrections))
+        return .corrected(CorrectionResult(
+            correctedText: correctedText,
+            corrections: corrections,
+            sourceText: correctedSource
+        ))
     }
 }
