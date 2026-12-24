@@ -1,6 +1,6 @@
 # Randnotiz: Practice Screens (for Google Stitch)
 
-Status: Draft v0.1
+Status: Designed in Stitch and built (`ios/Randnotiz/Features/Practice/`)
 Last updated: 2026-12-24
 Companion to: [Practice tab spec](plans/2-practice-tab-spec.md) (behaviour and data), [randnotiz-screens.md](randnotiz-screens.md) (all other screens)
 
@@ -17,20 +17,20 @@ Part 1 is for running Stitch. Part 2 is the detail for checking the output and b
 5. Check each screen against section 8.
 6. Do dark mode last, with **Randnotiz Dark** and the prompt in section 7.
 
-Export the HTML into `docs/design/` with these names:
+The exports are in `docs/design/` as PNG, light and dark (`-dark`):
 
 | Prompt | File |
 |---|---|
-| P1 Practice home | `10-practice-home.html` |
-| P1b First visit | `11-practice-home-new.html` |
-| P2 Level sheet | `12-practice-level.html` |
-| P3 Question, step 1 | `13-question-preposition.html` |
-| P3b Question, step 2 | `14-question-article.html` |
-| P3c Answered correctly | `15-question-correct.html` |
-| P3d Answered with a mistake | `16-question-mistake.html` |
-| P4 Report sheet | `17-question-report.html` |
-| P5 Round result | `18-practice-result.html` |
-| P5b Everything correct | `19-practice-result-perfect.html` |
+| P1 Practice home | `10-practice-home.png` |
+| P1b First visit | `11-practice-home-new.png` |
+| P2 Level sheet | `12-practice-level.png` |
+| P3 Question, step 1 | `13-question-preposition.png` |
+| P3b Question, step 2 | `14-question-article.png` |
+| P3c Answered correctly | `15-question-correct.png` |
+| P3d Answered with a mistake | `16-question-mistake.png` |
+| P4 Report sheet | `17-question-report.png` |
+| P5 Round result | `18-practice-result.png` |
+| P5b Everything correct | `19-practice-result-perfect.png` |
 
 If the design system is missing in Stitch, run the prompt in section 2 of [randnotiz-screens.md](randnotiz-screens.md) first, then add: "Headings in Source Serif 4 SemiBold, all other text in Source Sans 3."
 
@@ -400,6 +400,8 @@ The interface exists in English and German, informal "du". Exercise sentences ar
 | 1 reported question isn't counted | 1 gemeldete Frage zählt nicht mit |
 | Round finished | Runde beendet |
 | Your answers are saved on this device and will sync later. | Deine Antworten sind auf diesem Gerät gespeichert und werden später übertragen. |
+| Couldn't save. Try again. | Speichern hat nicht geklappt. Versuch es noch einmal. |
+| No connection / Nothing new here | Keine Verbindung / Gerade nichts Neues |
 | Couldn't load your practice. Check your connection and try again. | Deine Übungen konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal. |
 | No new questions here right now. Try another topic. | Hier gibt es gerade keine neuen Fragen. Probier ein anderes Thema. |
 | Try again / Back / Cancel | Erneut versuchen / Zurück / Abbrechen |

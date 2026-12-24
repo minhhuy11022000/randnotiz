@@ -1,6 +1,6 @@
 # Randnotiz: Practice Tab Spec (Präpositionen)
 
-Status: Steps 1 to 4 of section 10 are built. The screens wait for the Stitch designs, and AI questions come after them.
+Status: Steps 1 to 5 of section 10 are built. AI questions come next.
 Last updated: 2026-12-24
 Companion to: [practice-screens.md](../practice-screens.md) (design and Stitch prompts), [1-randnotiz-development-plan.md](1-randnotiz-development-plan.md)
 
@@ -478,7 +478,7 @@ The mock backend needs about 12 questions covering all topics, and switches for 
 2. [x] Migration 0006, SQL tests, the two database functions
 3. [x] The 400 starting questions and migration 0007
 4. [x] App logic, repository and mock data
-5. [ ] Screens, from the finished Stitch designs
+5. [x] Screens, from the finished Stitch designs
 6. [ ] `grow-practice-bank`, the two prompts and the 100-question quality check
 7. [ ] Privacy text, then a run-through on a real iPhone
 

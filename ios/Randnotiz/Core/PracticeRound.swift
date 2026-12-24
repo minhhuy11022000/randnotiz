@@ -28,6 +28,12 @@ struct PracticeRound: Sendable {
         var prepositionCorrect: Bool? { chosenPreposition.map { $0 == question.preposition } }
         var determinerCorrect: Bool? { chosenDeterminer.map { $0 == question.determiner } }
 
+        /// What the learner chose in both steps, for example "für den". `nil` until then.
+        var chosenText: String? {
+            guard let chosenPreposition, let chosenDeterminer else { return nil }
+            return PracticeQuestion.joined(chosenPreposition, chosenDeterminer)
+        }
+
         /// Right only when both steps were right on the first try.
         var isCorrect: Bool { prepositionCorrect == true && determinerCorrect == true }
     }

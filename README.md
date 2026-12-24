@@ -108,7 +108,7 @@ The tests use a fake store and a scripted model, so they need no network or keys
 
 ## Practice questions
 
-The Practice tab (in progress, see `docs/plans/2-practice-tab-spec.md`) takes its questions from `public.practice_questions`. The 400 starting questions are written in `backend/practice/questions-v1.txt`. This checks them and rebuilds migration `0007`:
+The Practice tab (see `docs/plans/2-practice-tab-spec.md`) takes its questions from `public.practice_questions`. The 400 starting questions are written in `backend/practice/questions-v1.txt`. This checks them and rebuilds migration `0007`:
 
 ```
 deno run --allow-read --allow-write backend/scripts/build_practice_bank.ts

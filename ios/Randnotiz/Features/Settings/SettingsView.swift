@@ -109,6 +109,8 @@ struct SettingsView: View {
         }
         .onChange(of: mockOptions.simulateSaveFailure) { applyMockOptions() }
         .onChange(of: mockOptions.simulateCorrectionUnavailable) { applyMockOptions() }
+        .onChange(of: mockOptions.simulatePracticeOffline) { applyMockOptions() }
+        .onChange(of: mockOptions.simulateNoPracticeQuestions) { applyMockOptions() }
     }
 
     /// Switches for trying every screen state while running on mock data.
@@ -116,6 +118,8 @@ struct SettingsView: View {
         Section {
             Toggle("Simulate save failure", isOn: $mockOptions.simulateSaveFailure)
             Toggle("Simulate correction unavailable", isOn: $mockOptions.simulateCorrectionUnavailable)
+            Toggle("Simulate practice offline", isOn: $mockOptions.simulatePracticeOffline)
+            Toggle("Simulate no practice questions", isOn: $mockOptions.simulateNoPracticeQuestions)
         } header: {
             Text("Developer (mock data)")
         } footer: {

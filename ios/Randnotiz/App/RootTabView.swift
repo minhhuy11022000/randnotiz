@@ -7,6 +7,8 @@ struct RootTabView: View {
                 .tabItem { Label("Today", systemImage: "pencil") }
             CalendarView()
                 .tabItem { Label("Calendar", systemImage: "calendar") }
+            PracticeView()
+                .tabItem { Label("Practice", systemImage: "graduationcap") }
             TrendsView()
                 .tabItem { Label("Trends", systemImage: "chart.line.uptrend.xyaxis") }
             SettingsView()

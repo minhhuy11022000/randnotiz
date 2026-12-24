@@ -62,6 +62,11 @@ actor PracticeAnswerSync {
         await sendPending()
     }
 
+    /// Whether answers still wait on this device.
+    var hasPending: Bool {
+        get async { await !store.all.isEmpty }
+    }
+
     /// Sends everything that waits. Returns whether nothing is left.
     @discardableResult
     func sendPending() async -> Bool {

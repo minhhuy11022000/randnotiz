@@ -52,6 +52,46 @@
         }
       }
     },
+    "%lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld correct" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld richtig"
+          }
+        }
+      }
+    },
+    "%lld of the last %lld correct" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld der letzten %2$lld richtig"
+          }
+        }
+      }
+    },
+    "%lld reported questions aren't counted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld gemeldete Fragen zählen nicht mit"
+          }
+        }
+      }
+    },
     "%lld words" : {
       "localizations" : {
         "de" : {
@@ -102,12 +142,32 @@
         }
       }
     },
+    "1 reported question isn't counted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 gemeldete Frage zählt nicht mit"
+          }
+        }
+      }
+    },
     "1 word" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 Wort"
+          }
+        }
+      }
+    },
+    "A bit of everything" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von allem etwas"
           }
         }
       }
@@ -122,6 +182,16 @@
         }
       }
     },
+    "A good place to start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein guter Anfang"
+          }
+        }
+      }
+    },
     "Account" : {
       "localizations" : {
         "de" : {
@@ -132,12 +202,42 @@
         }
       }
     },
+    "All topics" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Themen"
+          }
+        }
+      }
+    },
+    "Another round" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch eine Runde"
+          }
+        }
+      }
+    },
     "Appearance" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Darstellung"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
           }
         }
       }
@@ -168,6 +268,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Besser"
+          }
+        }
+      }
+    },
+    "blank" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lücke"
           }
         }
       }
@@ -232,6 +342,76 @@
         }
       }
     },
+    "Choose the article" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle den Artikel"
+          }
+        }
+      }
+    },
+    "Choose the preposition" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Präposition"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Comment" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommentar"
+          }
+        }
+      }
+    },
+    "Comment (optional)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommentar (optional)"
+          }
+        }
+      }
+    },
+    "Complex topics and longer texts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komplexe Themen und längere Texte"
+          }
+        }
+      }
+    },
+    "Correct" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtig"
+          }
+        }
+      }
+    },
     "Corrected" : {
       "localizations" : {
         "de" : {
@@ -272,6 +452,16 @@
         }
       }
     },
+    "Couldn't load your practice. Check your connection and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Übungen konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal."
+          }
+        }
+      }
+    },
     "Couldn't load your trends. Check your connection and try again." : {
       "localizations" : {
         "de" : {
@@ -303,12 +493,32 @@
         }
       }
     },
+    "Couldn't save. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichern hat nicht geklappt. Versuch es noch einmal."
+          }
+        }
+      }
+    },
     "Couldn't send the link right now. Check your connection and try again." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Link konnte gerade nicht gesendet werden. Prüfe deine Verbindung und versuch es noch einmal."
+          }
+        }
+      }
+    },
+    "Couldn't send. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senden hat nicht geklappt. Versuch es noch einmal."
           }
         }
       }
@@ -463,6 +673,16 @@
         }
       }
     },
+    "Everyday situations" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alltagssituationen"
+          }
+        }
+      }
+    },
     "Examples" : {
       "localizations" : {
         "de" : {
@@ -493,6 +713,26 @@
         }
       }
     },
+    "First words and simple sentences" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erste Wörter und einfache Sätze"
+          }
+        }
+      }
+    },
+    "fits here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "passt hier"
+          }
+        }
+      }
+    },
     "Flashcard export comes in a later update." : {
       "localizations" : {
         "de" : {
@@ -519,6 +759,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kostenlos"
+          }
+        }
+      }
+    },
+    "From level %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab Niveau %@"
+          }
+        }
+      }
+    },
+    "From your journal: %lld entries in 30 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus deinem Tagebuch: %lld Einträge in 30 Tagen"
+          }
+        }
+      }
+    },
+    "From your journal: 1 entry in 30 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus deinem Tagebuch: 1 Eintrag in 30 Tagen"
           }
         }
       }
@@ -613,12 +883,52 @@
         }
       }
     },
+    "Level %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau %@"
+          }
+        }
+      }
+    },
     "Light" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hell"
+          }
+        }
+      }
+    },
+    "Mixed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemischt"
+          }
+        }
+      }
+    },
+    "More than one answer fits" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Antworten passen"
+          }
+        }
+      }
+    },
+    "New" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu"
           }
         }
       }
@@ -633,12 +943,32 @@
         }
       }
     },
+    "Next" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        }
+      }
+    },
     "Next month" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nächster Monat"
+          }
+        }
+      }
+    },
+    "No connection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verbindung"
           }
         }
       }
@@ -663,12 +993,42 @@
         }
       }
     },
+    "No new questions here right now. Try another topic." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier gibt es gerade keine neuen Fragen. Probier ein anderes Thema."
+          }
+        }
+      }
+    },
     "No recurring errors yet. Nice work." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch keine wiederkehrenden Fehler. Gut gemacht."
+          }
+        }
+      }
+    },
+    "Not quite" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht ganz"
+          }
+        }
+      }
+    },
+    "Nothing new here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerade nichts Neues"
           }
         }
       }
@@ -710,6 +1070,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tarif"
+          }
+        }
+      }
+    },
+    "Practice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üben"
+          }
+        }
+      }
+    },
+    "Practise missed questions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehler noch einmal üben"
           }
         }
       }
@@ -784,6 +1164,46 @@
         }
       }
     },
+    "Report a problem" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem melden"
+          }
+        }
+      }
+    },
+    "Reported. Thank you!" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemeldet. Danke!"
+          }
+        }
+      }
+    },
+    "Richtig!" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtig!"
+          }
+        }
+      }
+    },
+    "Round finished" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runde beendet"
+          }
+        }
+      }
+    },
     "Save" : {
       "localizations" : {
         "de" : {
@@ -814,6 +1234,16 @@
         }
       }
     },
+    "Schön gemacht! Nothing to repeat this time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schön gemacht! Diesmal gibt es nichts zu wiederholen."
+          }
+        }
+      }
+    },
     "See all" : {
       "localizations" : {
         "de" : {
@@ -834,12 +1264,32 @@
         }
       }
     },
+    "See result" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnis ansehen"
+          }
+        }
+      }
+    },
     "Send link" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Link senden"
+          }
+        }
+      }
+    },
+    "Send report" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldung senden"
           }
         }
       }
@@ -874,6 +1324,26 @@
         }
       }
     },
+    "Simulate no practice questions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leeren Fragenvorrat simulieren"
+          }
+        }
+      }
+    },
+    "Simulate practice offline" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üben ohne Verbindung simulieren"
+          }
+        }
+      }
+    },
     "Simulate save failure" : {
       "localizations" : {
         "de" : {
@@ -890,6 +1360,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einige Satzzeichen-Korrekturen können von der Spracheingabe stammen."
+          }
+        }
+      }
+    },
+    "Something else" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwas anderes"
+          }
+        }
+      }
+    },
+    "Start round" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runde starten"
           }
         }
       }
@@ -914,6 +1404,16 @@
         }
       }
     },
+    "Suggested for you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für dich vorgeschlagen"
+          }
+        }
+      }
+    },
     "System" : {
       "localizations" : {
         "de" : {
@@ -934,6 +1434,16 @@
         }
       }
     },
+    "Talking about experiences and plans" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über Erfahrungen und Pläne sprechen"
+          }
+        }
+      }
+    },
     "That doesn't look like an email address yet." : {
       "localizations" : {
         "de" : {
@@ -944,12 +1454,42 @@
         }
       }
     },
+    "The answer is wrong" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Lösung ist falsch"
+          }
+        }
+      }
+    },
     "The developer can access stored entries, for example to fix problems or improve corrections." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Entwickler kann auf gespeicherte Einträge zugreifen, zum Beispiel um Fehler zu beheben oder Korrekturen zu verbessern."
+          }
+        }
+      }
+    },
+    "The ones you missed will come back in your next rounds." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was noch nicht saß, kommt in den nächsten Runden wieder."
+          }
+        }
+      }
+    },
+    "The sentence sounds unnatural" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Satz klingt unnatürlich"
           }
         }
       }
@@ -1156,6 +1696,16 @@
         }
       }
     },
+    "What's wrong?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was stimmt nicht?"
+          }
+        }
+      }
+    },
     "When you save an entry, its text is sent to an AI service to check your German." : {
       "localizations" : {
         "de" : {
@@ -1167,6 +1717,16 @@
       }
     },
     "Wie war dein Tag?" : {},
+    "Worth another look" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schau dir das noch einmal an"
+          }
+        }
+      }
+    },
     "Write at least one word before saving." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1198,6 +1758,26 @@
         }
       }
     },
+    "You can change this any time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst das jederzeit ändern."
+          }
+        }
+      }
+    },
+    "You found this one tricky" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das war für dich nicht so leicht"
+          }
+        }
+      }
+    },
     "You wrote" : {
       "localizations" : {
         "de" : {
@@ -1214,6 +1794,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "du@beispiel.de"
+          }
+        }
+      }
+    },
+    "Your answer: %@. Right answer: %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Antwort: %1$@. Richtig ist: %2$@."
+          }
+        }
+      }
+    },
+    "Your answers are saved on this device and will sync later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Antworten sind auf diesem Gerät gespeichert und werden später übertragen."
           }
         }
       }
@@ -1244,6 +1844,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dein erster Eintrag wartet. Schon ein Satz zählt."
+          }
+        }
+      }
+    },
+    "Your German level" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Deutschniveau"
+          }
+        }
+      }
+    },
+    "“%@” fits here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier passt „%@“"
           }
         }
       }

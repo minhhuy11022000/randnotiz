@@ -106,8 +106,14 @@ struct PracticeQuestion: Identifiable, Codable, Hashable, Sendable {
     /// "am" for "an dem", or `nil` when the two words stay apart.
     var contraction: String? { Self.contractions["\(preposition) \(determiner)"] }
 
+    /// Any preposition and article as they would stand in a sentence: "auf den", "am".
+    static func joined(_ preposition: String, _ determiner: String) -> String {
+        let text = "\(preposition) \(determiner)"
+        return contractions[text] ?? text
+    }
+
     /// What stands in the finished sentence: "auf den", or "am".
-    var answerText: String { contraction ?? "\(preposition) \(determiner)" }
+    var answerText: String { Self.joined(preposition, determiner) }
 
     var finishedSentence: String { textBeforeGaps + answerText + textAfterGaps }
 

@@ -29,19 +29,28 @@ struct PracticeSyllabus: Sendable {
             let gloss: LocalizedText
         }
 
+        struct Verb: Decodable {
+            let phrase: String
+            let topic: PracticeTopic
+            let from_level: PracticeLevel
+        }
+
         let topics: [Topic]
         let prepositions: [Preposition]
+        let verbs: [Verb]
     }
 
     static let shared = PracticeSyllabus(bundle: .main)
 
     private let topics: [PracticeTopic: File.Topic]
     private let prepositions: [File.Preposition]
+    private let verbs: [File.Verb]
 
     init(data: Data) throws {
         let file = try JSONDecoder().decode(File.self, from: data)
         topics = Dictionary(file.topics.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         prepositions = file.prepositions
+        verbs = file.verbs
     }
 
     /// Empty when the file is missing or broken. Topics then show their id.
@@ -54,6 +63,7 @@ struct PracticeSyllabus: Sendable {
             assertionFailure("syllabus-v1.json is missing or invalid")
             topics = [:]
             prepositions = []
+            verbs = []
         }
     }
 
@@ -79,5 +89,14 @@ struct PracticeSyllabus: Sendable {
     /// The prepositions of a case topic up to `level`. Empty for verb topics.
     func prepositions(of topic: PracticeTopic, upTo level: PracticeLevel) -> [String] {
         prepositions.filter { $0.topic == topic && $0.from_level <= level }.map(\.preposition)
+    }
+
+    /// A short taste of the topic: "in, an, auf …" or "warten auf, denken an …".
+    func examples(of topic: PracticeTopic, upTo level: PracticeLevel) -> String {
+        let prepositions = prepositions(of: topic, upTo: level)
+        let verbs = verbs.filter { $0.topic == topic && $0.from_level <= level }.map(\.phrase)
+        let all = prepositions.isEmpty ? verbs : prepositions
+        let shown = all.prefix(prepositions.isEmpty ? 2 : 5)
+        return shown.joined(separator: ", ") + (all.count > shown.count ? " …" : "")
     }
 }
