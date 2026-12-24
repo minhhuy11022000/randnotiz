@@ -1,4 +1,4 @@
--- Randnotiz: tests for the Practice tab (migrations 0006 and 0007).
+-- Randnotiz: tests for the Practice tab (migrations 0006 to 0008).
 --
 -- Run like rls_test.sql. It passes when the script finishes without an error, and fails with
 -- an error that starts with "Practice test failed:". Everything is rolled back.
@@ -26,11 +26,11 @@ values
 create temporary table seeded on commit drop as select id from public.practice_questions;
 do $$
 begin
-  if (select count(*) from seeded) <> 400 then
-    raise exception 'Practice test failed: expected 400 starting questions';
+  if (select count(*) from seeded) <> 630 then
+    raise exception 'Practice test failed: expected 630 questions in the two banks';
   end if;
-  if exists (select 1 from public.practice_questions group by topic, level having count(*) <> 20) then
-    raise exception 'Practice test failed: a topic and level does not have 20 questions';
+  if exists (select 1 from public.practice_questions group by topic, level having count(*) < 20) then
+    raise exception 'Practice test failed: a topic and level has fewer than 20 questions';
   end if;
 end $$;
 

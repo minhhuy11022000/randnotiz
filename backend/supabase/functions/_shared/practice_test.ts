@@ -9,9 +9,17 @@ import {
   type Gender,
   type QuestionDraft,
 } from "./practice.ts";
-import { loadBank, loadSyllabus, MIGRATION, migrationSQL, parseBank } from "../../../scripts/build_practice_bank.ts";
+import {
+  BANKS,
+  loadBank,
+  loadSyllabus,
+  migrationSQL,
+  migrationURL,
+  parseBank,
+} from "../../../scripts/build_practice_bank.ts";
 
 const syllabus = await loadSyllabus();
+const banks = await Promise.all(BANKS.map((bank) => loadBank(bank, syllabus)));
 
 const BUS: QuestionDraft = {
   sentence: "Ich warte schon lange {prep} {det} Bus.",
@@ -143,26 +151,44 @@ Deno.test("noun forms: dative plural and genitive", () => {
   assertEquals(forms("case_dative A1: Er spielt [mit den Ball]. | aus seit um | der Ball"), "wrong article");
 });
 
-Deno.test("the starting bank has 20 good, different questions per open topic and level", async () => {
-  const rows = await loadBank(syllabus);
+Deno.test("the starting bank has 20 questions per open topic and level", () => {
+  const rows = banks[0];
   assertEquals(rows.length, 400);
   const groups = Map.groupBy(rows, (r) => `${r.topic} ${r.level}`);
   assertEquals(groups.size, 20);
   for (const [name, group] of groups) assertEquals(group.length, 20, name);
-  const sentences = rows.map((r) => r.sentence.replace("{prep}", r.preposition).replace("{det}", r.determiner));
-  assertEquals(new Set(sentences.map((s) => s.toLowerCase())).size, 400);
 });
 
-Deno.test("every preposition and verb of the syllabus is practised in the starting bank", async () => {
-  const rows = await loadBank(syllabus);
+Deno.test("the second bank has two questions for each of its verbs, at the verb's own level", () => {
+  const groups = Map.groupBy(banks[1], (r) => `${r.topic} ${r.verb_phrase}`);
+  for (const [name, group] of groups) {
+    assertEquals(group.length, 2, name);
+    const verb = syllabus.verbs.find((v) => `${v.topic} ${v.phrase}` === name);
+    for (const row of group) assertEquals(row.level, verb?.from_level, name);
+  }
+});
+
+Deno.test("no sentence appears twice in the banks", () => {
+  const sentences = banks.flat().map((r) =>
+    r.sentence.replace("{prep}", r.preposition).replace("{det}", r.determiner).toLowerCase()
+  );
+  assertEquals(sentences.filter((s, i) => sentences.indexOf(s) !== i), []);
+});
+
+Deno.test("every preposition and verb of the syllabus is practised in the banks", () => {
+  const rows = banks.flat();
   for (const p of syllabus.prepositions) {
     assert(rows.some((r) => r.topic === p.topic && r.preposition === p.preposition), p.preposition);
   }
-  for (const v of syllabus.verbs) assert(rows.some((r) => r.verb_phrase === v.phrase), v.phrase);
+  for (const v of syllabus.verbs) {
+    assert(rows.some((r) => r.topic === v.topic && r.verb_phrase === v.phrase), v.phrase);
+  }
 });
 
-Deno.test("migration 0007 matches the bank", async () => {
-  assertEquals(await Deno.readTextFile(MIGRATION), migrationSQL(await loadBank(syllabus)));
+Deno.test("the bank migrations match the banks", async () => {
+  for (const [i, bank] of BANKS.entries()) {
+    assertEquals(await Deno.readTextFile(migrationURL(bank)), migrationSQL(bank, banks[i]), bank.migration);
+  }
 });
 
 Deno.test("the app's syllabus copy and the rules in migration 0006 match the syllabus", async () => {

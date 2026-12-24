@@ -108,10 +108,10 @@ The tests use a fake store and a scripted model, so they need no network or keys
 
 ## Practice questions
 
-The Practice tab (see `docs/plans/2-practice-tab-spec.md`) takes its questions from `public.practice_questions`. The 400 starting questions are written in `backend/practice/questions-v1.txt`. This checks them and rebuilds migration `0007`:
+The Practice tab (see `docs/plans/2-practice-tab-spec.md`) takes its questions from `public.practice_questions`. They are written in `backend/practice/questions-v1.txt` (400, migration `0007`) and `questions-v2.txt` (230 for more verbs, migration `0008`). This checks the newest file and rebuilds its migration:
 
 ```
 deno run --allow-read --allow-write backend/scripts/build_practice_bank.ts
 ```
 
-Once `0007` has run on a shared environment, change questions with a new migration instead.
+Once a migration has run on a shared environment, do not rebuild it: add a new file and migration to `BANKS` in that script, or change single questions with a new migration.

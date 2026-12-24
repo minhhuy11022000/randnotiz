@@ -86,8 +86,8 @@ New items per level. A level includes everything from the levels below it. The p
 | `case_accusative` | für, ohne, durch, um | gegen | same items, harder sentences | same items, harder sentences |
 | `case_two_way` | in, an, auf (place) | all nine: in, an, auf, über, unter, vor, hinter, neben, zwischen (place and direction), plus time (vor, in, an) | same items, harder sentences | same items, harder sentences |
 | `case_genitive` | – | – | wegen, während, trotz, statt | aufgrund, innerhalb, außerhalb, anhand, mithilfe |
-| `verb_accusative` | – | warten auf, denken an, sich freuen auf, sich freuen über, sich interessieren für, sich kümmern um, sprechen über, sich ärgern über, danken für | sich erinnern an, sich gewöhnen an, achten auf, antworten auf, bitten um, sich beschweren über, sich bewerben um, sich entscheiden für, sich verlieben in, glauben an, sich konzentrieren auf, sich vorbereiten auf | verzichten auf, sich verlassen auf, reagieren auf, hinweisen auf, sich beziehen auf, sich auswirken auf, verfügen über, sich einsetzen für, sich handeln um |
-| `verb_dative` | – | sprechen mit, telefonieren mit, sich treffen mit, anfangen mit, träumen von, erzählen von, fragen nach, einladen zu, helfen bei | teilnehmen an, gehören zu, gratulieren zu, sich verabschieden von, sich beschäftigen mit, abhängen von, bestehen aus, sich fürchten vor, leiden unter | zweifeln an, warnen vor, sich erkundigen nach, beitragen zu, führen zu, ausgehen von, sich unterscheiden von, überzeugen von |
+| `verb_accusative` | – | warten auf, denken an, sich freuen auf, sich freuen über, sich interessieren für, sich kümmern um, sprechen über, sich ärgern über, danken für, aufpassen auf, ausgeben für, sich bedanken für, sich entschuldigen für, sich informieren über, lachen über, hoffen auf, diskutieren über, reden über, erzählen über | sich erinnern an, sich gewöhnen an, achten auf, antworten auf, bitten um, sich beschweren über, sich bewerben um, sich entscheiden für, sich verlieben in, glauben an, sich konzentrieren auf, sich vorbereiten auf, nachdenken über, berichten über, sich streiten über, sich streiten um, sich unterhalten über, sich anpassen an, sich begeistern für, sich beklagen über, sich einigen auf, einziehen in, sich engagieren für, sich entscheiden gegen, halten für, sich halten an, investieren in, kämpfen für, kämpfen gegen, schimpfen über, sorgen für, sich sorgen um, sich wenden an, ankommen auf, sich bewerben auf | verzichten auf, sich verlassen auf, reagieren auf, hinweisen auf, sich beziehen auf, sich auswirken auf, verfügen über, sich einsetzen für, sich handeln um, eingehen auf, einwirken auf, sich spezialisieren auf, sich einstellen auf, sich einmischen in |
+| `verb_dative` | – | sprechen mit, telefonieren mit, sich treffen mit, anfangen mit, träumen von, erzählen von, fragen nach, einladen zu, helfen bei, anrufen bei, arbeiten bei, aufhören mit, beginnen mit, sich bedanken bei, sich entschuldigen bei, sich unterhalten mit, sich verabreden mit, sich verstehen mit, sich streiten mit, passen zu, hören von, bestellen bei, sich wünschen von, zurückkommen von | teilnehmen an, gehören zu, gratulieren zu, sich verabschieden von, sich beschäftigen mit, abhängen von, bestehen aus, sich fürchten vor, leiden unter, schmecken nach, klingen nach, vorbeikommen bei, sprechen von, erhalten von, sich melden bei, sich trennen von, vergleichen mit, sich abmelden von, abraten von, ändern an, arbeiten an, sich auskennen mit, sich austauschen mit, berichten von, sich beklagen bei, sich beschweren bei, sich bewerben bei, sich erkundigen bei, nachfragen bei, diskutieren mit, sich erholen von, erkennen an, erwarten von, handeln von, halten von, klarkommen mit, leiden an, liegen an, motivieren zu, raten zu, schimpfen mit, speichern auf, sich befinden in, überreden zu, umgehen mit, unterbrechen bei, unterstützen bei, verbinden mit, verlangen von, sich verstecken vor, weglaufen vor, sich beteiligen an, vorhaben mit, retten vor | zweifeln an, warnen vor, sich erkundigen nach, beitragen zu, führen zu, ausgehen von, sich unterscheiden von, überzeugen von, abhalten von, sich befassen mit, bringen zu, sich entschließen zu, erziehen zu, experimentieren mit, handeln mit, neigen zu, sich orientieren an, sich richten nach, sterben an, streben nach, vorkommen bei, vortragen vor, zählen zu, zusammenhängen mit, sich zwingen zu |
 
 Left out on purpose: *bis* (rarely takes an article), *entlang* and *zufolge* (both usually follow the noun).
 
@@ -154,6 +154,14 @@ Built in the app from the question's stored facts, in the interface language.
 20 questions for each open topic and level. That is 20 combinations (3 at A1, 5 at A2, 6 at B1, 6 at B2) and **400 questions**.
 
 Claude wrote them. They pass the code checks of section 5.3 and were read through once more by Claude, but not yet by the AI check or a German speaker. The source of truth is `backend/practice/questions-v1.txt`. `backend/scripts/build_practice_bank.ts` checks it and generates the seed migration, and a test checks that both match.
+
+### 3.7 The second bank
+
+`backend/practice/questions-v2.txt` adds **230 questions**: two for each of 115 verb + preposition pairs from Dylan's Anki cards (repo `deutsch-mit-anki`) that the first bank did not have. Migration `0008_practice_question_bank_v2.sql` adds them, so the two banks hold 630 questions.
+
+The example sentences on the cards were written for the cards, not taken from a textbook, so some were adapted. Most needed a change to fit section 3.3: no adjective before the noun, and an article after the preposition. Level and wrong options are Claude's choice. Like the first bank, these questions have not been read by a German speaker.
+
+*sich einigen über* and *stolz auf*-style nouns and adjectives are not included.
 
 ## 4. How a round works
 
@@ -322,7 +330,7 @@ Questions are retired, never deleted, because answers refer to them.
 
 ## 7. Data
 
-Migration `0006_practice.sql` creates the tables and functions. `0007_practice_question_bank_v1.sql` adds the 400 questions.
+Migration `0006_practice.sql` creates the tables and functions. `0007_practice_question_bank_v1.sql` adds the 400 starting questions and `0008_practice_question_bank_v2.sql` adds 230 more (section 3.7).
 
 ```sql
 create table public.practice_questions (

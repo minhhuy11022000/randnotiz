@@ -1,0 +1,249 @@
+# Second question bank (docs/plans/2-practice-tab-spec.md, section 3.7).
+# Two questions for each verb + preposition that Dylan's Anki cards (deutsch-mit-anki,
+# decks "Verben mit Präpositionen") have and the starting bank does not. Some sentences are
+# adapted from the example sentences on those cards. Nothing here is copied from a textbook.
+#
+# Same format as questions-v1.txt. After a change, run:
+#   deno run --allow-read --allow-write backend/scripts/build_practice_bank.ts
+
+## verb_accusative A2
+Kannst du heute Abend [auf die Kinder] aufpassen? | an über um | die Kinder pl | aufpassen
+Bitte pass gut [auf deinen Koffer] auf! | an über um | der Koffer | aufpassen
+Er gibt viel Geld [für seine Kleidung] aus. | an um über | die Kleidung | ausgeben
+Wie viel hast du [für das Ticket] ausgegeben? | an um über | das Ticket | ausgeben
+Ich möchte mich herzlich [für deine Hilfe] bedanken. | an um über | die Hilfe | sich bedanken
+Wir bedanken uns [für das Essen]. | an um auf | das Essen | sich bedanken
+Er hat sich gleich [für den Fehler] entschuldigt. | an um über | der Fehler | sich entschuldigen
+Ich möchte mich [für das Chaos] in der Küche entschuldigen. | an auf über | das Chaos | sich entschuldigen
+Ich informiere mich im Internet [über die Preise]. | an für um | die Preise pl | sich informieren
+Hast du dich schon [über den Sprachkurs] informiert? | an um auf | der Sprachkurs | sich informieren
+Wir haben alle [über den Witz] gelacht. | an für um | der Witz | lachen
+Die Kinder lachen laut [über den Clown]. | an für auf | der Clown | lachen
+Wir hoffen [auf einen Sommer] ohne Regen. | an über um | der Sommer | hoffen
+Ich hoffe noch [auf eine Einladung] zu der Feier. | an über um | die Einladung | hoffen
+Wir haben lange [über den Plan] diskutiert. | an auf in | der Plan | diskutieren
+Die Familie diskutiert [über das Urlaubsziel]. | an auf in | das Urlaubsziel | diskutieren
+Wir müssen dringend [über unser Problem] reden. | an für auf | das Problem | reden
+Meine Eltern reden nie [über ihre Arbeit]. | an um auf | die Arbeit | reden
+Er erzählt gern [über seine Reisen]. | an für auf | die Reisen pl | erzählen
+Meine Oma hat uns viel [über das Leben] auf dem Dorf erzählt. | an für auf | das Leben | erzählen
+
+## verb_dative A2
+Ich rufe morgen [bei der Bank] an. | an aus zu | die Bank | anrufen
+Hast du schon [bei dem Zahnarzt] angerufen? | an aus zu | der Zahnarzt | anrufen
+Mein Vater arbeitet [bei einer Versicherung]. | aus nach zu | die Versicherung | arbeiten
+Frau Kaya arbeitet seit März [bei der Post]. | aus nach zu | die Post | arbeiten
+Er hat endlich [mit dem Rauchen] aufgehört. | aus von zu | das Rauchen | aufhören
+Wann hörst du heute [mit der Arbeit] auf? | aus von zu | die Arbeit | aufhören
+Wir beginnen heute [mit einem Spiel]. | an aus von | das Spiel | beginnen
+Der Kurs beginnt immer [mit einer Übung]. | aus von zu | die Übung | beginnen
+Hast du dich [bei deiner Tante] für das Geschenk bedankt? | an aus zu | die Tante | sich bedanken
+Ich bedanke mich [bei meinen Nachbarn] für die Hilfe. | an von zu | die Nachbarn pl | sich bedanken
+Du musst dich [bei deiner Schwester] entschuldigen. | an aus zu | die Schwester | sich entschuldigen
+Er hat sich [bei dem Lehrer] entschuldigt. | an von zu | der Lehrer | sich entschuldigen
+Ich habe mich lange [mit meiner Nachbarin] unterhalten. | an von zu | die Nachbarin | sich unterhalten
+Auf dem Fest hat sie sich [mit einem Musiker] unterhalten. | an von zu | der Musiker | sich unterhalten
+Ich habe mich heute [mit einer Kollegin] verabredet. | an bei von | die Kollegin | sich verabreden
+Er hat sich [mit seinem Bruder] zum Essen verabredet. | an aus von | der Bruder | sich verabreden
+Ich verstehe mich gut [mit meinen Kollegen]. | an von zu | die Kollegen pl | sich verstehen
+Verstehst du dich gut [mit deiner Chefin]? | an von zu | die Chefin | sich verstehen
+Ich möchte mich nicht [mit meinem Bruder] streiten. | an von zu | der Bruder | sich streiten
+Sie streitet sich oft [mit ihrer Schwester]. | an von zu | die Schwester | sich streiten
+Die Schuhe passen gut [zu deinem Kleid]. | an nach von | das Kleid | passen
+Der Tisch passt nicht [zu unseren Stühlen]. | an nach von | die Stühle pl | passen
+Ich habe lange nichts [von meinem Cousin] gehört. | an aus zu | der Cousin | hören
+Hast du schon [von dem Unfall] gehört? | an aus zu | der Unfall | hören
+Ich bestelle das Buch [bei einem Buchhändler]. | aus nach zu | der Buchhändler | bestellen
+Wir haben die Pizza [bei dem Italiener] bestellt. | aus nach zu | der Italiener | bestellen
+Was wünschst du dir [von deinen Eltern]? | an aus nach | die Eltern pl | sich wünschen
+Ich wünsche mir [von meinem Mann] mehr Hilfe im Haushalt. | an aus zu | der Mann | sich wünschen
+Er kommt gerade [von der Arbeit] zurück. | bei durch seit | die Arbeit | zurückkommen
+Wann kommst du [von deiner Reise] zurück? | an bei seit | die Reise | zurückkommen
+
+## verb_accusative B1
+Ich muss noch [über dein Angebot] nachdenken. | an auf um | das Angebot | nachdenken
+Er hat lange [über die Frage] nachgedacht. | an auf um | die Frage | nachdenken
+Die Zeitung berichtet heute [über den Unfall]. | an für auf | der Unfall | berichten
+Der Reporter hat ausführlich [über das Konzert] berichtet. | an auf um | das Konzert | berichten
+Die Geschwister streiten sich [über das Fernsehprogramm]. | an auf für | das Fernsehprogramm | sich streiten
+Meine Eltern haben sich [über die Farbe] der Küche gestritten. | an auf für | die Farbe | sich streiten
+Die Kinder streiten sich [um das Spielzeug]. | an auf für | das Spielzeug | sich streiten
+Die beiden Brüder streiten sich seit Jahren [um das Erbe]. | an auf für | das Erbe | sich streiten
+Wir haben uns lange [über unsere Urlaubspläne] unterhalten. | an auf für | die Urlaubspläne pl | sich unterhalten
+Auf der Party haben sich alle [über das Spiel] unterhalten. | an für um | das Spiel | sich unterhalten
+Nach dem Umzug musste sie sich [an das Leben] in der Großstadt anpassen. | auf für über | das Leben | sich anpassen
+Viele Tiere passen sich [an ihre Umgebung] an. | auf über um | die Umgebung | sich anpassen
+Sie begeistert sich seit Jahren [für die Astronomie]. | auf in um | die Astronomie | sich begeistern
+Mein Sohn begeistert sich zurzeit [für das Klettern]. | auf in um | das Klettern | sich begeistern
+Viele Gäste beklagen sich [über das Frühstück] im Hotel. | an für um | das Frühstück | sich beklagen
+Er beklagt sich nie [über seine Arbeit]. | an für um | die Arbeit | sich beklagen
+Nach langer Diskussion haben wir uns [auf einen Preis] geeinigt. | an um zu | der Preis | sich einigen
+Die Kollegen haben sich schnell [auf einen Termin] geeinigt. | an um zu | der Termin | sich einigen
+Wir ziehen nächste Woche [in die Wohnung] ein. | an auf zu | die Wohnung | einziehen
+Wann können Sie [in das Zimmer] einziehen? | an auf zu | das Zimmer | einziehen
+Er engagiert sich in seiner Freizeit [für den Naturschutz]. | auf über um | der Naturschutz | sich engagieren
+Viele Studierende engagieren sich [für ihre Universität]. | auf über um | die Universität | sich engagieren
+Nach langem Überlegen hat er sich [gegen den Job] entschieden. | an über um | der Job | sich entscheiden
+Die Stelle war gut bezahlt, aber ich habe mich [gegen das Angebot] entschieden. | an über um | das Angebot | sich entscheiden
+Ich halte ihn [für einen Experten]. | auf über um | der Experte | halten
+Zuerst hielten alle die Idee [für einen Scherz]. | auf über um | der Scherz | halten
+Bitte halten Sie sich [an die Regeln]! | auf über um | die Regeln pl | sich halten
+Leider haben sich nicht alle [an unsere Abmachung] gehalten. | auf über um | die Abmachung | sich halten
+Die Firma investiert viel Geld [in ihre Maschinen]. | an auf über | die Maschinen pl | investieren
+Er hat sein ganzes Geld [in eine Wohnung] investiert. | an auf um | die Wohnung | investieren
+Die Angestellten kämpfen [für eine Lohnerhöhung]. | an auf über | die Lohnerhöhung | kämpfen
+Viele Eltern kämpfen [für die Rettung] der kleinen Schule. | an auf über | die Rettung | kämpfen
+Die Ärzte kämpfen [gegen die Krankheit]. | an auf über | die Krankheit | kämpfen
+Die Feuerwehr kämpfte die ganze Nacht [gegen das Feuer]. | auf über zu | das Feuer | kämpfen
+Mein Opa schimpft ständig [über das Wetter]. | an für um | das Wetter | schimpfen
+Die Fahrgäste schimpfen laut [über die Verspätung]. | an für um | die Verspätung | schimpfen
+Der Hausmeister sorgt [für die Sicherheit] im Gebäude. | an auf über | die Sicherheit | sorgen
+Ein Freund von mir sorgt auf der Party [für die Musik]. | an auf über | die Musik | sorgen
+Die Eltern sorgen sich [um ihre Tochter]. | an auf zu | die Tochter | sich sorgen
+Viele junge Leute sorgen sich [um ihre Zukunft]. | an auf zu | die Zukunft | sich sorgen
+Bei Problemen wenden Sie sich bitte [an den Kundenservice]. | auf für über | der Kundenservice | sich wenden
+Sie hat sich mit ihrer Frage [an eine Anwältin] gewandt. | auf für über | die Anwältin | sich wenden
+Es kommt [auf das Wetter] an, ob wir grillen. | für über um | das Wetter | ankommen
+Bei diesem Rezept kommt es [auf die Qualität] der Tomaten an. | für über um | die Qualität | ankommen
+Sie hat sich [auf die Anzeige] in der Zeitung beworben. | an in über | die Anzeige | sich bewerben
+Ich bewerbe mich [auf eine Stelle] als Köchin. | an über zu | die Stelle | sich bewerben
+
+## verb_dative B1
+Dieser Kuchen schmeckt [nach meiner Kindheit]. | an aus zu | die Kindheit | schmecken
+Das Wasser schmeckt [nach dem Plastik] der Flasche. | an aus zu | das Plastik | schmecken
+Das klingt für mich [nach einer Ausrede]. | an von zu | die Ausrede | klingen
+Dein Plan klingt [nach einem Abenteuer]. | an von zu | das Abenteuer | klingen
+Komm doch nach der Arbeit kurz [bei unserem Büro] vorbei! | aus durch seit | das Büro | vorbeikommen
+Gestern ist der Arzt noch einmal [bei meiner Oma] vorbeigekommen. | aus durch seit | die Oma | vorbeikommen
+Mein Großvater spricht oft [von seiner Kindheit]. | an unter zu | die Kindheit | sprechen
+Die ganze Stadt spricht [von dem Konzert]. | an aus zu | das Konzert | sprechen
+Ich habe [von der Universität] eine Zusage erhalten. | seit unter zu | die Universität | erhalten
+Sie hat [von ihrem Arbeitgeber] einen Brief erhalten. | seit unter zu | der Arbeitgeber | erhalten
+Bitte melden Sie sich nach der Ankunft [bei der Rezeption]. | aus nach zu | die Rezeption | sich melden
+Warum hast du dich so lange nicht [bei deinen Eltern] gemeldet? | aus nach zu | die Eltern pl | sich melden
+Sie hat sich nach fünf Jahren [von ihrem Freund] getrennt. | aus nach zu | der Freund | sich trennen
+Ich kann mich einfach nicht [von meinen Büchern] trennen. | aus nach zu | die Bücher pl | sich trennen
+Vergleichen Sie Ihre Antwort [mit der Lösung] im Buch. | an aus nach | die Lösung | vergleichen
+Man kann eine Wohnung nicht [mit einem Haus] vergleichen. | aus nach von | das Haus | vergleichen
+Ich muss mich leider [von dem Deutschkurs] abmelden. | an mit zu | der Deutschkurs | sich abmelden
+Er hat sich [von dem Newsletter] abgemeldet. | an mit zu | der Newsletter | sich abmelden
+Der Arzt rät mir [von dem Medikament] ab. | an aus zu | das Medikament | abraten
+Meine Freunde haben mir [von dem Kauf] abgeraten. | an aus zu | der Kauf | abraten
+Wir müssen noch etwas [an dem Plan] ändern. | aus um zu | der Plan | ändern
+Kannst du bitte etwas [an der Lautstärke] ändern? | aus nach zu | die Lautstärke | ändern
+Sie arbeitet seit Monaten [an ihrer Doktorarbeit]. | aus von zu | die Doktorarbeit | arbeiten
+Das Team arbeitet noch [an einer Lösung]. | aus von zu | die Lösung | arbeiten
+Er kennt sich gut [mit dem Computer] aus. | nach von zu | der Computer | sich auskennen
+Kennst du dich [mit der Technik] aus? | nach von zu | die Technik | sich auskennen
+Ich tausche mich oft [mit meinen Kollegen] über die Arbeit aus. | an von zu | die Kollegen pl | sich austauschen
+Auf der Messe konnten wir uns [mit den Herstellern] austauschen. | an von zu | die Hersteller pl | sich austauschen
+Die Reporterin berichtet [von der Lage] vor Ort. | an aus mit | die Lage | berichten
+Nach der Reise hat er [von seinen Erlebnissen] berichtet. | an aus mit | die Erlebnisse pl | berichten
+Sie hat sich [bei ihrer Freundin] über den Chef beklagt. | an aus zu | die Freundin | sich beklagen
+Der Mann beklagte sich [bei dem Kellner] über das Essen. | an aus zu | der Kellner | sich beklagen
+Ich habe mich [bei dem Vermieter] über die Heizung beschwert. | an aus zu | der Vermieter | sich beschweren
+Beschweren Sie sich doch [bei der Leiterin]! | an aus zu | die Leiterin | sich beschweren
+Ich habe mich [bei einer Firma] in Bremen beworben. | aus nach zu | die Firma | sich bewerben
+Sie bewirbt sich [bei einem Theater] als Schauspielerin. | aus nach zu | das Theater | sich bewerben
+Ich erkundige mich [bei dem Hausmeister] nach dem Schlüssel. | an aus zu | der Hausmeister | sich erkundigen
+Er hat sich [bei einer Passantin] nach dem Weg erkundigt. | an aus zu | die Passantin | sich erkundigen
+Ich frage morgen noch einmal [bei der Firma] nach. | an aus zu | die Firma | nachfragen
+Hast du schon [bei dem Fundbüro] nachgefragt? | an aus zu | das Fundbüro | nachfragen
+Ich diskutiere gern [mit meinen Freunden]. | an von zu | die Freunde pl | diskutieren
+Abends diskutiert er oft [mit seiner Tochter] über die Schule. | an von zu | die Tochter | diskutieren
+Er erholt sich noch [von seiner Grippe]. | an aus zu | die Grippe | sich erholen
+Wir mussten uns erst einmal [von der Reise] erholen. | an aus zu | die Reise | sich erholen
+Ich habe dich sofort [an deiner Stimme] erkannt. | aus um zu | die Stimme | erkennen
+Man erkennt den Vogel [an seinem Schnabel]. | aus um zu | der Schnabel | erkennen
+Der Chef erwartet viel [von seinen Mitarbeitern]. | an aus zu | die Mitarbeiter pl | erwarten
+Was erwartest du [von deiner Zukunft]? | an aus zu | die Zukunft | erwarten
+Der Film handelt [von einer Familie] auf dem Land. | an aus zu | die Familie | handeln
+Das Märchen handelt [von einem Prinzen]. | an aus zu | der Prinz | handeln
+Was hältst du [von dem Vorschlag]? | an aus zu | der Vorschlag | halten
+Meine Eltern halten nicht viel [von meiner Idee]. | an aus zu | die Idee | halten
+Kommst du [mit der Maschine] klar? | aus von zu | die Maschine | klarkommen
+Er kommt gut [mit seinem Mitbewohner] klar. | aus von zu | der Mitbewohner | klarkommen
+Sie leidet seit Jahren [an einer Allergie]. | aus um zu | die Allergie | leiden
+Mein Onkel leidet [an einer Krankheit] der Lunge. | aus um zu | die Krankheit | leiden
+Das Problem liegt wahrscheinlich [an der Software]. | aus mit von | die Software | liegen
+Es lag [an dem Wetter], dass so wenige Gäste kamen. | aus mit von | das Wetter | liegen
+Eine Freundin hat mich [zu einem Marathon] motiviert. | an aus von | der Marathon | motivieren
+Ihr Beispiel hat viele Menschen [zu einer Spende] motiviert. | an aus von | die Spende | motivieren
+Der Arzt rät ihr [zu einer Operation]. | an aus von | die Operation | raten
+Die Verkäuferin riet mir [zu dem Modell] aus Holz. | an aus von | das Modell | raten
+Der Vater schimpft [mit seinem Sohn]. | an von zu | der Sohn | schimpfen
+Gestern hat der Nachbar [mit den Kindern] geschimpft. | an von zu | die Kinder pl | schimpfen
+Alle Fotos sind [auf meinem Handy] gespeichert. | an aus zu | das Handy | speichern
+Der Text ist noch [auf der Festplatte] gespeichert. | an aus zu | die Festplatte | speichern
+Das Büro befindet sich [in dem Erdgeschoss]. | aus durch zu | das Erdgeschoss | sich befinden
+Das Rathaus befindet sich [in der Altstadt]. | aus durch zu | die Altstadt | sich befinden
+Er hat mich [zu einem Ausflug] überredet. | an aus von | der Ausflug | überreden
+Wir konnten Opa [zu einer Reise] ans Meer überreden. | an aus von | die Reise | überreden
+Sie kann gut [mit ihrem Hund] umgehen. | an von zu | der Hund | umgehen
+Geh bitte vorsichtig [mit meiner Kamera] um! | an von zu | die Kamera | umgehen
+Entschuldigung, dass ich Sie [bei der Arbeit] unterbreche. | an aus zu | die Arbeit | unterbrechen
+Bitte unterbrich ihn nicht [bei seinem Vortrag]. | an aus zu | der Vortrag | unterbrechen
+Meine Kollegen unterstützen mich [bei dem Projekt]. | aus von zu | das Projekt | unterstützen
+Die Stadt unterstützt Familien [bei der Suche] nach einer Wohnung. | aus von zu | die Suche | unterstützen
+Ich verbinde die Reise [mit einem Besuch] bei Freunden. | aus von zu | der Besuch | verbinden
+Dieses Lied verbinde ich [mit meiner Jugend]. | an aus zu | die Jugend | verbinden
+Die Trainerin verlangt viel [von ihrem Team]. | an aus zu | das Team | verlangen
+Du kannst nicht [von deiner Freundin] verlangen, dass sie immer Zeit hat. | an aus zu | die Freundin | verlangen
+Das Kind versteckt sich [vor dem Hund]. | aus von zu | der Hund | sich verstecken
+Der Schüler hat sich [vor seiner Lehrerin] versteckt. | aus von zu | die Lehrerin | sich verstecken
+Der Dieb ist [vor der Polizei] weggelaufen. | an aus zu | die Polizei | weglaufen
+Die Katze läuft immer [vor unserem Staubsauger] weg. | an aus zu | der Staubsauger | weglaufen
+Die ganze Klasse beteiligt sich [an dem Projekt]. | aus von zu | das Projekt | sich beteiligen
+Möchtest du dich [an dem Geschenk] für Anna beteiligen? | aus von zu | das Geschenk | sich beteiligen
+Was hast du [mit dem Geld] vor? | an von zu | das Geld | vorhaben
+Wir haben noch viel [mit unserem Garten] vor. | an von zu | der Garten | vorhaben
+Die Feuerwehr rettete die Katze [vor dem Feuer]. | an mit zu | das Feuer | retten
+Eine kleine Hütte hat uns [vor dem Unwetter] gerettet. | an mit zu | das Unwetter | retten
+
+## verb_accusative B2
+In ihrem Vortrag ging sie kurz [auf die Geschichte] der Stadt ein. | an für über | die Geschichte | eingehen
+Der Chef ist leider nicht [auf meinen Vorschlag] eingegangen. | an für über | der Vorschlag | eingehen
+Die Trainerin versucht, positiv [auf ihre Mannschaft] einzuwirken. | an für über | die Mannschaft | einwirken
+Der ständige Lärm wirkt negativ [auf die Arbeiter] ein. | an über um | die Arbeiter pl | einwirken
+Die Ärztin hat sich [auf die Behandlung] von Allergien spezialisiert. | an über um | die Behandlung | sich spezialisieren
+Die Werkstatt hat sich [auf die Reparatur] alter Uhren spezialisiert. | an über um | die Reparatur | sich spezialisieren
+Die Händler müssen sich [auf eine Änderung] der Regeln einstellen. | an für über | die Änderung | sich einstellen
+Autofahrer sollten sich am Freitag [auf einen Stau] einstellen. | an für über | der Stau | sich einstellen
+Meine Schwiegermutter mischt sich ständig [in unsere Erziehung] ein. | an auf über | die Erziehung | sich einmischen
+Bitte misch dich nicht [in meinen Streit] mit Paul ein! | an auf über | der Streit | sich einmischen
+
+## verb_dative B2
+Der Regen hat uns [von dem Ausflug] abgehalten. | an aus zu | der Ausflug | abhalten
+Das ständige Klingeln hält mich [von der Arbeit] ab. | an aus zu | die Arbeit | abhalten
+Die Studie befasst sich [mit dem Klimawandel]. | an von zu | der Klimawandel | sich befassen
+Der Ausschuss befasst sich morgen [mit dem Antrag]. | an von zu | der Antrag | sich befassen
+Seine Worte haben mich [zu dem Nachdenken] gebracht. | an mit von | das Nachdenken | bringen
+Erst dieses Gespräch hat mich [zu einer Entscheidung] gebracht. | an aus von | die Entscheidung | bringen
+Mit vierzig hat er sich [zu einem Neuanfang] entschlossen. | an aus von | der Neuanfang | sich entschließen
+Nach langem Zögern entschloss sie sich [zu der Operation]. | an aus von | die Operation | sich entschließen
+Die Eltern erziehen ihre Kinder [zu der Selbstständigkeit]. | an aus von | die Selbstständigkeit | erziehen
+Man sollte Kinder früh [zu der Rücksicht] auf andere erziehen. | an aus von | die Rücksicht | erziehen
+Die Köchin experimentiert gern [mit den Kräutern] aus ihrem Garten. | nach von zu | die Kräuter pl | experimentieren
+Der Künstler experimentiert [mit dem Licht] und mit der Farbe. | nach von zu | das Licht | experimentieren
+Der Laden handelt nur [mit den Weinen] aus der Region. | an aus zu | die Weine pl | handeln
+Auf dem Markt handelt sie [mit dem Gemüse] aus ihrem Garten. | an bei zu | das Gemüse | handeln
+Mein Bruder neigt [zu der Übertreibung]. | an nach von | die Übertreibung | neigen
+Viele neigen [zu der Annahme], dass teure Produkte immer besser sind. | an nach von | die Annahme | neigen
+Wir orientieren uns [an den Preisen] der Konkurrenz. | aus mit zu | die Preise pl | sich orientieren
+Der Architekt hat sich [an einem Vorbild] aus Japan orientiert. | aus mit zu | das Vorbild | sich orientieren
+Bei der Planung richte ich mich ganz [nach dem Fahrplan]. | aus mit von | der Fahrplan | sich richten
+Der Preis richtet sich [nach der Größe] des Zimmers. | aus mit von | die Größe | sich richten
+Im Roman stirbt der König [an einem Fieber]. | aus um zu | das Fieber | sterben
+Viele Fische sind [an dem Gift] im Fluss gestorben. | aus um zu | das Gift | sterben
+Er strebt [nach einer Karriere] im Ausland. | an mit von | die Karriere | streben
+Viele Künstler streben ihr Leben lang [nach der Anerkennung] des Publikums. | an aus von | die Anerkennung | streben
+Solche Fehler kommen [bei der Übersetzung] von Texten oft vor. | aus von zu | die Übersetzung | vorkommen
+So etwas darf [bei einer Prüfung] nicht vorkommen. | aus von zu | die Prüfung | vorkommen
+Sie trägt ihre Ergebnisse morgen [vor der Klasse] vor. | aus von zu | die Klasse | vortragen
+Der Dichter hat sein Gedicht zum ersten Mal [vor einem Publikum] vorgetragen. | aus von zu | das Publikum | vortragen
+Sie zählt [zu den Favoritinnen] des Turniers. | an mit von | die Favoritinnen pl | zählen
+Das Schloss zählt [zu den Sehenswürdigkeiten] der Region. | an aus mit | die Sehenswürdigkeiten pl | zählen
+Seine schlechte Laune hängt [mit dem Stress] bei der Arbeit zusammen. | an von zu | der Stress | zusammenhängen
+Die Preise hängen eng [mit der Nachfrage] zusammen. | an von zu | die Nachfrage | zusammenhängen
+Ich zwinge mich jeden Morgen [zu einem Spaziergang]. | an aus von | der Spaziergang | sich zwingen
+Trotz der schlechten Nachricht zwang sie sich [zu einem Lächeln]. | an aus von | das Lächeln | sich zwingen
