@@ -283,7 +283,7 @@ Deno.test("the prompt in migration 0003 matches backend/prompts/correction-v1.md
 });
 
 // ---------------------------------------------------------------------------
-// Rule taxonomy and prompt v2
+// Rule taxonomy and prompts v2 and v3
 // ---------------------------------------------------------------------------
 
 type TaxonomyRule = { id: string; category: string; name: { en: string; de: string } };
@@ -312,20 +312,24 @@ Deno.test("the function, the app and the model schema use the same taxonomy", as
   );
 });
 
-Deno.test("prompt v2 lists every rule under its category and matches migration 0004", async () => {
-  const prompt = await Deno.readTextFile(new URL("../../../prompts/correction-v2.md", import.meta.url));
-  const rules = await readTaxonomy();
-  const list = CATEGORIES.map((category) =>
-    `${category}:\n` + rules.filter((r) => r.category === category).map((r) => `- ${r.id}: ${r.name.en}\n`).join("")
-  ).join("\n");
-  assert(prompt.includes(`Rules by category:\n\n${list}`));
-  assert(prompt.includes("{{explanation_language}}"));
+for (
+  const [version, file] of [["v2", "0004_correction_prompt_v2.sql"], ["v3", "0005_correction_prompt_v3.sql"]]
+) {
+  Deno.test(`prompt ${version} lists every rule under its category and matches migration ${file}`, async () => {
+    const prompt = await Deno.readTextFile(new URL(`../../../prompts/correction-${version}.md`, import.meta.url));
+    const rules = await readTaxonomy();
+    const list = CATEGORIES.map((category) =>
+      `${category}:\n` + rules.filter((r) => r.category === category).map((r) => `- ${r.id}: ${r.name.en}\n`).join("")
+    ).join("\n");
+    assert(prompt.includes(`Rules by category:\n\n${list}`));
+    assert(prompt.includes("{{explanation_language}}"));
 
-  const migration = await Deno.readTextFile(
-    new URL("../../migrations/0004_correction_prompt_v2.sql", import.meta.url),
-  );
-  assertEquals(migration.match(/\$prompt\$([\s\S]*?)\$prompt\$/)?.[1], prompt);
-});
+    const migration = await Deno.readTextFile(
+      new URL(`../../migrations/${file}`, import.meta.url),
+    );
+    assertEquals(migration.match(/\$prompt\$([\s\S]*?)\$prompt\$/)?.[1], prompt);
+  });
+}
 
 Deno.test("every category has a catch-all that is in the taxonomy", () => {
   for (const category of CATEGORIES) {
