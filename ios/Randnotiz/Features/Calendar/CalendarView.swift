@@ -112,7 +112,8 @@ private struct MonthGrid: View {
                     .foregroundStyle(Theme.Colors.secondaryText)
                     .frame(maxWidth: .infinity)
             }
-            ForEach(0..<leadingBlanks, id: \.self) { _ in
+            // Negative IDs: the weekday headers in this grid already use 0...6.
+            ForEach(-leadingBlanks..<0, id: \.self) { _ in
                 Color.clear
                     .frame(height: 44)
             }
