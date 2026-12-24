@@ -412,6 +412,16 @@
         }
       }
     },
+    "Correct answers per week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtige Antworten pro Woche"
+          }
+        }
+      }
+    },
     "Corrected" : {
       "localizations" : {
         "de" : {
@@ -783,6 +793,16 @@
         }
       }
     },
+    "From the last %lld days. Tap one to practise it now." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus den letzten %lld Tagen. Tippe auf einen Eintrag, um ihn gleich zu üben."
+          }
+        }
+      }
+    },
     "From your journal: %lld entries in 30 days" : {
       "localizations" : {
         "de" : {
@@ -863,6 +883,16 @@
         }
       }
     },
+    "Journal: mistakes in %lld of %lld entries" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tagebuch: Fehler in %1$lld von %2$lld Einträgen"
+          }
+        }
+      }
+    },
     "Keep it going, one entry a day." : {
       "localizations" : {
         "de" : {
@@ -913,6 +943,16 @@
         }
       }
     },
+    "Missed %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld falsch"
+          }
+        }
+      }
+    },
     "Mixed" : {
       "localizations" : {
         "de" : {
@@ -929,6 +969,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mehrere Antworten passen"
+          }
+        }
+      }
+    },
+    "Most missed in Practice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Üben am häufigsten falsch"
           }
         }
       }
@@ -1043,6 +1093,16 @@
         }
       }
     },
+    "Nothing to repeat right now. Nice work." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerade gibt es nichts zu wiederholen. Gut gemacht."
+          }
+        }
+      }
+    },
     "Opens this day's entry" : {
       "localizations" : {
         "de" : {
@@ -1090,6 +1150,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Üben"
+          }
+        }
+      }
+    },
+    "Practice and journal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üben und Tagebuch"
+          }
+        }
+      }
+    },
+    "Practice: %@ correct" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üben: %@ richtig"
           }
         }
       }
@@ -1394,6 +1474,16 @@
         }
       }
     },
+    "Starts a round" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet eine Runde"
+          }
+        }
+      }
+    },
     "Streak: %lld days" : {
       "localizations" : {
         "de" : {
@@ -1484,6 +1574,16 @@
         }
       }
     },
+    "The last %lld days side by side." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die letzten %lld Tage im Vergleich."
+          }
+        }
+      }
+    },
     "The ones you missed will come back in your next rounds." : {
       "localizations" : {
         "de" : {
@@ -1542,6 +1642,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an."
+          }
+        }
+      }
+    },
+    "This week: %lld of %lld correct" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Woche: %1$lld von %2$lld richtig"
           }
         }
       }
@@ -1642,6 +1752,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Andere E-Mail verwenden"
+          }
+        }
+      }
+    },
+    "Verbs with a preposition" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verben mit Präposition"
           }
         }
       }
@@ -1808,6 +1928,16 @@
         }
       }
     },
+    "You know it in Practice, but it still slips when you write." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Üben klappt es, beim Schreiben noch nicht immer."
+          }
+        }
+      }
+    },
     "You wrote" : {
       "localizations" : {
         "de" : {
@@ -1904,6 +2034,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hier passt „%@“"
+          }
+        }
+      }
+    },
+    "Your results appear here after your first round in Practice." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Ergebnisse erscheinen hier nach deiner ersten Übungsrunde."
           }
         }
       }

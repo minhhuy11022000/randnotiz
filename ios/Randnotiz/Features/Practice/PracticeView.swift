@@ -183,6 +183,7 @@ private struct PracticeHomeContent: View {
         let isOpen = switch choice {
         case .mixed: true
         case .topic(let topic): model.isOpen(topic)
+        case .pair: true
         }
         return Button {
             Task { await model.start(choice) }
@@ -229,7 +230,7 @@ private struct PracticeHomeContent: View {
     }
 }
 
-/// A topic's name in the interface language, or "Mixed".
+/// A topic's name in the interface language, a pair such as "warten auf", or "Mixed".
 struct PracticeTopicName: View {
     let choice: PracticeChoice
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
@@ -238,6 +239,7 @@ struct PracticeTopicName: View {
         switch choice {
         case .mixed: Text("Mixed")
         case .topic(let topic): Text(verbatim: PracticeSyllabus.shared.name(of: topic, in: language))
+        case .pair(let pair): Text(verbatim: pair.name)
         }
     }
 }

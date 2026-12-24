@@ -258,6 +258,73 @@ struct PracticeOverviewRow: Decodable, Sendable {
     }
 }
 
+/// A row of `public.practice_answers` with the facts of its question.
+struct PracticeResultRow: Decodable, Sendable {
+    struct Question: Decodable, Sendable {
+        let topic: String
+        let level: String
+        let preposition: String
+        let verbPhrase: String?
+
+        enum CodingKeys: String, CodingKey {
+            case topic, level, preposition
+            case verbPhrase = "verb_phrase"
+        }
+    }
+
+    static let columns = "id,question_id,preposition_correct,determiner_correct,is_retry,answered_at,"
+        + "question:practice_questions(topic,level,preposition,verb_phrase)"
+
+    let id: UUID
+    let questionID: UUID
+    let prepositionCorrect: Bool
+    let determinerCorrect: Bool
+    let isRetry: Bool
+    let answeredAt: String
+    /// `nil` for a retired question, which row level security hides.
+    let question: Question?
+
+    enum CodingKeys: String, CodingKey {
+        case id, question
+        case questionID = "question_id"
+        case prepositionCorrect = "preposition_correct"
+        case determinerCorrect = "determiner_correct"
+        case isRetry = "is_retry"
+        case answeredAt = "answered_at"
+    }
+
+    /// `nil` for a retired question, or a topic or level the app does not know yet.
+    func result() throws -> PracticeResult? {
+        guard let date = PostgresDates.timestamp(from: answeredAt) else {
+            throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Invalid answered_at"))
+        }
+        guard let question,
+              let topic = PracticeTopic(rawValue: question.topic),
+              let level = PracticeLevel(rawValue: question.level)
+        else { return nil }
+        return PracticeResult(
+            id: id,
+            questionID: questionID,
+            topic: topic,
+            level: level,
+            preposition: question.preposition,
+            verbPhrase: question.verbPhrase,
+            isCorrect: prepositionCorrect && determinerCorrect,
+            isRetry: isRetry,
+            answeredAt: date
+        )
+    }
+}
+
+/// The question of a report.
+struct PracticeReportedQuestionRow: Decodable, Sendable {
+    let questionID: UUID
+
+    enum CodingKeys: String, CodingKey {
+        case questionID = "question_id"
+    }
+}
+
 /// A row for `public.practice_answers`.
 struct PracticeAnswerInsert: Encodable, Sendable {
     let userID: UUID

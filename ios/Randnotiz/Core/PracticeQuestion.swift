@@ -25,16 +25,19 @@ enum PracticeTopic: String, Codable, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
 }
 
-/// What a round is about: one topic, or a bit of everything.
+/// What a round is about: one topic, one missed pair, or a bit of everything.
 enum PracticeChoice: Hashable, Sendable {
     case mixed
     case topic(PracticeTopic)
+    /// Started from Trends.
+    case pair(PracticePair)
 
     /// The `p_topic` argument of `get_practice_round`.
     var serverID: String {
         switch self {
         case .mixed: "mixed"
         case .topic(let topic): topic.rawValue
+        case .pair(let pair): pair.topic.rawValue
         }
     }
 }

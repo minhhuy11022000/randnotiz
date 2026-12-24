@@ -226,6 +226,21 @@ Then shuffle. If fewer than 10 are available, play a shorter round. The progress
 - Signing out deletes answers that were not sent, so they never reach another account.
 - Reporting: the sheet stays open with the comment intact and shows "Couldn't send. Try again."
 
+### 4.5 Practice in Trends
+
+Asked for by Dylan on 2026-12-24. The Trends tab has a Practice section below the journal cards. Its numbers are never added to the journal chart: there a mistake happens while writing, here while being quizzed, and a week with a lot of practice would look like a bad week. It shows even with fewer than 5 journal entries.
+
+| Card | Shows |
+|---|---|
+| Correct answers per week | Share of right answers for the last 8 weeks. A week without answers has no point. |
+| Most missed in Practice | Up to 5 pairs from the last 30 days, such as *sich freuen über* or *mit*, with the most mistakes first. A tap starts a round. Three right answers in a row take a pair off the list. |
+| Practice and journal | Share right in Practice next to the number of journal entries with such a mistake, both for 30 days. |
+
+- Retries do not count as right or wrong, as in the topic score. They do count towards the three in a row. Reported and retired questions are left out.
+- **A round for one pair** has 5 questions of the pair, missed ones first, and 5 others from its topic. With only one preposition in the round, nobody would have to think. A verb or noun pair has 1 to 3 questions in the bank, so its round is mostly other pairs until the bank grows.
+- **The comparison** needs 10 answers and at least one corrected entry. The note "You know it in Practice, but it still slips when you write" appears from 80 % right with at least one journal mistake. Both verb topics share one row, because the journal rules do not name the case. Genitive is left out, because its rule also covers possession, and nouns, because they have no rule.
+- No migration: the app reads `practice_answers` with their questions and does the maths (`PracticeTrends`).
+
 ## 5. Growing the bank with AI
 
 ### 5.1 When

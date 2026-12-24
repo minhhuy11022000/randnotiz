@@ -27,7 +27,7 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
     private var usedDays: Set<Date> = []
     private var privacyAccepted: Date?
     private var level: PracticeLevel?
-    private(set) var practiceAnswers: [PracticeAnswer] = []
+    private(set) var practiceAnswers: [PracticeAnswer]
     private(set) var practiceReports: [PracticeReport] = []
 
     init(
@@ -44,7 +44,10 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
             entries = seed.entries
             corrections = seed.corrections
             events = seed.events
+            practiceAnswers = MockPracticeData.seededAnswers(now: now())
             privacyAccepted = calendar.date(byAdding: .day, value: -30, to: now())
+        } else {
+            practiceAnswers = []
         }
     }
 
@@ -180,11 +183,41 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
         }
     }
 
+    func practiceResults(since date: Date) async throws -> [PracticeResult] {
+        try await simulatePracticeNetwork()
+        let reported = Set(practiceReports.map(\.questionID))
+        let questions = Dictionary(uniqueKeysWithValues: MockPracticeData.questions.map { ($0.id, $0) })
+        return practiceAnswers
+            .filter { $0.answeredAt >= date && !reported.contains($0.questionID) }
+            .sorted { $0.answeredAt < $1.answeredAt }
+            .compactMap { answer in
+                questions[answer.questionID].map { question in
+                    PracticeResult(
+                        id: answer.id,
+                        questionID: question.id,
+                        topic: question.topic,
+                        level: question.level,
+                        preposition: question.preposition,
+                        verbPhrase: question.verbPhrase,
+                        isCorrect: answer.prepositionCorrect && answer.determinerCorrect,
+                        isRetry: answer.isRetry,
+                        answeredAt: answer.answeredAt
+                    )
+                }
+            }
+    }
+
     /// Simpler than `get_practice_round`: missed questions first, then the rest at random.
     func loadRound(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion] {
         try await simulatePracticeNetwork()
         if options.simulateNoPracticeQuestions { return [] }
         let reported = Set(practiceReports.map(\.questionID))
+        if case .pair(let pair) = choice {
+            let own = MockPracticeData.questions.filter {
+                pair.matches($0) && $0.level <= max(level, pair.level) && !reported.contains($0.id)
+            }
+            return pair.round(from: own, others: try await loadRound(.topic(pair.topic), level: level))
+        }
         let lastAnswers = Dictionary(practiceAnswers.map { ($0.questionID, $0) }, uniquingKeysWith: { _, last in last })
         func isMissed(_ question: PracticeQuestion) -> Bool {
             lastAnswers[question.id].map { !($0.prepositionCorrect && $0.determinerCorrect) } ?? false

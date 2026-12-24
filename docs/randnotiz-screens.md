@@ -185,6 +185,7 @@ Screens are grouped by flow. Each screen lists its purpose, components, and stat
   - Chart: error rate per category over weeks. Gentle colours, no more than four lines or bars visible at once.
   - Summary card: "Recurring this month" with the top three repeated categories.
   - Toggle: "Include voice punctuation" (off by default, see requirements section 18.4).
+  - Practice section: correct answers per week, most missed pairs (tap to practise), Practice next to the journal. See section 4.5 of the [Practice spec](plans/2-practice-tab-spec.md).
   - Button "Export flashcards".
 - States:
   - Not enough data (fewer than about five entries): show a message that trends appear after more entries.

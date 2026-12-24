@@ -20,6 +20,7 @@ struct PracticeSyllabus: Sendable {
             let id: PracticeTopic
             let from_level: PracticeLevel
             let name: LocalizedText
+            let rules: [String]
         }
 
         struct Preposition: Decodable {
@@ -72,6 +73,11 @@ struct PracticeSyllabus: Sendable {
 
     func name(of topic: PracticeTopic, in language: AppLanguage) -> String {
         topics[topic]?.name[language] ?? topic.rawValue
+    }
+
+    /// The journal rules that point to the topic. Empty for nouns.
+    func journalRules(of topic: PracticeTopic) -> [String] {
+        topics[topic]?.rules ?? []
     }
 
     /// The first level at which the topic can be practised.

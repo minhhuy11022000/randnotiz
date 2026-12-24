@@ -111,6 +111,8 @@ Optional secrets: `AI_MODEL` (default `openai/gpt-oss-120b`), `AI_PROVIDER` (def
 
 The Trends tab reads the last 8 calendar weeks of `error_events` (`TrendService`). A week with a corrected entry but no error of a category counts as 0; a week without corrected entries has no point. A rule is recurring when it appears in at least 3 entries in the last 30 days (`recurringEntryThreshold`, `recurringWindowDays`). Catch-all rules never count as recurring, because they collect unrelated mistakes.
 
+Below the journal cards, a Practice section shows the share of right answers per week, the most missed pairs, and Practice next to the journal (`PracticeTrends`, `PracticeTrendsSection`). The rules are in section 4.5 of the [Practice spec](docs/plans/2-practice-tab-spec.md).
+
 ### Tests
 
 ```sh

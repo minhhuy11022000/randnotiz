@@ -160,9 +160,34 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository
 
     func loadRound(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion] {
         try await run("loadRound") {
-            try await client.rpc("get_practice_round", params: PracticeRoundRequest(topic: choice.serverID, level: level))
-                .execute()
-                .value
+            guard case .pair(let pair) = choice else { return try await round(choice, level: level) }
+            async let own = questions(of: pair, upTo: max(level, pair.level))
+            async let others = round(choice, level: level)
+            async let reported = reportedQuestionIDs()
+            let (ownQuestions, otherQuestions, reportedIDs) = try await (own, others, reported)
+            return pair.round(from: ownQuestions.filter { !reportedIDs.contains($0.id) }, others: otherQuestions)
+        }
+    }
+
+    func practiceResults(since date: Date) async throws -> [PracticeResult] {
+        try await run("practiceResults") {
+            let reported = try await reportedQuestionIDs()
+            // At most 1000 rows per request, as in `fetchEvents`.
+            let pageSize = 1000
+            var rows: [PracticeResultRow] = []
+            while true {
+                let page: [PracticeResultRow] = try await client.from("practice_answers")
+                    .select(PracticeResultRow.columns)
+                    .gte("answered_at", value: PostgresDates.timestampString(from: date))
+                    .order("answered_at", ascending: true)
+                    .order("id", ascending: true)
+                    .range(from: rows.count, to: rows.count + pageSize - 1)
+                    .execute()
+                    .value
+                rows += page
+                if page.count < pageSize { break }
+            }
+            return try rows.filter { !reported.contains($0.questionID) }.compactMap { try $0.result() }
         }
     }
 
@@ -193,6 +218,34 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository
     }
 
     // MARK: Private
+
+    private func round(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion] {
+        try await client.rpc("get_practice_round", params: PracticeRoundRequest(topic: choice.serverID, level: level))
+            .execute()
+            .value
+    }
+
+    private func questions(of pair: PracticePair, upTo level: PracticeLevel) async throws -> [PracticeQuestion] {
+        let levels = PracticeLevel.allCases.filter { $0 <= level }.map(\.rawValue)
+        let questions: [PracticeQuestion] = try await client.from("practice_questions")
+            .select()
+            .eq("topic", value: pair.topic.rawValue)
+            .eq("preposition", value: pair.preposition)
+            .in("level", values: levels)
+            .execute()
+            .value
+        return questions.filter(pair.matches)
+    }
+
+    /// Questions the user reported, unless the report was settled by fixing them.
+    private func reportedQuestionIDs() async throws -> Set<UUID> {
+        let rows: [PracticeReportedQuestionRow] = try await client.from("practice_question_reports")
+            .select("question_id")
+            .neq("status", value: "fixed")
+            .execute()
+            .value
+        return Set(rows.map(\.questionID))
+    }
 
     /// Turns any failure into `RandnotizError.network`, which the screens know how to
     /// show. The error type is logged publicly; the message is private (visible in

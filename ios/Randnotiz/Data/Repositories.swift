@@ -31,6 +31,8 @@ protocol PracticeRepository: Sendable {
     func setPracticeLevel(_ level: PracticeLevel) async throws
     /// Journal mistakes and scores, one element per topic.
     func practiceOverview() async throws -> [PracticeTopicStats]
+    /// Answers since `date`, oldest first, without questions the user has reported.
+    func practiceResults(since date: Date) async throws -> [PracticeResult]
     /// Up to 10 questions. Empty when the bank has none left for the user.
     func loadRound(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion]
     /// Saving an answer again does nothing, so a failed call can be repeated.

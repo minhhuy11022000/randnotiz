@@ -1,13 +1,12 @@
 import Charts
 import SwiftUI
 
-/// D3. Errors per category per week, plus the most recurring errors.
+/// D3. Errors per category per week, the most recurring errors, and how Practice goes.
 struct TrendsView: View {
     /// Trends appear after this many entries.
     static let minimumEntries = 5
     /// The chart shows at most this many categories at once.
     static let maxSeries = 4
-    static let weeksShown = 8
 
     @Environment(\.services) private var services
     @State private var events: [ErrorEvent] = []
@@ -17,9 +16,27 @@ struct TrendsView: View {
     @State private var loadFailed = false
     @State private var includeVoicePunctuation = false
     @State private var categoryFilter: ErrorCategory?
+    @State private var practice: PracticeTrendsModel?
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
 
     var body: some View {
+        // The rounds are attached to a stack that is always there, so no refresh can close one.
+        ZStack {
+            Theme.Colors.background.ignoresSafeArea()
+            if let practice {
+                content.modifier(PracticeTrendsRounds(model: practice))
+            }
+        }
+        .task {
+            let practice = practice ?? PracticeTrendsModel(repository: services.practice, answers: services.practiceAnswers)
+            self.practice = practice
+            async let journal: Void = load()
+            async let rounds: Void = practice.load()
+            _ = await (journal, rounds)
+        }
+    }
+
+    private var content: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
@@ -33,6 +50,7 @@ struct TrendsView: View {
                             .buttonStyle(.randnotizSecondary)
                     } else if entryCount < Self.minimumEntries {
                         GentleMessage(systemImage: "chart.line.uptrend.xyaxis", message: "Trends appear after a few entries. Keep writing.")
+                        practiceSection
                     } else {
                         chartCard
                         recurringCard
@@ -40,6 +58,7 @@ struct TrendsView: View {
                             .font(Theme.Fonts.body)
                             .foregroundStyle(Theme.Colors.primaryText)
                             .tint(Theme.Colors.accent)
+                        practiceSection
                         Button("Export flashcards", systemImage: "rectangle.stack") {}
                             .buttonStyle(.randnotizSecondary)
                             .disabled(true)
@@ -58,7 +77,6 @@ struct TrendsView: View {
                 }
             }
         }
-        .task { await load() }
     }
 
     // MARK: Derived data
@@ -94,7 +112,7 @@ struct TrendsView: View {
                     .font(Theme.Fonts.sectionTitle)
                     .foregroundStyle(Theme.Colors.primaryText)
                 if chartData.isEmpty {
-                    Text("No errors in the last \(Self.weeksShown) weeks.")
+                    Text("No errors in the last \(TrendService.weeksShown) weeks.")
                         .font(Theme.Fonts.meta)
                         .foregroundStyle(Theme.Colors.secondaryText)
                 } else {
@@ -165,6 +183,13 @@ struct TrendsView: View {
         }
     }
 
+    @ViewBuilder
+    private var practiceSection: some View {
+        if let practice {
+            PracticeTrendsSection(model: practice, events: events, correctedEntryDates: correctedEntryDates)
+        }
+    }
+
     private var filterMenu: some View {
         Menu {
             Picker("Category", selection: $categoryFilter) {
@@ -190,7 +215,7 @@ struct TrendsView: View {
         // Data from an earlier visit stays on screen while it refreshes.
         isLoading = entryCount == 0
         let now = Date.now
-        let since = TrendService.windowStart(weeks: Self.weeksShown, now: now)
+        let since = TrendService.windowStart(weeks: TrendService.weeksShown, now: now)
         // The end of this week, so today's entry is inside the interval.
         let end = Calendar.current.dateInterval(of: .weekOfYear, for: now)?.end ?? now
         do {

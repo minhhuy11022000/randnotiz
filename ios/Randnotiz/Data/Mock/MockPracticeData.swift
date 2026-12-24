@@ -129,6 +129,27 @@ enum MockPracticeData {
         .nounPreposition: [],
     ]
 
+    /// Eight weeks of answers that slowly get better, for previews. Dative goes well here,
+    /// while the mock journal still has dative mistakes.
+    static func seededAnswers(now: Date) -> [PracticeAnswer] {
+        (0..<8).flatMap { week in
+            questions.enumerated().map { index, question in
+                let isWrong = question.topic != .caseDative && (index * 5 + week * 3) % 10 < 2 + week / 2
+                return PracticeAnswer(
+                    id: UUID(),
+                    questionID: question.id,
+                    roundID: UUID(),
+                    chosenPreposition: question.preposition,
+                    chosenDeterminer: isWrong ? "" : question.determiner,
+                    prepositionCorrect: true,
+                    determinerCorrect: !isWrong,
+                    isRetry: false,
+                    answeredAt: now.addingTimeInterval(-Double(week * 7 + 1) * 86_400 + Double(index) * 60)
+                )
+            }
+        }
+    }
+
     private static func id(_ number: Int) -> UUID {
         UUID(uuidString: String(format: "c0000000-0000-4000-8000-%012d", number))!
     }

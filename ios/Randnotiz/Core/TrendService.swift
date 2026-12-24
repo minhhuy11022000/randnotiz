@@ -28,6 +28,8 @@ enum TrendService {
     /// A rule is recurring when it appears in at least this many entries in the window.
     static let recurringEntryThreshold = 3
     static let recurringWindowDays = 30
+    /// The charts show this many weeks.
+    static let weeksShown = 8
 
     /// The start of the first of `weeks` calendar weeks, the last of which contains `now`.
     /// Starting on a week boundary keeps the first point of the chart a full week.
