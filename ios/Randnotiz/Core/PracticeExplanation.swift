@@ -26,7 +26,8 @@ enum PracticeExplanation {
         let caseName = name(of: question.grammaticalCase, in: language)
 
         if let phrase = question.verbPhrase {
-            // "sich freuen auf" is the verb "sich freuen" and its preposition.
+            // "sich freuen auf" is the verb "sich freuen" and its preposition. The same goes
+            // for a noun: "Mitleid mit".
             let verb = phrase.split(separator: " ").dropLast().joined(separator: " ")
             return switch language {
             case .english: "“\(verb)” goes with “\(preposition)” + \(caseName)."

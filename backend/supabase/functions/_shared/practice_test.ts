@@ -110,6 +110,36 @@ Deno.test("each check rejects its bad draft", () => {
   );
 });
 
+Deno.test("nouns: the noun decides the preposition and the case", () => {
+  const dog: Partial<QuestionDraft> = {
+    sentence: "Ich habe Mitleid {prep} {det} Hund.",
+    preposition: "mit",
+    wrong_prepositions: ["an", "über", "zu"],
+    noun: "Hund",
+    noun_base: "der Hund",
+    case: "dative",
+    verb_phrase: "Mitleid mit",
+  };
+  const noun = (changes: Partial<QuestionDraft>, level: "A2" | "B1" = "B1") =>
+    check({ ...dog, ...changes }, "noun_preposition", level);
+  assertEquals(noun({}), "ok");
+  assertEquals(noun({}, "A2"), "topic_not_open");
+  assertEquals(noun({ case: "accusative" }), "wrong_case");
+  assertEquals(noun({ verb_phrase: "Bedarf an" }), "noun_not_in_syllabus");
+  assertEquals(noun({ verb_phrase: "Angst vor" }), "wrong_preposition_for_noun");
+  assertEquals(noun({ use: "place" }), "unexpected_use");
+  assertEquals(
+    noun({
+      sentence: "Die Entscheidung {prep} {det} Hund war richtig.",
+      preposition: "für",
+      wrong_prepositions: ["an", "gegen", "um"],
+      case: "accusative",
+      verb_phrase: "Entscheidung für",
+    }),
+    "option_also_fits_noun",
+  );
+});
+
 Deno.test("two-way prepositions: the use decides the case and must be open", () => {
   const wall = {
     sentence: "Ich hänge das Bild {prep} {det} Wand.",
@@ -159,12 +189,13 @@ Deno.test("the starting bank has 20 questions per open topic and level", () => {
   for (const [name, group] of groups) assertEquals(group.length, 20, name);
 });
 
-Deno.test("the second bank has two questions for each of its verbs, at the verb's own level", () => {
-  const groups = Map.groupBy(banks[1], (r) => `${r.topic} ${r.verb_phrase}`);
+Deno.test("the later banks have two questions for each verb and noun, at its own level", () => {
+  const phrases = [...syllabus.verbs, ...syllabus.nouns];
+  const groups = Map.groupBy([...banks[1], ...banks[2]], (r) => `${r.topic} ${r.verb_phrase}`);
   for (const [name, group] of groups) {
     assertEquals(group.length, 2, name);
-    const verb = syllabus.verbs.find((v) => `${v.topic} ${v.phrase}` === name);
-    for (const row of group) assertEquals(row.level, verb?.from_level, name);
+    const phrase = phrases.find((p) => `${p.topic} ${p.phrase}` === name);
+    for (const row of group) assertEquals(row.level, phrase?.from_level, name);
   }
 });
 
@@ -175,12 +206,12 @@ Deno.test("no sentence appears twice in the banks", () => {
   assertEquals(sentences.filter((s, i) => sentences.indexOf(s) !== i), []);
 });
 
-Deno.test("every preposition and verb of the syllabus is practised in the banks", () => {
+Deno.test("every preposition, verb and noun of the syllabus is practised in the banks", () => {
   const rows = banks.flat();
   for (const p of syllabus.prepositions) {
     assert(rows.some((r) => r.topic === p.topic && r.preposition === p.preposition), p.preposition);
   }
-  for (const v of syllabus.verbs) {
+  for (const v of [...syllabus.verbs, ...syllabus.nouns]) {
     assert(rows.some((r) => r.topic === v.topic && r.verb_phrase === v.phrase), v.phrase);
   }
 });
@@ -191,16 +222,19 @@ Deno.test("the bank migrations match the banks", async () => {
   }
 });
 
-Deno.test("the app's syllabus copy and the rules in migration 0006 match the syllabus", async () => {
+Deno.test("the app's syllabus copy and the rules in migration 0009 match the syllabus", async () => {
   const root = new URL("../../../../", import.meta.url);
   const canonical = await Deno.readTextFile(new URL("backend/practice/syllabus-v1.json", root));
   assertEquals(await Deno.readTextFile(new URL("ios/Randnotiz/Resources/syllabus-v1.json", root)), canonical);
 
   const taxonomy = JSON.parse(await Deno.readTextFile(new URL("backend/prompts/taxonomy-v1.json", root)));
   const known = new Set(taxonomy.rules.map((r: { id: string }) => r.id));
-  const sql = await Deno.readTextFile(new URL("backend/supabase/migrations/0006_practice.sql", root));
+  const sql = await Deno.readTextFile(new URL("backend/supabase/migrations/0009_practice_noun_topic.sql", root));
   const inSQL = [...sql.matchAll(/^ {6}\('(\w+)', '([\w.]+)'\)/gm)].map((m) => `${m[1]} ${m[2]}`).sort();
   const expected = syllabus.topics.flatMap((t) => t.rules.map((r) => `${t.id} ${r}`)).sort();
   assertEquals(inSQL, expected);
+  // Every topic has a row in the overview, also one without journal rules.
+  const topicsInSQL = [...sql.matchAll(/^ {6}\('(\w+)'\)/gm)].map((m) => m[1]);
+  assertEquals(topicsInSQL, syllabus.topics.map((t) => t.id));
   for (const topic of syllabus.topics) for (const rule of topic.rules) assert(known.has(rule), rule);
 });

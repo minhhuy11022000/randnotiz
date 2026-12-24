@@ -157,6 +157,8 @@ struct PracticeExplanationTests {
         #expect(try lines("Das Bild hängt", .german) == ["Wo? Bei einem Ort steht der Dativ. die Wand → der Wand"])
         #expect(try lines("Wir sind", .english) == ["“trotz” takes the genitive. der Regen → des Regens"])
         #expect(try lines("Wir sind", .german) == ["„trotz“ steht mit Genitiv. der Regen → des Regens"])
+        #expect(try lines("Ich habe Mitleid", .english) == ["“Mitleid” goes with “mit” + dative. der Hund → dem Hund"])
+        #expect(try lines("Ich habe Mitleid", .german) == ["„Mitleid“ steht mit „mit“ + Dativ. der Hund → dem Hund"])
     }
 
     @Test func articlesOtherThanDer() throws {
@@ -218,7 +220,8 @@ struct PracticeSyllabusTests {
     @Test func topicsOpenByLevel() {
         #expect(PracticeSyllabus.shared.openTopics(at: .a1) == [.caseDative, .caseAccusative, .caseTwoWay])
         #expect(PracticeSyllabus.shared.openTopics(at: .a2).count == 5)
-        #expect(PracticeSyllabus.shared.openTopics(at: .b1).count == 6)
+        #expect(PracticeSyllabus.shared.openTopics(at: .b1).count == 7)
+        #expect(PracticeSyllabus.shared.firstLevel(of: .nounPreposition) == .b1)
     }
 
     @Test func names() {

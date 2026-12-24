@@ -363,6 +363,7 @@ The interface exists in English and German, informal "du". Exercise sentences ar
 | Genitive prepositions | Präpositionen mit Genitiv |
 | Verbs + accusative | Verben + Akkusativ |
 | Verbs + dative | Verben + Dativ |
+| Nouns + preposition | Nomen + Präposition |
 | 17 of the last 20 correct | 17 der letzten 20 richtig |
 | New | Neu |
 | From level B1 | Ab Niveau B1 |

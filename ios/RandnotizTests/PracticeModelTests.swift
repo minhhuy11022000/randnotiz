@@ -57,7 +57,7 @@ struct PracticeModelTests {
         #expect(await model.saveLevel(.b1))
         #expect(model.isOpen(.caseGenitive))
         #expect(model.suggestion?.topic == .caseDative)
-        #expect(model.otherTopics.count == 5)
+        #expect(model.otherTopics.count == 6)
     }
 
     @Test func offlineShowsAMessageAndKeepsLoadedContent() async {
@@ -161,5 +161,6 @@ struct PracticeModelTests {
         #expect(syllabus.examples(of: .caseTwoWay, upTo: .b1).hasPrefix("in, an, auf, "))
         #expect(syllabus.examples(of: .caseTwoWay, upTo: .b1).hasSuffix(" …"))
         #expect(syllabus.examples(of: .verbAccusative, upTo: .a2).contains("warten auf"))
+        #expect(syllabus.examples(of: .nounPreposition, upTo: .b1) == "Angst vor, Mitleid mit …")
     }
 }

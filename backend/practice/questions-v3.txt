@@ -1,0 +1,64 @@
+# Third question bank (docs/plans/2-practice-tab-spec.md, section 3.8): nouns with a fixed
+# preposition. Two questions for each noun + preposition. The nouns come from Dylan's Anki
+# cards (deutsch-mit-anki). Some sentences are adapted from the example sentences on those
+# cards. Nothing here is copied from a textbook.
+#
+# Same format as questions-v1.txt, with the noun that needs the preposition in the last field.
+# After a change, run:
+#   deno run --allow-read --allow-write backend/scripts/build_practice_bank.ts
+
+## noun_preposition B1
+Viele Kinder haben Angst [vor dem Zahnarzt]. | aus über zu | der Zahnarzt | Angst
+Mein Bruder hat keine Angst [vor der Prüfung]. | aus über zu | die Prüfung | Angst
+Ich habe Mitleid [mit dem Hund]. | an über zu | der Hund | Mitleid
+Sie hatte großes Mitleid [mit ihrem Nachbarn]. | an über zu | der Nachbar | Mitleid
+Bitte nimm Rücksicht [auf deine Schwester]! | an für über | die Schwester | Rücksicht
+Autofahrer müssen Rücksicht [auf die Kinder] nehmen. | an für über | die Kinder pl | Rücksicht
+Ich habe oft Schwierigkeiten [mit der Grammatik]. | an über zu | die Grammatik | Schwierigkeiten
+Er hat Schwierigkeiten [mit seinem Computer]. | für über zu | der Computer | Schwierigkeiten
+Sie macht große Fortschritte [bei dem Deutschlernen]. | an von zu | das Deutschlernen | Fortschritte
+Die Ärzte machen Fortschritte [bei der Behandlung] der Krankheit. | aus von zu | die Behandlung | Fortschritte
+Meine Eltern machen sich Sorgen [um meine Gesundheit]. | an auf in | die Gesundheit | Sorgen
+Sie macht sich oft Sorgen [um ihren Sohn]. | an auf in | der Sohn | Sorgen
+Sie empfand große Freude [über die Nachricht]. | für um zu | die Nachricht | Freude
+Seine Freude [über den Erfolg] war groß. | für um zu | der Erfolg | Freude
+Wir haben gestern einen Vertrag [mit der Firma] abgeschlossen. | auf aus zu | die Firma | Vertrag
+Der Vertrag [mit dem Vermieter] endet im Mai. | an aus zu | der Vermieter | Vertrag
+Ich habe morgen einen Termin [bei dem Zahnarzt]. | aus über zu | der Zahnarzt | Termin
+Sie hat einen Termin [bei ihrer Anwältin] vereinbart. | auf aus über | die Anwältin | Termin
+Die Eltern tragen die Verantwortung [für ihre Kinder]. | an auf um | die Kinder pl | Verantwortung
+Er übernimmt die Verantwortung [für den Fehler]. | an auf um | der Fehler | Verantwortung
+Der Professor hält einen Vortrag [über das Klima]. | an auf um | das Klima | Vortrag
+Sie hat in der Schule einen Vortrag [über ihre Reise] gehalten. | an gegen um | die Reise | Vortrag
+Ich habe immer noch Kontakt [zu meiner Lehrerin]. | aus für über | die Lehrerin | Kontakt
+Er hat an der Universität schnell Kontakt [zu seinen Mitstudenten] gefunden. | aus über um | die Mitstudenten pl | Kontakt
+Ihre Entscheidung [für den Beruf] war richtig. | an auf um | der Beruf | Entscheidung
+Unsere Entscheidung [gegen das Auto] war nicht leicht. | an auf um | das Auto | Entscheidung
+Ich habe meine Entscheidung [für das Studium] nie bereut. | an auf um | das Studium | Entscheidung
+Seine Entscheidung [gegen die Stelle] hat alle überrascht. | an auf um | die Stelle | Entscheidung
+
+## noun_preposition B2
+Der Bedarf [an den Medikamenten] ist stark gestiegen. | aus von zu | die Medikamente pl | Bedarf
+In unserer Stadt gibt es großen Bedarf [an einem Schwimmbad]. | aus von zu | das Schwimmbad | Bedarf
+Er hat überhaupt keine Scheu [vor dem Publikum]. | aus über zu | das Publikum | Scheu
+Das Kind verlor schnell seine Scheu [vor den Tieren]. | aus über zu | die Tiere pl | Scheu
+Der Chef stellt hohe Ansprüche [an seine Mitarbeiter]. | in über um | die Mitarbeiter pl | Ansprüche
+Viele Kunden stellen hohe Ansprüche [an die Qualität] der Produkte. | in über um | die Qualität | Ansprüche
+Ich hatte gestern eine Auseinandersetzung [mit meinem Nachbarn]. | an aus zu | der Nachbar | Auseinandersetzung
+Der Roman beschreibt die Auseinandersetzung eines Sohnes [mit seinem Vater]. | an aus zu | der Vater | Auseinandersetzung
+Der Hafen hat eine große Bedeutung [für die Region]. | an gegen um | die Region | Bedeutung
+Die Bedeutung des Schlafs [für die Gesundheit] wird oft unterschätzt. | an auf um | die Gesundheit | Bedeutung
+Der Trainer übt zu viel Druck [auf sein Team] aus. | an über zu | das Team | Druck
+Die Presse erhöhte den Druck [auf den Verein]. | an über zu | der Verein | Druck
+In der Familie gab es lange Streitigkeiten [um das Erbe]. | an auf zu | das Erbe | Streitigkeiten
+Die Streitigkeiten [um das Grundstück] dauern schon Jahre. | aus für zu | das Grundstück | Streitigkeiten
+Die Polizei fand keine Spur [von dem Täter]. | aus mit über | der Täter | Spur
+Bis heute fehlt jede Spur [von dem Schmuck]. | aus mit über | der Schmuck | Spur
+Dieses Foto ist der Beweis [für seine Unschuld]. | an auf um | die Unschuld | Beweis
+Bisher hat sie keinen Beweis [für ihre Behauptung]. | an auf um | die Behauptung | Beweis
+Die hohe Miete ist eine große Belastung [für die Familie]. | an auf um | die Familie | Belastung
+Der ständige Lärm ist eine Belastung [für die Anwohner]. | an auf um | die Anwohner pl | Belastung
+Mein Chef legt großen Wert [auf die Kleidung] seiner Mitarbeiter. | an für über | die Kleidung | Wert
+Sie legt viel Wert [auf ihre Unabhängigkeit]. | an für über | die Unabhängigkeit | Wert
+Die Forscherin bekam einen Preis [für ihre Arbeit]. | an auf um | die Arbeit | Preis
+Der Autor hat schon mehrere Preise [für das Drehbuch] gewonnen. | an auf um | das Drehbuch | Preis

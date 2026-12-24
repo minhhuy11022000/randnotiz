@@ -20,6 +20,7 @@ enum PracticeTopic: String, Codable, CaseIterable, Identifiable, Sendable {
     case caseGenitive = "case_genitive"
     case verbAccusative = "verb_accusative"
     case verbDative = "verb_dative"
+    case nounPreposition = "noun_preposition"
 
     var id: String { rawValue }
 }
@@ -73,7 +74,7 @@ struct PracticeQuestion: Identifiable, Codable, Hashable, Sendable {
     let plural: Bool
     let grammaticalCase: GrammaticalCase
     let twoWayUse: TwoWayUse?
-    /// For example "warten auf". Only in verb topics.
+    /// For example "warten auf", or "Mitleid mit" in the noun topic. `nil` in case topics.
     let verbPhrase: String?
 
     enum CodingKeys: String, CodingKey {

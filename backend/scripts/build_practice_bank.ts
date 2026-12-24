@@ -34,6 +34,11 @@ export const BANKS: Bank[] = [
     migration: "0008_practice_question_bank_v2.sql",
     title: "more verbs with prepositions for the Practice tab",
   },
+  {
+    file: "questions-v3.txt",
+    migration: "0010_practice_question_bank_v3.sql",
+    title: "nouns with prepositions for the Practice tab",
+  },
 ];
 
 export function migrationURL(bank: Bank): URL {
@@ -72,8 +77,11 @@ export function parseBank(text: string, syllabus: Syllabus, file = "questions"):
     const plural = nounField.endsWith(" pl");
     const nounBase = nounField.replace(/ pl$/, "");
     const topic = syllabus.topics.find((t) => t.id === group!.topic) ?? fail("unknown topic");
-    const use = topic.case === null ? extra as TwoWayUse : null;
-    const answerCase: Case = topic.case ?? (use === "direction" ? "accusative" : "dative");
+    const phrase = topic.kind === "case" ? null : `${extra} ${preposition}`;
+    const use = topic.kind === "case" && topic.case === null ? extra as TwoWayUse : null;
+    const answerCase: Case = topic.kind === "noun"
+      ? (syllabus.nouns.find((n) => n.phrase === phrase) ?? fail("noun_not_in_syllabus")).case
+      : topic.case ?? (use === "direction" ? "accusative" : "dative");
     // The gender of a plural noun plays no part in its forms, so "die Kinder" needs none.
     const gender = (plural ? "n" : { der: "m", die: "f", das: "n" }[nounBase.split(" ")[0]]) as Gender;
     // The case comes from the topic, so a wrongly written article matches no form here.
@@ -92,7 +100,7 @@ export function parseBank(text: string, syllabus: Syllabus, file = "questions"):
         plural,
         case: answerCase,
         use,
-        verb_phrase: topic.kind === "verb" ? `${extra} ${preposition}` : null,
+        verb_phrase: phrase,
       },
       group.topic,
       group.level,

@@ -10,9 +10,11 @@ export type TwoWayUse = "direction" | "place" | "time";
 export type Syllabus = {
   levels: Level[];
   two_way_uses: Record<TwoWayUse, Level>;
-  topics: { id: string; kind: "case" | "verb"; case: Case | null; from_level: Level; rules: string[] }[];
+  topics: { id: string; kind: "case" | "verb" | "noun"; case: Case | null; from_level: Level; rules: string[] }[];
   prepositions: { preposition: string; topic: string; from_level: Level }[];
   verbs: { phrase: string; verb: string; preposition: string; topic: string; from_level: Level }[];
+  /** Nouns with a fixed preposition. The case belongs to the noun, not to the topic. */
+  nouns: { phrase: string; noun: string; preposition: string; case: Case; topic: string; from_level: Level }[];
 };
 
 /** A question as the generator or a person writes it. */
@@ -31,6 +33,7 @@ export type QuestionDraft = {
   plural: boolean;
   case: Case;
   use: TwoWayUse | null;
+  /** "warten auf", or "Mitleid mit" in the noun topic. */
   verb_phrase: string | null;
 };
 
@@ -120,7 +123,8 @@ export function checkDraft(draft: QuestionDraft, topicId: string, level: Level, 
   if (!/[.!?]$/.test(draft.sentence) || draft.sentence.trim() !== draft.sentence) return fail("bad_sentence_end");
   if (draft.sentence.split(/\s+/).length > WORD_LIMIT[level]) return fail("too_long");
 
-  // Preposition, verb and case.
+  // Preposition, verb or noun, and case.
+  let expectedCase = topic.case ?? (draft.use === "direction" ? "accusative" : "dative");
   if (topic.kind === "verb") {
     const verb = syllabus.verbs.find((v) => v.phrase === draft.verb_phrase && v.topic === topicId);
     if (!verb || !reached(verb.from_level)) return fail("verb_not_in_syllabus");
@@ -129,6 +133,15 @@ export function checkDraft(draft: QuestionDraft, topicId: string, level: Level, 
     // "sich freuen auf" and "sich freuen über" may both fit.
     const others = syllabus.verbs.filter((v) => v.verb === verb.verb && v !== verb).map((v) => v.preposition);
     if (draft.wrong_prepositions.some((p) => others.includes(p))) return fail("option_also_fits_verb");
+  } else if (topic.kind === "noun") {
+    const noun = syllabus.nouns.find((n) => n.phrase === draft.verb_phrase && n.topic === topicId);
+    if (!noun || !reached(noun.from_level)) return fail("noun_not_in_syllabus");
+    if (noun.preposition !== draft.preposition) return fail("wrong_preposition_for_noun");
+    if (draft.use !== null) return fail("unexpected_use");
+    // "Entscheidung für" and "Entscheidung gegen" may both fit.
+    const others = syllabus.nouns.filter((n) => n.noun === noun.noun && n !== noun).map((n) => n.preposition);
+    if (draft.wrong_prepositions.some((p) => others.includes(p))) return fail("option_also_fits_noun");
+    expectedCase = noun.case;
   } else {
     const entry = syllabus.prepositions.find((p) => p.preposition === draft.preposition && p.topic === topicId);
     if (!entry || !reached(entry.from_level)) return fail("preposition_not_in_syllabus");
@@ -136,7 +149,6 @@ export function checkDraft(draft: QuestionDraft, topicId: string, level: Level, 
     if ((topic.case === null) !== (draft.use !== null)) return fail("unexpected_use");
     if (draft.use !== null && !reached(syllabus.two_way_uses[draft.use])) return fail("use_not_open");
   }
-  const expectedCase = topic.case ?? (draft.use === "direction" ? "accusative" : "dative");
   if (draft.case !== expectedCase) return fail("wrong_case");
 
   // The noun.

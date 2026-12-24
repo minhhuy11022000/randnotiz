@@ -8,7 +8,8 @@
     {"id": "case_two_way", "kind": "case", "case": null, "from_level": "A1", "name": {"en": "Two-way prepositions", "de": "Wechselpräpositionen"}, "rules": ["kasus.wechselpraeposition"]},
     {"id": "case_genitive", "kind": "case", "case": "genitive", "from_level": "B1", "name": {"en": "Genitive prepositions", "de": "Präpositionen mit Genitiv"}, "rules": ["kasus.genitiv"]},
     {"id": "verb_accusative", "kind": "verb", "case": "accusative", "from_level": "A2", "name": {"en": "Verbs + accusative", "de": "Verben + Akkusativ"}, "rules": ["verbprep.praeposition", "verbprep.kasus"]},
-    {"id": "verb_dative", "kind": "verb", "case": "dative", "from_level": "A2", "name": {"en": "Verbs + dative", "de": "Verben + Dativ"}, "rules": ["verbprep.praeposition", "verbprep.kasus"]}
+    {"id": "verb_dative", "kind": "verb", "case": "dative", "from_level": "A2", "name": {"en": "Verbs + dative", "de": "Verben + Dativ"}, "rules": ["verbprep.praeposition", "verbprep.kasus"]},
+    {"id": "noun_preposition", "kind": "noun", "case": null, "from_level": "B1", "name": {"en": "Nouns + preposition", "de": "Nomen + Präposition"}, "rules": []}
   ],
   "prepositions": [
     {"preposition": "mit", "topic": "case_dative", "from_level": "A1", "gloss": {"en": "with, by (transport)", "de": "zusammen mit, per"}},
@@ -218,5 +219,33 @@
     {"phrase": "zählen zu", "verb": "zählen", "preposition": "zu", "topic": "verb_dative", "from_level": "B2"},
     {"phrase": "zusammenhängen mit", "verb": "zusammenhängen", "preposition": "mit", "topic": "verb_dative", "from_level": "B2"},
     {"phrase": "sich zwingen zu", "verb": "sich zwingen", "preposition": "zu", "topic": "verb_dative", "from_level": "B2"}
+  ],
+  "nouns": [
+    {"phrase": "Angst vor", "noun": "Angst", "preposition": "vor", "case": "dative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Mitleid mit", "noun": "Mitleid", "preposition": "mit", "case": "dative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Rücksicht auf", "noun": "Rücksicht", "preposition": "auf", "case": "accusative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Schwierigkeiten mit", "noun": "Schwierigkeiten", "preposition": "mit", "case": "dative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Fortschritte bei", "noun": "Fortschritte", "preposition": "bei", "case": "dative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Sorgen um", "noun": "Sorgen", "preposition": "um", "case": "accusative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Freude über", "noun": "Freude", "preposition": "über", "case": "accusative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Vertrag mit", "noun": "Vertrag", "preposition": "mit", "case": "dative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Termin bei", "noun": "Termin", "preposition": "bei", "case": "dative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Verantwortung für", "noun": "Verantwortung", "preposition": "für", "case": "accusative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Vortrag über", "noun": "Vortrag", "preposition": "über", "case": "accusative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Kontakt zu", "noun": "Kontakt", "preposition": "zu", "case": "dative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Entscheidung für", "noun": "Entscheidung", "preposition": "für", "case": "accusative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Entscheidung gegen", "noun": "Entscheidung", "preposition": "gegen", "case": "accusative", "topic": "noun_preposition", "from_level": "B1"},
+    {"phrase": "Bedarf an", "noun": "Bedarf", "preposition": "an", "case": "dative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Scheu vor", "noun": "Scheu", "preposition": "vor", "case": "dative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Ansprüche an", "noun": "Ansprüche", "preposition": "an", "case": "accusative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Auseinandersetzung mit", "noun": "Auseinandersetzung", "preposition": "mit", "case": "dative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Bedeutung für", "noun": "Bedeutung", "preposition": "für", "case": "accusative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Druck auf", "noun": "Druck", "preposition": "auf", "case": "accusative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Streitigkeiten um", "noun": "Streitigkeiten", "preposition": "um", "case": "accusative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Spur von", "noun": "Spur", "preposition": "von", "case": "dative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Beweis für", "noun": "Beweis", "preposition": "für", "case": "accusative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Belastung für", "noun": "Belastung", "preposition": "für", "case": "accusative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Wert auf", "noun": "Wert", "preposition": "auf", "case": "accusative", "topic": "noun_preposition", "from_level": "B2"},
+    {"phrase": "Preis für", "noun": "Preis", "preposition": "für", "case": "accusative", "topic": "noun_preposition", "from_level": "B2"}
   ]
 }

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Two questions per topic for the mock backend, copied from the starting bank
-/// (`backend/practice/questions-v1.txt`).
+/// (`backend/practice/questions-v1.txt`) and, for nouns, from `questions-v3.txt`.
 enum MockPracticeData {
     static let questions: [PracticeQuestion] = [
         PracticeQuestion(
@@ -100,6 +100,22 @@ enum MockPracticeData {
             article: "der", nounBase: "der Weg", gender: .masculine, plural: false,
             grammaticalCase: .dative, twoWayUse: nil, verbPhrase: "fragen nach"
         ),
+        PracticeQuestion(
+            id: id(13), topic: .nounPreposition, level: .b1,
+            sentence: "Ich habe Mitleid {prep} {det} Hund.",
+            preposition: "mit", prepositionOptions: ["an", "mit", "zu", "über"],
+            determiner: "dem", determinerOptions: ["dem", "den", "der"],
+            article: "der", nounBase: "der Hund", gender: .masculine, plural: false,
+            grammaticalCase: .dative, twoWayUse: nil, verbPhrase: "Mitleid mit"
+        ),
+        PracticeQuestion(
+            id: id(14), topic: .nounPreposition, level: .b1,
+            sentence: "Er übernimmt die Verantwortung {prep} {det} Fehler.",
+            preposition: "für", prepositionOptions: ["an", "auf", "für", "um"],
+            determiner: "den", determinerOptions: ["dem", "den", "der"],
+            article: "der", nounBase: "der Fehler", gender: .masculine, plural: false,
+            grammaticalCase: .accusative, twoWayUse: nil, verbPhrase: "Verantwortung für"
+        ),
     ]
 
     /// The journal rules that point to a topic, as in `syllabus-v1.json`.
@@ -110,6 +126,7 @@ enum MockPracticeData {
         .caseGenitive: ["kasus.genitiv"],
         .verbAccusative: ["verbprep.praeposition", "verbprep.kasus"],
         .verbDative: ["verbprep.praeposition", "verbprep.kasus"],
+        .nounPreposition: [],
     ]
 
     private static func id(_ number: Int) -> UUID {

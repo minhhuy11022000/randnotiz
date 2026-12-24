@@ -12,7 +12,7 @@ A new Practice tab where a learner drills German prepositions in short rounds of
 
 | Topic | Decision |
 |---|---|
-| Content | Both kinds: preposition + case (*mit* + dative, two-way prepositions) and verb + preposition (*warten auf*). The learner picks a topic. |
+| Content | Three kinds: preposition + case (*mit* + dative, two-way prepositions), verb + preposition (*warten auf*) and, added later the same day, noun + preposition (*Mitleid mit*). The learner picks a topic. |
 | Exercise | Pick the preposition, then pick the article in the right case (*auf* + *den*). |
 | Questions | A prewritten bank, plus AI questions that keep growing it. Generated questions are stored and reused in later rounds. |
 | Priority | Topics the learner gets wrong in the journal come first. |
@@ -41,7 +41,7 @@ These were not discussed in detail. Change any of them before the build starts.
 ### 1.4 Not in this version
 
 - Typing the answer, listening or speaking exercises
-- C1, and noun or adjective + preposition (*stolz auf*, *Angst vor*)
+- C1, and adjective + preposition (*stolz auf*)
 - Da- and wo-compounds (*darauf*, *worauf*), pronouns after a preposition (*auf ihn*)
 - Round history, a practice streak, reminders to practise
 - An admin screen for reports (Supabase Studio is enough)
@@ -71,10 +71,13 @@ C follows from Dylan's answers: a stored bank that AI expands. The learner never
 | `case_genitive` | Genitive prepositions / Präpositionen mit Genitiv | B1 | `kasus.genitiv` (this rule also covers possession, so it is a weaker signal) |
 | `verb_accusative` | Verbs with preposition + accusative / Verben mit Präposition + Akkusativ | A2 | `verbprep.praeposition`, `verbprep.kasus` |
 | `verb_dative` | Verbs with preposition + dative / Verben mit Präposition + Dativ | A2 | `verbprep.praeposition`, `verbprep.kasus` |
+| `noun_preposition` | Nouns + preposition / Nomen + Präposition | B1 | none: the journal has no rule for them |
 
-**Mixed** is a seventh choice that draws from every topic open at the learner's level. It is not stored as a topic.
+**Mixed** is one more choice that draws from every topic open at the learner's level. It is not stored as a topic.
 
 The journal rules for verbs do not say which case was involved, so they count for both verb topics.
+
+The noun topic holds both cases, because it is small. The case belongs to each noun in the syllabus. Without a journal rule it is never suggested because of journal mistakes, only by score or as a starting point.
 
 ### 3.2 Syllabus
 
@@ -88,10 +91,11 @@ New items per level. A level includes everything from the levels below it. The p
 | `case_genitive` | – | – | wegen, während, trotz, statt | aufgrund, innerhalb, außerhalb, anhand, mithilfe |
 | `verb_accusative` | – | warten auf, denken an, sich freuen auf, sich freuen über, sich interessieren für, sich kümmern um, sprechen über, sich ärgern über, danken für, aufpassen auf, ausgeben für, sich bedanken für, sich entschuldigen für, sich informieren über, lachen über, hoffen auf, diskutieren über, reden über, erzählen über | sich erinnern an, sich gewöhnen an, achten auf, antworten auf, bitten um, sich beschweren über, sich bewerben um, sich entscheiden für, sich verlieben in, glauben an, sich konzentrieren auf, sich vorbereiten auf, nachdenken über, berichten über, sich streiten über, sich streiten um, sich unterhalten über, sich anpassen an, sich begeistern für, sich beklagen über, sich einigen auf, einziehen in, sich engagieren für, sich entscheiden gegen, halten für, sich halten an, investieren in, kämpfen für, kämpfen gegen, schimpfen über, sorgen für, sich sorgen um, sich wenden an, ankommen auf, sich bewerben auf | verzichten auf, sich verlassen auf, reagieren auf, hinweisen auf, sich beziehen auf, sich auswirken auf, verfügen über, sich einsetzen für, sich handeln um, eingehen auf, einwirken auf, sich spezialisieren auf, sich einstellen auf, sich einmischen in |
 | `verb_dative` | – | sprechen mit, telefonieren mit, sich treffen mit, anfangen mit, träumen von, erzählen von, fragen nach, einladen zu, helfen bei, anrufen bei, arbeiten bei, aufhören mit, beginnen mit, sich bedanken bei, sich entschuldigen bei, sich unterhalten mit, sich verabreden mit, sich verstehen mit, sich streiten mit, passen zu, hören von, bestellen bei, sich wünschen von, zurückkommen von | teilnehmen an, gehören zu, gratulieren zu, sich verabschieden von, sich beschäftigen mit, abhängen von, bestehen aus, sich fürchten vor, leiden unter, schmecken nach, klingen nach, vorbeikommen bei, sprechen von, erhalten von, sich melden bei, sich trennen von, vergleichen mit, sich abmelden von, abraten von, ändern an, arbeiten an, sich auskennen mit, sich austauschen mit, berichten von, sich beklagen bei, sich beschweren bei, sich bewerben bei, sich erkundigen bei, nachfragen bei, diskutieren mit, sich erholen von, erkennen an, erwarten von, handeln von, halten von, klarkommen mit, leiden an, liegen an, motivieren zu, raten zu, schimpfen mit, speichern auf, sich befinden in, überreden zu, umgehen mit, unterbrechen bei, unterstützen bei, verbinden mit, verlangen von, sich verstecken vor, weglaufen vor, sich beteiligen an, vorhaben mit, retten vor | zweifeln an, warnen vor, sich erkundigen nach, beitragen zu, führen zu, ausgehen von, sich unterscheiden von, überzeugen von, abhalten von, sich befassen mit, bringen zu, sich entschließen zu, erziehen zu, experimentieren mit, handeln mit, neigen zu, sich orientieren an, sich richten nach, sterben an, streben nach, vorkommen bei, vortragen vor, zählen zu, zusammenhängen mit, sich zwingen zu |
+| `noun_preposition` | – | – | Angst vor (Dat.), Mitleid mit (Dat.), Rücksicht auf (Akk.), Schwierigkeiten mit (Dat.), Fortschritte bei (Dat.), Sorgen um (Akk.), Freude über (Akk.), Vertrag mit (Dat.), Termin bei (Dat.), Verantwortung für (Akk.), Vortrag über (Akk.), Kontakt zu (Dat.), Entscheidung für (Akk.), Entscheidung gegen (Akk.) | Bedarf an (Dat.), Scheu vor (Dat.), Ansprüche an (Akk.), Auseinandersetzung mit (Dat.), Bedeutung für (Akk.), Druck auf (Akk.), Streitigkeiten um (Akk.), Spur von (Dat.), Beweis für (Akk.), Belastung für (Akk.), Wert auf (Akk.), Preis für (Akk.) |
 
 Left out on purpose: *bis* (rarely takes an article), *entlang* and *zufolge* (both usually follow the noun).
 
-The syllabus lives in `backend/practice/syllabus-v1.json`: topics, levels, prepositions with their case and a short gloss in English and German, and the verb list. The app bundles an identical copy for topic names and explanations, as it does with `taxonomy-v1.json`. A test fails when the copies differ.
+The syllabus lives in `backend/practice/syllabus-v1.json`: topics, levels, prepositions with their case and a short gloss in English and German, the verb list, and the noun list with the case of each noun. The app bundles an identical copy for topic names and explanations, as it does with `taxonomy-v1.json`. A test fails when the copies differ.
 
 ### 3.3 Shape of a question
 
@@ -161,7 +165,15 @@ Claude wrote them. They pass the code checks of section 5.3 and were read throug
 
 The example sentences on the cards were written for the cards, not taken from a textbook, so some were adapted. Most needed a change to fit section 3.3: no adjective before the noun, and an article after the preposition. Level and wrong options are Claude's choice. Like the first bank, these questions have not been read by a German speaker.
 
-*sich einigen über* and *stolz auf*-style nouns and adjectives are not included.
+*sich einigen über* is not included.
+
+### 3.8 Nouns with a preposition
+
+`backend/practice/questions-v3.txt` adds **52 questions**: two for each of 26 noun + preposition pairs, 28 at B1 and 24 at B2. The nouns come from Dylan's Anki cards. Most cards name the preposition or use it in their example. For *Angst vor*, *Verantwortung für*, *Vortrag über*, *Kontakt zu*, *Entscheidung für / gegen* and *Beweis für*, the card has only the noun and Claude added its usual preposition.
+
+Migration `0009_practice_noun_topic.sql` allows the topic and adds it to `get_practice_overview()`. `0010_practice_question_bank_v3.sql` adds the questions, so the banks hold 682. The phrase (*Mitleid mit*) is stored in `verb_phrase`, and the explanation uses the verb template: "Mitleid" goes with "mit" + dative.
+
+App builds from before this topic cannot read its questions, so a Mixed round at B1 or B2 fails there. Install a new build when 0010 goes live.
 
 ## 4. How a round works
 
@@ -270,7 +282,7 @@ Every question must pass both checks. A failed question is dropped, not repaired
 **By code, no AI:**
 
 - The reply matches the schema, and both gaps are followed by the noun.
-- The preposition or verb belongs to the topic and level in the syllabus.
+- The preposition, verb or noun belongs to the topic and level in the syllabus.
 - The case agrees with the syllabus. For two-way prepositions in a case topic, it agrees with `use`.
 - `noun_base` starts with the article that matches `gender` and `plural`.
 - The three wrong prepositions are known, different from each other and not the answer.
@@ -330,7 +342,7 @@ Questions are retired, never deleted, because answers refer to them.
 
 ## 7. Data
 
-Migration `0006_practice.sql` creates the tables and functions. `0007_practice_question_bank_v1.sql` adds the 400 starting questions and `0008_practice_question_bank_v2.sql` adds 230 more (section 3.7).
+Migration `0006_practice.sql` creates the tables and functions. `0007_practice_question_bank_v1.sql` adds the 400 starting questions and `0008_practice_question_bank_v2.sql` adds 230 more (section 3.7). `0009` and `0010` add the noun topic (section 3.8); the listing below shows the state of `0006`.
 
 ```sql
 create table public.practice_questions (
