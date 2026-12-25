@@ -185,7 +185,7 @@ App builds from before this topic cannot read its questions, so a Mixed round at
 1. The learner opens Practice. On the first visit they pick a level. It is stored and can be changed at any time.
 2. The home screen suggests one topic and lists the others.
 3. They start a round. The app loads up to 10 questions.
-4. For each question: pick the preposition, pick the article, then see what was right or wrong with the explanation, tap Next. Wrong words are struck through in red, with the right ones to their right.
+4. For each question: pick the preposition, pick the article, then see what was right or wrong with the explanation, tap Next. Wrong words are struck through in red and come first, followed by both right words together.
 5. The result screen shows the score and the missed questions, with "Practise missed questions" and "Done".
 
 A question counts as correct only when both steps are right on the first try. Each step's result is stored separately, compared with the finished sentence: after a wrong preposition, an article that fits only that preposition counts as wrong too.

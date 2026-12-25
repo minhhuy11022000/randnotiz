@@ -148,24 +148,24 @@ struct PracticeRoundTests {
 }
 
 struct PracticeMistakeTests {
-    private func mistake(_ start: String, _ preposition: String, _ determiner: String) throws -> PracticeRound.Mistake? {
+    private func wrongText(_ start: String, _ preposition: String, _ determiner: String) throws -> String? {
         var round = PracticeRound(questions: [try question(start)], choice: .mixed)
         round.choosePreposition(preposition)
-        #expect(round.current?.mistake == nil)
+        #expect(round.current?.wrongText == nil)
         _ = round.chooseDeterminer(determiner)
-        return round.current?.mistake
+        return round.current?.wrongText
     }
 
-    @Test func onlyTheWrongWordIsCorrected() throws {
-        #expect(try mistake("Ich warte", "auf", "den") == nil)
-        #expect(try mistake("Ich warte", "für", "den") == .init(before: nil, wrong: "für", right: "auf", after: "den"))
-        #expect(try mistake("Ich warte", "auf", "dem") == .init(before: "auf", wrong: "dem", right: "den", after: nil))
-        #expect(try mistake("Ich warte", "für", "dem") == .init(before: nil, wrong: "für dem", right: "auf den", after: nil))
+    @Test func onlyWrongWordsAreStruckThrough() throws {
+        #expect(try wrongText("Ich warte", "auf", "den") == nil)
+        #expect(try wrongText("Ich warte", "für", "den") == "für")
+        #expect(try wrongText("Ich warte", "auf", "dem") == "dem")
+        #expect(try wrongText("Ich warte", "für", "dem") == "für dem")
     }
 
-    @Test func contractionsAreCorrectedAsAWhole() throws {
-        #expect(try mistake("Viele Schüler", "in", "dem") == .init(before: nil, wrong: "im", right: "am", after: nil))
-        #expect(try mistake("Viele Schüler", "an", "den") == .init(before: nil, wrong: "an den", right: "am", after: nil))
+    @Test func contractionsAreStruckThroughAsAWhole() throws {
+        #expect(try wrongText("Viele Schüler", "in", "dem") == "im")
+        #expect(try wrongText("Viele Schüler", "an", "den") == "den")
     }
 }
 
