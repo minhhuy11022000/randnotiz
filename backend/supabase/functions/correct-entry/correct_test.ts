@@ -351,7 +351,7 @@ Deno.test("the prompt in migration 0003 matches backend/prompts/correction-v1.md
 // Rule taxonomy and prompts v2 and v3
 // ---------------------------------------------------------------------------
 
-type TaxonomyRule = { id: string; category: string; name: { en: string; de: string } };
+type TaxonomyRule = { id: string; category: string; name: { en: string; de: string; vi: string } };
 
 const TAXONOMY_URL = new URL("../../../prompts/taxonomy-v1.json", import.meta.url);
 
@@ -359,11 +359,11 @@ async function readTaxonomy(): Promise<TaxonomyRule[]> {
   return JSON.parse(await Deno.readTextFile(TAXONOMY_URL)).rules;
 }
 
-Deno.test("the taxonomy has unique ids, known categories and a name in both languages", async () => {
+Deno.test("the taxonomy has unique ids, known categories and a name in every language", async () => {
   const rules = await readTaxonomy();
   assertEquals(new Set(rules.map((r) => r.id)).size, rules.length);
   assertEquals(new Set(rules.map((r) => r.category)), new Set<string>(CATEGORIES));
-  for (const rule of rules) assert(rule.name.en.trim() && rule.name.de.trim(), rule.id);
+  for (const rule of rules) assert(rule.name.en.trim() && rule.name.de.trim() && rule.name.vi.trim(), rule.id);
 });
 
 Deno.test("the function, the app and the model schema use the same taxonomy", async () => {

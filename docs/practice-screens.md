@@ -347,7 +347,7 @@ If Stitch returns slightly different values, `Theme.swift` wins.
 
 ## 13. Text
 
-The interface exists in English and German, informal "du". Exercise sentences are always German.
+The interface exists in English, German (informal "du") and Vietnamese ("bạn"). The Vietnamese texts are in `Localizable.xcstrings`. Exercise sentences are always German.
 
 | English | German |
 |---|---|

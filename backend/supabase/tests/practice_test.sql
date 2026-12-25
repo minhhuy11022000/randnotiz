@@ -1,4 +1,4 @@
--- Randnotiz: tests for the Practice tab (migrations 0006 to 0010).
+-- Randnotiz: tests for the Practice tab (migrations 0006 to 0013).
 --
 -- Run like rls_test.sql. It passes when the script finishes without an error, and fails with
 -- an error that starts with "Practice test failed:". Everything is rolled back.
@@ -225,7 +225,7 @@ begin
   if (o.total, o.b1) <> (6, 1) then
     raise exception 'Practice test failed: small bank gave % questions, % at B1', o.total, o.b1;
   end if;
-  -- Migration 0012 explains every case question; verb and noun phrases are in the syllabus.
+  -- Migrations 0012 and 0013 explain every case question; verb and noun phrases are in the syllabus.
   if exists (select 1 from public.practice_questions
               where source = 'curated' and (verb_phrase is null) <> (phrase is not null)) then
     raise exception 'Practice test failed: a question has no meaning';

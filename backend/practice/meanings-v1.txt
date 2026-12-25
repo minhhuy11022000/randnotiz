@@ -1,317 +1,318 @@
 # What the phrase in each question of the case topics means (docs/plans/2-practice-tab-spec.md,
 # section 3.5). Verbs and nouns with a fixed preposition have their meaning in syllabus-v1.json.
 #
-# Each line is: finished sentence as in the question bank | phrase | English | German
+# Each line is: finished sentence as in the question bank | phrase | English | German | Vietnamese
 # The phrase is the dictionary form of the words around the preposition, and the German text
-# explains it in other words. Written by Claude, not yet read by a German speaker.
+# explains it in other words. Written by Claude, not yet read by a German or Vietnamese speaker.
+# Migration 0012 holds the English and German meanings, 0013 the Vietnamese ones.
 #
 # After a change, run:
 #   deno run --allow-read --allow-write backend/scripts/build_practice_meanings.ts
 
 ## case_dative A1
-Ich fahre mit dem Bus zur Arbeit. | mit dem Bus fahren | to go by bus | den Bus nehmen
-Ich wohne bei meinen Eltern. | bei jemandem wohnen | to live at someone's place | in der Wohnung oder im Haus von jemandem leben
-Heute gehe ich zu der Ärztin. | zu der Ärztin gehen | to go to the doctor | die Ärztin in ihrer Praxis besuchen
-Sie kommt aus der Schweiz. | aus der Schweiz kommen | to come from Switzerland | die Schweiz ist das Heimatland
-Er lernt seit einem Jahr Deutsch. | seit einem Jahr lernen | to have been learning for a year | vor einem Jahr angefangen haben und noch lernen
-Wir trinken nach dem Essen einen Kaffee. | nach dem Essen | after the meal | wenn das Essen vorbei ist
-Das ist ein Foto von meiner Schwester. | ein Foto von jemandem | a photo of someone | ein Bild, auf dem man jemanden sieht
-Er arbeitet bei einer Bank. | bei einer Bank arbeiten | to work for a bank | eine Bank ist der Arbeitgeber
-Wir fahren am Samstag zu unserer Oma. | zu jemandem fahren | to go to see someone | hinfahren und jemanden besuchen
-Ich telefoniere heute mit meinem Bruder. | mit jemandem telefonieren | to talk to someone on the phone | am Telefon mit jemandem sprechen
-Er nimmt die Milch aus dem Kühlschrank. | etwas aus dem Kühlschrank nehmen | to take something out of the fridge | den Kühlschrank öffnen und etwas herausholen
-Das Kind spielt mit dem Ball. | mit dem Ball spielen | to play with the ball | den Ball zum Spielen benutzen
-Die Kinder kommen um eins aus der Schule. | aus der Schule kommen | to come out of school, to come home from school | nach dem Unterricht die Schule verlassen
-Ich schreibe mit einem Bleistift. | mit einem Bleistift schreiben | to write with a pencil | einen Bleistift zum Schreiben benutzen
-Meine Tante wohnt seit einer Woche in Köln. | seit einer Woche | for a week now | vor einer Woche hat es angefangen, und es ist noch so
-Ich trinke Tee mit einer Freundin. | mit jemandem Tee trinken | to have tea with someone | zusammen Tee trinken
-Mein Mann ist heute bei dem Zahnarzt. | bei dem Zahnarzt sein | to be at the dentist's | in der Zahnarztpraxis sein
-Das Geschenk ist von meinem Vater. | ein Geschenk von jemandem | a present from someone | jemand hat es geschenkt
-Wir gehen nach dem Kurs ins Café. | nach dem Kurs | after the class | wenn der Kurs zu Ende ist
-Sie fährt mit dem Fahrrad zur Schule. | mit dem Fahrrad fahren | to go by bike | das Fahrrad nehmen
+Ich fahre mit dem Bus zur Arbeit. | mit dem Bus fahren | to go by bus | den Bus nehmen | đi bằng xe buýt
+Ich wohne bei meinen Eltern. | bei jemandem wohnen | to live at someone's place | in der Wohnung oder im Haus von jemandem leben | sống ở nhà ai đó
+Heute gehe ich zu der Ärztin. | zu der Ärztin gehen | to go to the doctor | die Ärztin in ihrer Praxis besuchen | đi khám bác sĩ (nữ)
+Sie kommt aus der Schweiz. | aus der Schweiz kommen | to come from Switzerland | die Schweiz ist das Heimatland | đến từ Thụy Sĩ
+Er lernt seit einem Jahr Deutsch. | seit einem Jahr lernen | to have been learning for a year | vor einem Jahr angefangen haben und noch lernen | đã học được một năm nay
+Wir trinken nach dem Essen einen Kaffee. | nach dem Essen | after the meal | wenn das Essen vorbei ist | sau bữa ăn
+Das ist ein Foto von meiner Schwester. | ein Foto von jemandem | a photo of someone | ein Bild, auf dem man jemanden sieht | ảnh chụp ai đó
+Er arbeitet bei einer Bank. | bei einer Bank arbeiten | to work for a bank | eine Bank ist der Arbeitgeber | làm việc cho một ngân hàng
+Wir fahren am Samstag zu unserer Oma. | zu jemandem fahren | to go to see someone | hinfahren und jemanden besuchen | đi đến chỗ ai đó, đi thăm ai đó
+Ich telefoniere heute mit meinem Bruder. | mit jemandem telefonieren | to talk to someone on the phone | am Telefon mit jemandem sprechen | nói chuyện điện thoại với ai đó
+Er nimmt die Milch aus dem Kühlschrank. | etwas aus dem Kühlschrank nehmen | to take something out of the fridge | den Kühlschrank öffnen und etwas herausholen | lấy cái gì ra khỏi tủ lạnh
+Das Kind spielt mit dem Ball. | mit dem Ball spielen | to play with the ball | den Ball zum Spielen benutzen | chơi với quả bóng
+Die Kinder kommen um eins aus der Schule. | aus der Schule kommen | to come out of school, to come home from school | nach dem Unterricht die Schule verlassen | từ trường ra, đi học về
+Ich schreibe mit einem Bleistift. | mit einem Bleistift schreiben | to write with a pencil | einen Bleistift zum Schreiben benutzen | viết bằng bút chì
+Meine Tante wohnt seit einer Woche in Köln. | seit einer Woche | for a week now | vor einer Woche hat es angefangen, und es ist noch so | được một tuần nay
+Ich trinke Tee mit einer Freundin. | mit jemandem Tee trinken | to have tea with someone | zusammen Tee trinken | uống trà cùng ai đó
+Mein Mann ist heute bei dem Zahnarzt. | bei dem Zahnarzt sein | to be at the dentist's | in der Zahnarztpraxis sein | đang ở phòng khám nha sĩ
+Das Geschenk ist von meinem Vater. | ein Geschenk von jemandem | a present from someone | jemand hat es geschenkt | quà của ai đó tặng
+Wir gehen nach dem Kurs ins Café. | nach dem Kurs | after the class | wenn der Kurs zu Ende ist | sau buổi học
+Sie fährt mit dem Fahrrad zur Schule. | mit dem Fahrrad fahren | to go by bike | das Fahrrad nehmen | đi bằng xe đạp
 
 ## case_accusative A1
-Das Geschenk ist für die Lehrerin. | ein Geschenk für jemanden sein | to be a present for someone | jemand soll das Geschenk bekommen
-Er geht heute ohne seine Frau ins Kino. | ohne jemanden ins Kino gehen | to go to the cinema without someone | jemand kommt nicht mit ins Kino
-Wir laufen jeden Morgen durch den Park. | durch den Park laufen | to run through the park | auf den Wegen im Park laufen
-Die Kinder sitzen um den Tisch. | um den Tisch sitzen | to sit around the table | auf allen Seiten vom Tisch sitzen
-Ich kaufe Blumen für meine Mutter. | etwas für jemanden kaufen | to buy something for someone | etwas kaufen und es jemandem geben
-Der Kuchen ist für die Kinder. | für jemanden sein | to be for someone | jemand soll es bekommen
-Ich kann ohne meine Brille nicht lesen. | ohne Brille lesen | to read without glasses | beim Lesen keine Brille tragen
-Er kommt heute ohne seinen Sohn. | ohne jemanden kommen | to come without someone | jemand kommt nicht mit
-Wir gehen durch die Stadt. | durch die Stadt gehen | to walk through the city | zu Fuß in der Stadt unterwegs sein
-Sie braucht einen Stuhl für das Kinderzimmer. | etwas für das Kinderzimmer brauchen | to need something for the children's room | etwas soll im Kinderzimmer stehen
-Der Hund läuft um das Haus. | um das Haus laufen | to run around the house | im Kreis laufen, das Haus ist in der Mitte
-Ich suche ein Geschenk für einen Freund. | ein Geschenk für jemanden suchen | to look for a present for someone | etwas suchen, das man jemandem schenken kann
-Das Buch ist für den Deutschkurs. | für den Deutschkurs sein | to be for the German class | man braucht es im Deutschkurs
-Die Katze springt durch das Fenster. | durch das Fenster springen | to jump through the window | mit einem Sprung hinein oder hinaus, das Fenster ist offen
-Ich gehe nie ohne mein Handy aus dem Haus. | nie ohne Handy aus dem Haus gehen | to never leave the house without one's phone | das Handy immer mitnehmen
-Wir machen einen Spaziergang um den See. | ein Spaziergang um den See | a walk around the lake | am Ufer entlang gehen, bis man wieder am Anfang ist
-Ich lerne viel für die Prüfung. | für die Prüfung lernen | to study for the exam | sich auf die Prüfung vorbereiten
-Wir fahren mit dem Auto durch einen Tunnel. | durch einen Tunnel fahren | to drive through a tunnel | auf einer Seite hinein und auf der anderen heraus
-Er kocht heute für seine Familie. | für jemanden kochen | to cook for someone | jemandem ein Essen machen
-Sie macht die Übung ohne ihr Wörterbuch. | eine Übung ohne Wörterbuch machen | to do an exercise without a dictionary | bei der Übung kein Wörterbuch benutzen
+Das Geschenk ist für die Lehrerin. | ein Geschenk für jemanden sein | to be a present for someone | jemand soll das Geschenk bekommen | là quà cho ai đó
+Er geht heute ohne seine Frau ins Kino. | ohne jemanden ins Kino gehen | to go to the cinema without someone | jemand kommt nicht mit ins Kino | đi xem phim mà không có ai đó đi cùng
+Wir laufen jeden Morgen durch den Park. | durch den Park laufen | to run through the park | auf den Wegen im Park laufen | chạy qua công viên
+Die Kinder sitzen um den Tisch. | um den Tisch sitzen | to sit around the table | auf allen Seiten vom Tisch sitzen | ngồi quanh bàn
+Ich kaufe Blumen für meine Mutter. | etwas für jemanden kaufen | to buy something for someone | etwas kaufen und es jemandem geben | mua cái gì cho ai đó
+Der Kuchen ist für die Kinder. | für jemanden sein | to be for someone | jemand soll es bekommen | dành cho ai đó
+Ich kann ohne meine Brille nicht lesen. | ohne Brille lesen | to read without glasses | beim Lesen keine Brille tragen | đọc mà không đeo kính
+Er kommt heute ohne seinen Sohn. | ohne jemanden kommen | to come without someone | jemand kommt nicht mit | đến mà không có ai đó đi cùng
+Wir gehen durch die Stadt. | durch die Stadt gehen | to walk through the city | zu Fuß in der Stadt unterwegs sein | đi bộ qua thành phố
+Sie braucht einen Stuhl für das Kinderzimmer. | etwas für das Kinderzimmer brauchen | to need something for the children's room | etwas soll im Kinderzimmer stehen | cần cái gì cho phòng trẻ em
+Der Hund läuft um das Haus. | um das Haus laufen | to run around the house | im Kreis laufen, das Haus ist in der Mitte | chạy quanh nhà
+Ich suche ein Geschenk für einen Freund. | ein Geschenk für jemanden suchen | to look for a present for someone | etwas suchen, das man jemandem schenken kann | tìm quà cho ai đó
+Das Buch ist für den Deutschkurs. | für den Deutschkurs sein | to be for the German class | man braucht es im Deutschkurs | dành cho khóa học tiếng Đức
+Die Katze springt durch das Fenster. | durch das Fenster springen | to jump through the window | mit einem Sprung hinein oder hinaus, das Fenster ist offen | nhảy qua cửa sổ
+Ich gehe nie ohne mein Handy aus dem Haus. | nie ohne Handy aus dem Haus gehen | to never leave the house without one's phone | das Handy immer mitnehmen | không bao giờ ra khỏi nhà mà thiếu điện thoại
+Wir machen einen Spaziergang um den See. | ein Spaziergang um den See | a walk around the lake | am Ufer entlang gehen, bis man wieder am Anfang ist | một chuyến đi dạo quanh hồ
+Ich lerne viel für die Prüfung. | für die Prüfung lernen | to study for the exam | sich auf die Prüfung vorbereiten | học để chuẩn bị cho kỳ thi
+Wir fahren mit dem Auto durch einen Tunnel. | durch einen Tunnel fahren | to drive through a tunnel | auf einer Seite hinein und auf der anderen heraus | lái xe qua đường hầm
+Er kocht heute für seine Familie. | für jemanden kochen | to cook for someone | jemandem ein Essen machen | nấu ăn cho ai đó
+Sie macht die Übung ohne ihr Wörterbuch. | eine Übung ohne Wörterbuch machen | to do an exercise without a dictionary | bei der Übung kein Wörterbuch benutzen | làm bài tập mà không dùng từ điển
 
 ## case_two_way A1
-Das Buch liegt auf dem Tisch. | auf dem Tisch liegen | to be lying on the table | oben auf der Tischplatte sein
-Meine Eltern sind in der Küche. | in der Küche sein | to be in the kitchen | die Küche ist der Raum, wo man gerade ist
-Das Bild hängt an der Wand. | an der Wand hängen | to hang on the wall | an der Wand fest sein
-Die Kinder spielen in dem Garten. | in dem Garten spielen | to play in the garden | draußen im Garten spielen
-Wir essen heute in einem Restaurant. | in einem Restaurant essen | to eat in a restaurant | nicht zu Hause essen
-Ich warte an der Haltestelle. | an der Haltestelle warten | to wait at the stop | dort stehen, wo der Bus oder die Bahn hält
-Die Milch steht in dem Kühlschrank. | in dem Kühlschrank stehen | to be in the fridge | im Kühlschrank sein
-Die Katze schläft auf dem Sofa. | auf dem Sofa schlafen | to sleep on the sofa | das Sofa ist der Schlafplatz
-Der Lehrer steht an der Tafel. | an der Tafel stehen | to stand at the board | direkt vor der Tafel stehen
-Mein Schlüssel ist in meiner Tasche. | in der Tasche sein | to be in the bag | die Tasche ist der Platz, wo etwas ist
-Meine Schwester ist heute in der Schule. | in der Schule sein | to be at school | gerade Unterricht haben
-Im Sommer sind wir oft an dem Meer. | an dem Meer sein | to be at the seaside | direkt beim Meer sein, zum Beispiel am Strand
-Die Lampe steht auf dem Schreibtisch. | auf dem Schreibtisch stehen | to stand on the desk | der Platz ist oben auf dem Schreibtisch
-Viele Leute sitzen in dem Zug. | in dem Zug sitzen | to sit on the train | mit dem Zug unterwegs sein und sitzen
-Das Kind sitzt auf dem Stuhl. | auf dem Stuhl sitzen | to sit on the chair | der Stuhl ist der Sitzplatz
-Frau Berger arbeitet in einem Büro. | in einem Büro arbeiten | to work in an office | der Arbeitsplatz ist ein Büro
-Das Auto steht auf dem Parkplatz. | auf dem Parkplatz stehen | to be parked in the car park | dort geparkt sein
-Ich habe die Fotos auf meinem Handy. | etwas auf dem Handy haben | to have something on one's phone | etwas ist im Handy gespeichert
-Wir wohnen in einer Wohnung. | in einer Wohnung wohnen | to live in a flat | eine Wohnung als Zuhause haben
-Die Kleider sind in dem Schrank. | in dem Schrank sein | to be in the wardrobe | der Schrank ist der Platz für die Sachen
+Das Buch liegt auf dem Tisch. | auf dem Tisch liegen | to be lying on the table | oben auf der Tischplatte sein | nằm trên bàn
+Meine Eltern sind in der Küche. | in der Küche sein | to be in the kitchen | die Küche ist der Raum, wo man gerade ist | ở trong bếp
+Das Bild hängt an der Wand. | an der Wand hängen | to hang on the wall | an der Wand fest sein | treo trên tường
+Die Kinder spielen in dem Garten. | in dem Garten spielen | to play in the garden | draußen im Garten spielen | chơi trong vườn
+Wir essen heute in einem Restaurant. | in einem Restaurant essen | to eat in a restaurant | nicht zu Hause essen | ăn ở nhà hàng
+Ich warte an der Haltestelle. | an der Haltestelle warten | to wait at the stop | dort stehen, wo der Bus oder die Bahn hält | đợi ở bến xe
+Die Milch steht in dem Kühlschrank. | in dem Kühlschrank stehen | to be in the fridge | im Kühlschrank sein | ở trong tủ lạnh
+Die Katze schläft auf dem Sofa. | auf dem Sofa schlafen | to sleep on the sofa | das Sofa ist der Schlafplatz | ngủ trên ghế sofa
+Der Lehrer steht an der Tafel. | an der Tafel stehen | to stand at the board | direkt vor der Tafel stehen | đứng bên bảng
+Mein Schlüssel ist in meiner Tasche. | in der Tasche sein | to be in the bag | die Tasche ist der Platz, wo etwas ist | ở trong túi
+Meine Schwester ist heute in der Schule. | in der Schule sein | to be at school | gerade Unterricht haben | ở trường
+Im Sommer sind wir oft an dem Meer. | an dem Meer sein | to be at the seaside | direkt beim Meer sein, zum Beispiel am Strand | ở biển
+Die Lampe steht auf dem Schreibtisch. | auf dem Schreibtisch stehen | to stand on the desk | der Platz ist oben auf dem Schreibtisch | đặt trên bàn làm việc
+Viele Leute sitzen in dem Zug. | in dem Zug sitzen | to sit on the train | mit dem Zug unterwegs sein und sitzen | ngồi trên tàu
+Das Kind sitzt auf dem Stuhl. | auf dem Stuhl sitzen | to sit on the chair | der Stuhl ist der Sitzplatz | ngồi trên ghế
+Frau Berger arbeitet in einem Büro. | in einem Büro arbeiten | to work in an office | der Arbeitsplatz ist ein Büro | làm việc trong văn phòng
+Das Auto steht auf dem Parkplatz. | auf dem Parkplatz stehen | to be parked in the car park | dort geparkt sein | đậu ở bãi đỗ xe
+Ich habe die Fotos auf meinem Handy. | etwas auf dem Handy haben | to have something on one's phone | etwas ist im Handy gespeichert | có cái gì trong điện thoại
+Wir wohnen in einer Wohnung. | in einer Wohnung wohnen | to live in a flat | eine Wohnung als Zuhause haben | sống trong một căn hộ
+Die Kleider sind in dem Schrank. | in dem Schrank sein | to be in the wardrobe | der Schrank ist der Platz für die Sachen | ở trong tủ
 
 ## case_dative A2
-Die Apotheke ist gegenüber dem Bahnhof. | gegenüber dem Bahnhof | opposite the station | auf der anderen Straßenseite, mit Blick auf den Bahnhof
-Das Hotel liegt gegenüber der Kirche. | gegenüber der Kirche liegen | to be opposite the church | auf der anderen Seite, mit Blick auf die Kirche
-Ich arbeite ab dem Sommer in Berlin. | ab dem Sommer | from the summer on | der Sommer ist der Anfang, danach geht es weiter
-Wir gehen ab der Haltestelle zu Fuß. | ab der Haltestelle zu Fuß gehen | to walk from the stop on | an der Haltestelle aussteigen und dann laufen
-Ich bringe das Paket zu der Post. | etwas zu der Post bringen | to take something to the post office | mit etwas zur Post gehen und es dort abgeben
-Wir räumen nach der Party zusammen auf. | nach der Party | after the party | wenn die Party vorbei ist
-Sie hat seit dem Unfall Angst vor Autos. | seit dem Unfall | since the accident | mit dem Unfall hat es angefangen, und es ist noch so
-Das Kleid ist aus einem Geschäft in der Altstadt. | aus einem Geschäft sein | to be from a shop | dort wurde es gekauft
-Ich habe die Nachricht von meiner Chefin bekommen. | eine Nachricht von jemandem bekommen | to get a message from someone | jemand hat eine Nachricht geschickt
-Nina macht ein Praktikum bei einer Zeitung. | ein Praktikum bei einer Zeitung machen | to do an internship at a newspaper | für kurze Zeit in einer Zeitungsredaktion arbeiten und lernen
-Er ist mit seinen Kollegen in die Kantine gegangen. | mit jemandem in die Kantine gehen | to go to the canteen with someone | zusammen in die Kantine gehen
-Wir treffen uns nach der Arbeit im Biergarten. | sich nach der Arbeit treffen | to meet after work | sich sehen, wenn die Arbeit vorbei ist
-Kommst du morgen zu meiner Feier? | zu jemandes Feier kommen | to come to someone's party | Gast auf der Feier sein
-Das Brot ist frisch aus dem Ofen. | frisch aus dem Ofen sein | to be fresh from the oven | gerade fertig gebacken und noch warm sein
-Ich habe seit einem Monat eine neue Wohnung. | seit einem Monat | for a month now | vor einem Monat hat es angefangen, und es ist noch so
-Er schneidet das Brot mit einem Messer. | etwas mit einem Messer schneiden | to cut something with a knife | ein Messer zum Schneiden benutzen
-Wie komme ich zu dem Rathaus? | zu dem Rathaus kommen | to get to the town hall | den Weg zum Rathaus finden
-Sie ist gerade bei ihrer Freundin zu Besuch. | bei jemandem zu Besuch sein | to be visiting someone | Gast in jemandes Wohnung sein
-Die Tasche ist von meinem Großvater. | von jemandem sein | to be from someone, to have belonged to someone | jemand hat es geschenkt, oder es hat ihm gehört
-Paul hat nach dem Frühstück die Zeitung gelesen. | nach dem Frühstück | after breakfast | wenn man mit dem Frühstück fertig ist
+Die Apotheke ist gegenüber dem Bahnhof. | gegenüber dem Bahnhof | opposite the station | auf der anderen Straßenseite, mit Blick auf den Bahnhof | đối diện nhà ga
+Das Hotel liegt gegenüber der Kirche. | gegenüber der Kirche liegen | to be opposite the church | auf der anderen Seite, mit Blick auf die Kirche | nằm đối diện nhà thờ
+Ich arbeite ab dem Sommer in Berlin. | ab dem Sommer | from the summer on | der Sommer ist der Anfang, danach geht es weiter | kể từ mùa hè
+Wir gehen ab der Haltestelle zu Fuß. | ab der Haltestelle zu Fuß gehen | to walk from the stop on | an der Haltestelle aussteigen und dann laufen | đi bộ từ bến xe trở đi
+Ich bringe das Paket zu der Post. | etwas zu der Post bringen | to take something to the post office | mit etwas zur Post gehen und es dort abgeben | mang cái gì ra bưu điện
+Wir räumen nach der Party zusammen auf. | nach der Party | after the party | wenn die Party vorbei ist | sau bữa tiệc
+Sie hat seit dem Unfall Angst vor Autos. | seit dem Unfall | since the accident | mit dem Unfall hat es angefangen, und es ist noch so | kể từ vụ tai nạn
+Das Kleid ist aus einem Geschäft in der Altstadt. | aus einem Geschäft sein | to be from a shop | dort wurde es gekauft | mua từ một cửa hàng
+Ich habe die Nachricht von meiner Chefin bekommen. | eine Nachricht von jemandem bekommen | to get a message from someone | jemand hat eine Nachricht geschickt | nhận được tin nhắn từ ai đó
+Nina macht ein Praktikum bei einer Zeitung. | ein Praktikum bei einer Zeitung machen | to do an internship at a newspaper | für kurze Zeit in einer Zeitungsredaktion arbeiten und lernen | thực tập ở một tòa báo
+Er ist mit seinen Kollegen in die Kantine gegangen. | mit jemandem in die Kantine gehen | to go to the canteen with someone | zusammen in die Kantine gehen | đi ăn ở căng tin cùng ai đó
+Wir treffen uns nach der Arbeit im Biergarten. | sich nach der Arbeit treffen | to meet after work | sich sehen, wenn die Arbeit vorbei ist | gặp nhau sau giờ làm
+Kommst du morgen zu meiner Feier? | zu jemandes Feier kommen | to come to someone's party | Gast auf der Feier sein | đến dự tiệc của ai đó
+Das Brot ist frisch aus dem Ofen. | frisch aus dem Ofen sein | to be fresh from the oven | gerade fertig gebacken und noch warm sein | vừa mới ra lò
+Ich habe seit einem Monat eine neue Wohnung. | seit einem Monat | for a month now | vor einem Monat hat es angefangen, und es ist noch so | được một tháng nay
+Er schneidet das Brot mit einem Messer. | etwas mit einem Messer schneiden | to cut something with a knife | ein Messer zum Schneiden benutzen | cắt cái gì bằng dao
+Wie komme ich zu dem Rathaus? | zu dem Rathaus kommen | to get to the town hall | den Weg zum Rathaus finden | đi đến tòa thị chính
+Sie ist gerade bei ihrer Freundin zu Besuch. | bei jemandem zu Besuch sein | to be visiting someone | Gast in jemandes Wohnung sein | đang đến chơi nhà ai đó
+Die Tasche ist von meinem Großvater. | von jemandem sein | to be from someone, to have belonged to someone | jemand hat es geschenkt, oder es hat ihm gehört | là của ai đó cho, từng thuộc về ai đó
+Paul hat nach dem Frühstück die Zeitung gelesen. | nach dem Frühstück | after breakfast | wenn man mit dem Frühstück fertig ist | sau bữa sáng
 
 ## case_accusative A2
-Das Auto ist gegen einen Baum gefahren. | gegen einen Baum fahren | to drive into a tree | beim Fahren mit einem Baum zusammenstoßen
-Ich nehme eine Tablette gegen die Kopfschmerzen. | eine Tablette gegen Kopfschmerzen | a tablet for a headache | eine Tablette, damit die Kopfschmerzen weggehen
-Unsere Mannschaft spielt morgen gegen den Meister. | gegen jemanden spielen | to play against someone | jemand ist im Spiel der Gegner
-Wir haben eine Radtour um den Bodensee gemacht. | eine Radtour um den See | a bike tour around the lake | mit dem Rad einmal rund um den See fahren
-Sie spart Geld für eine Reise. | für eine Reise sparen | to save up for a trip | Geld sammeln, damit man reisen kann
-Er hat die Wohnung ohne einen Makler gefunden. | etwas ohne Makler finden | to find something without an estate agent | selbst suchen, kein Makler hilft
-Der Weg führt durch einen Wald. | durch einen Wald führen | to lead through a wood | der Weg geht mitten in den Wald und wieder hinaus
-Der Ball ist gegen das Fenster geflogen. | gegen das Fenster fliegen | to fly into the window | beim Fliegen das Fenster treffen
-Ich habe Karten für das Konzert gekauft. | Karten für das Konzert | tickets for the concert | damit darf man in das Konzert
-Sie ist ohne ihren Koffer in den Zug gestiegen. | ohne Koffer einsteigen | to get on without one's suitcase | der Koffer kommt nicht mit in den Zug
-Wir sind mit dem Fahrrad durch das Dorf gefahren. | durch das Dorf fahren | to ride through the village | auf dem Weg in das Dorf hinein und wieder hinaus
-Ich brauche einen Termin für meine Tochter. | ein Termin für jemanden | an appointment for someone | jemand soll zu dieser Zeit kommen
-Dieser Tee hilft gegen den Husten. | gegen den Husten helfen | to help with a cough | machen, dass der Husten besser wird
-Sie trägt einen Schal um den Hals. | einen Schal um den Hals tragen | to wear a scarf around one's neck | der Schal liegt rund um den Hals
-Das Zimmer ist zu klein für unsere Möbel. | zu klein für etwas sein | to be too small for something | etwas hat dort nicht genug Platz
-Wir mussten ohne unseren Reiseführer weiterfahren. | ohne etwas weiterfahren | to travel on without something | etwas nicht dabeihaben und trotzdem weiterfahren
-Der Einbrecher ist durch den Keller ins Haus gekommen. | durch den Keller ins Haus kommen | to get into the house through the cellar | der Keller ist der Weg ins Haus
-Sie lehnt das Fahrrad gegen die Mauer. | etwas gegen die Mauer lehnen | to lean something against the wall | etwas schräg an die Mauer stellen
-Er hat für den Test die ganze Nacht gelernt. | für den Test lernen | to study for the test | sich auf den Test vorbereiten
-Die Kinder tanzen um den Weihnachtsbaum. | um den Weihnachtsbaum tanzen | to dance around the Christmas tree | im Kreis tanzen, der Baum ist in der Mitte
+Das Auto ist gegen einen Baum gefahren. | gegen einen Baum fahren | to drive into a tree | beim Fahren mit einem Baum zusammenstoßen | đâm xe vào cây
+Ich nehme eine Tablette gegen die Kopfschmerzen. | eine Tablette gegen Kopfschmerzen | a tablet for a headache | eine Tablette, damit die Kopfschmerzen weggehen | một viên thuốc trị đau đầu
+Unsere Mannschaft spielt morgen gegen den Meister. | gegen jemanden spielen | to play against someone | jemand ist im Spiel der Gegner | thi đấu với ai đó
+Wir haben eine Radtour um den Bodensee gemacht. | eine Radtour um den See | a bike tour around the lake | mit dem Rad einmal rund um den See fahren | một chuyến đạp xe quanh hồ
+Sie spart Geld für eine Reise. | für eine Reise sparen | to save up for a trip | Geld sammeln, damit man reisen kann | tiết kiệm tiền cho một chuyến du lịch
+Er hat die Wohnung ohne einen Makler gefunden. | etwas ohne Makler finden | to find something without an estate agent | selbst suchen, kein Makler hilft | tìm được cái gì mà không cần môi giới
+Der Weg führt durch einen Wald. | durch einen Wald führen | to lead through a wood | der Weg geht mitten in den Wald und wieder hinaus | dẫn xuyên qua một khu rừng
+Der Ball ist gegen das Fenster geflogen. | gegen das Fenster fliegen | to fly into the window | beim Fliegen das Fenster treffen | bay trúng cửa sổ
+Ich habe Karten für das Konzert gekauft. | Karten für das Konzert | tickets for the concert | damit darf man in das Konzert | vé xem buổi hòa nhạc
+Sie ist ohne ihren Koffer in den Zug gestiegen. | ohne Koffer einsteigen | to get on without one's suitcase | der Koffer kommt nicht mit in den Zug | lên tàu xe mà không có va li
+Wir sind mit dem Fahrrad durch das Dorf gefahren. | durch das Dorf fahren | to ride through the village | auf dem Weg in das Dorf hinein und wieder hinaus | đi xe qua ngôi làng
+Ich brauche einen Termin für meine Tochter. | ein Termin für jemanden | an appointment for someone | jemand soll zu dieser Zeit kommen | một cuộc hẹn cho ai đó
+Dieser Tee hilft gegen den Husten. | gegen den Husten helfen | to help with a cough | machen, dass der Husten besser wird | giúp trị ho
+Sie trägt einen Schal um den Hals. | einen Schal um den Hals tragen | to wear a scarf around one's neck | der Schal liegt rund um den Hals | quàng khăn quanh cổ
+Das Zimmer ist zu klein für unsere Möbel. | zu klein für etwas sein | to be too small for something | etwas hat dort nicht genug Platz | quá nhỏ so với cái gì
+Wir mussten ohne unseren Reiseführer weiterfahren. | ohne etwas weiterfahren | to travel on without something | etwas nicht dabeihaben und trotzdem weiterfahren | đi tiếp mà không có cái gì
+Der Einbrecher ist durch den Keller ins Haus gekommen. | durch den Keller ins Haus kommen | to get into the house through the cellar | der Keller ist der Weg ins Haus | vào nhà qua lối tầng hầm
+Sie lehnt das Fahrrad gegen die Mauer. | etwas gegen die Mauer lehnen | to lean something against the wall | etwas schräg an die Mauer stellen | dựa cái gì vào tường
+Er hat für den Test die ganze Nacht gelernt. | für den Test lernen | to study for the test | sich auf den Test vorbereiten | học cho bài kiểm tra
+Die Kinder tanzen um den Weihnachtsbaum. | um den Weihnachtsbaum tanzen | to dance around the Christmas tree | im Kreis tanzen, der Baum ist in der Mitte | nhảy múa quanh cây thông Noel
 
 ## case_two_way A2
-Ich hänge das Bild an die Wand. | etwas an die Wand hängen | to hang something on the wall | etwas an der Wand festmachen
-Stell die Flasche bitte in den Kühlschrank. | etwas in den Kühlschrank stellen | to put something in the fridge | den Kühlschrank öffnen und etwas hineinstellen
-Er legt die Zeitung auf den Tisch. | etwas auf den Tisch legen | to put something on the table | danach liegt es auf dem Tisch
-Die Katze ist vor dem Hund unter das Bett geflohen. | unter das Bett fliehen | to flee under the bed | schnell unter das Bett laufen, weil man Angst hat
-Der Hund liegt unter dem Tisch. | unter dem Tisch liegen | to lie under the table | der Tisch ist über einem
-Wir sind mit dem Auto über die Brücke gefahren. | über die Brücke fahren | to drive across the bridge | auf der Brücke von einer Seite zur anderen fahren
-Der Parkplatz ist hinter dem Supermarkt. | hinter dem Supermarkt sein | to be behind the supermarket | auf der Rückseite vom Supermarkt sein
-Wir treffen uns um acht vor dem Kino. | sich vor dem Kino treffen | to meet in front of the cinema | der Treffpunkt ist draußen beim Eingang vom Kino
-Ich stehe zwischen meinen Brüdern auf dem Foto. | zwischen den Brüdern stehen | to stand between one's brothers | links steht ein Bruder und rechts auch
-Die Lampe hängt über dem Esstisch. | über dem Esstisch hängen | to hang above the dining table | höher als der Esstisch hängen, ohne ihn zu berühren
-Die Bank ist neben der Post. | neben der Post sein | to be next to the post office | direkt an der Seite von der Post sein
-Setz dich doch neben deine Schwester. | sich neben jemanden setzen | to sit down next to someone | den Platz direkt an jemandes Seite nehmen
-Ich war vor einem Jahr in Wien. | vor einem Jahr | a year ago | ein Jahr früher als heute
-Wir ziehen in einem Monat um. | in einem Monat | in a month | wenn ein Monat vergangen ist
-Was machst du an dem Wochenende? | an dem Wochenende | at the weekend | am Samstag und Sonntag
-Er wäscht sich vor dem Essen die Hände. | vor dem Essen | before the meal | bevor man isst
-Wir gehen heute Abend in das Theater. | in das Theater gehen | to go to the theatre | ein Theaterstück ansehen
-Stell die Mülltonne bitte hinter das Haus. | etwas hinter das Haus stellen | to put something behind the house | etwas auf die Rückseite vom Haus bringen
-Mein Handy ist hinter das Sofa gefallen. | hinter das Sofa fallen | to fall behind the sofa | hinunterfallen und dann auf der Rückseite vom Sofa liegen
-Der Bus hält direkt vor der Schule. | vor der Schule halten | to stop in front of the school | direkt beim Schuleingang stehen bleiben
+Ich hänge das Bild an die Wand. | etwas an die Wand hängen | to hang something on the wall | etwas an der Wand festmachen | treo cái gì lên tường
+Stell die Flasche bitte in den Kühlschrank. | etwas in den Kühlschrank stellen | to put something in the fridge | den Kühlschrank öffnen und etwas hineinstellen | cất cái gì vào tủ lạnh
+Er legt die Zeitung auf den Tisch. | etwas auf den Tisch legen | to put something on the table | danach liegt es auf dem Tisch | đặt cái gì lên bàn
+Die Katze ist vor dem Hund unter das Bett geflohen. | unter das Bett fliehen | to flee under the bed | schnell unter das Bett laufen, weil man Angst hat | chạy trốn xuống gầm giường
+Der Hund liegt unter dem Tisch. | unter dem Tisch liegen | to lie under the table | der Tisch ist über einem | nằm dưới gầm bàn
+Wir sind mit dem Auto über die Brücke gefahren. | über die Brücke fahren | to drive across the bridge | auf der Brücke von einer Seite zur anderen fahren | lái xe qua cầu
+Der Parkplatz ist hinter dem Supermarkt. | hinter dem Supermarkt sein | to be behind the supermarket | auf der Rückseite vom Supermarkt sein | ở phía sau siêu thị
+Wir treffen uns um acht vor dem Kino. | sich vor dem Kino treffen | to meet in front of the cinema | der Treffpunkt ist draußen beim Eingang vom Kino | gặp nhau trước rạp chiếu phim
+Ich stehe zwischen meinen Brüdern auf dem Foto. | zwischen den Brüdern stehen | to stand between one's brothers | links steht ein Bruder und rechts auch | đứng giữa hai anh em trai
+Die Lampe hängt über dem Esstisch. | über dem Esstisch hängen | to hang above the dining table | höher als der Esstisch hängen, ohne ihn zu berühren | treo phía trên bàn ăn
+Die Bank ist neben der Post. | neben der Post sein | to be next to the post office | direkt an der Seite von der Post sein | ở bên cạnh bưu điện
+Setz dich doch neben deine Schwester. | sich neben jemanden setzen | to sit down next to someone | den Platz direkt an jemandes Seite nehmen | ngồi xuống cạnh ai đó
+Ich war vor einem Jahr in Wien. | vor einem Jahr | a year ago | ein Jahr früher als heute | cách đây một năm
+Wir ziehen in einem Monat um. | in einem Monat | in a month | wenn ein Monat vergangen ist | một tháng nữa
+Was machst du an dem Wochenende? | an dem Wochenende | at the weekend | am Samstag und Sonntag | vào cuối tuần
+Er wäscht sich vor dem Essen die Hände. | vor dem Essen | before the meal | bevor man isst | trước bữa ăn
+Wir gehen heute Abend in das Theater. | in das Theater gehen | to go to the theatre | ein Theaterstück ansehen | đi xem kịch ở nhà hát
+Stell die Mülltonne bitte hinter das Haus. | etwas hinter das Haus stellen | to put something behind the house | etwas auf die Rückseite vom Haus bringen | đặt cái gì ra sau nhà
+Mein Handy ist hinter das Sofa gefallen. | hinter das Sofa fallen | to fall behind the sofa | hinunterfallen und dann auf der Rückseite vom Sofa liegen | rơi ra sau ghế sofa
+Der Bus hält direkt vor der Schule. | vor der Schule halten | to stop in front of the school | direkt beim Schuleingang stehen bleiben | dừng trước trường học
 
 ## case_dative B1
-Er besucht außer dem Deutschkurs noch einen Kochkurs. | außer dem Deutschkurs | besides the German class | der Deutschkurs und noch etwas dazu
-Alle waren pünktlich da, außer meinem Kollegen. | alle außer jemandem | everyone except someone | alle, nur eine Person nicht
-Sie hat außer einem Apfel auch zwei Birnen gegessen. | außer einem Apfel | besides an apple | einen Apfel und noch mehr
-Wir haben seit dem Umzug kaum noch Kontakt zu unseren alten Nachbarn. | seit dem Umzug | since the move | der Umzug war der Anfang, und es ist noch so
-Meine Schwester lebt seit ihrer Scheidung allein in einer kleinen Wohnung. | seit der Scheidung | since the divorce | die Scheidung war der Anfang, und es ist noch so
-Er ist direkt nach dem Abitur für ein Jahr nach Australien gegangen. | direkt nach dem Abitur | straight after finishing school | gleich nach der Abschlussprüfung am Gymnasium
-Die Firma sucht ab dem Herbst neue Auszubildende. | ab dem Herbst | from autumn on | im Herbst geht es los
-Das neue Kino liegt genau gegenüber dem Einkaufszentrum. | gegenüber dem Einkaufszentrum liegen | to be opposite the shopping centre | auf der anderen Seite, mit Blick auf das Einkaufszentrum
-Ich habe die Information von einer Mitarbeiterin der Stadt bekommen. | eine Information von jemandem bekommen | to get information from someone | jemand hat es einem gesagt
-Sie hat drei Jahre bei einem Verlag in München gearbeitet. | bei einem Verlag arbeiten | to work for a publishing company | ein Verlag ist der Arbeitgeber
-Der Schmuck stammt aus dem Besitz meiner Urgroßmutter. | aus jemandes Besitz stammen | to have belonged to someone | früher hat es dieser Person gehört
-Kommen Sie bitte mit Ihren Unterlagen zu dem Gespräch. | zu einem Gespräch kommen | to come to a meeting | bei einem vereinbarten Gespräch erscheinen
-Er hat die Tür mit einem Draht geöffnet, weil er den Schlüssel verloren hatte. | etwas mit einem Draht öffnen | to open something with a piece of wire | einen Draht als Werkzeug benutzen
-Wir wurden von unseren Freunden am Flughafen abgeholt. | von jemandem abgeholt werden | to be picked up by someone | jemand kommt und nimmt einen mit
-Sie hat sich bei dem Sport am Knie verletzt. | sich bei dem Sport verletzen | to get injured while doing sport | die Verletzung passiert, während man Sport macht
-Das Paket lag seit einer Woche bei den Nachbarn. | seit einer Woche bei jemandem liegen | to have been at someone's place for a week | vor einer Woche kam es dorthin, und es ist noch dort
-Der Tisch wurde aus dem Holz alter Schiffe gebaut. | aus Holz gebaut werden | to be built out of wood | Holz ist das Material
-Ich bin mit der Entscheidung meiner Eltern einverstanden. | mit etwas einverstanden sein | to agree with something | etwas in Ordnung finden, Ja dazu sagen
-Biegen Sie bitte nach der Brücke links ab. | nach der Brücke abbiegen | to turn off after the bridge | erst über die Brücke und dann in eine andere Straße
-Meine Großmutter war bei der Geburt ihrer Enkelin dabei. | bei der Geburt dabei sein | to be present at the birth | im selben Raum sein, wenn das Kind geboren wird
+Er besucht außer dem Deutschkurs noch einen Kochkurs. | außer dem Deutschkurs | besides the German class | der Deutschkurs und noch etwas dazu | ngoài khóa học tiếng Đức ra
+Alle waren pünktlich da, außer meinem Kollegen. | alle außer jemandem | everyone except someone | alle, nur eine Person nicht | tất cả trừ một người
+Sie hat außer einem Apfel auch zwei Birnen gegessen. | außer einem Apfel | besides an apple | einen Apfel und noch mehr | ngoài một quả táo ra
+Wir haben seit dem Umzug kaum noch Kontakt zu unseren alten Nachbarn. | seit dem Umzug | since the move | der Umzug war der Anfang, und es ist noch so | kể từ khi chuyển nhà
+Meine Schwester lebt seit ihrer Scheidung allein in einer kleinen Wohnung. | seit der Scheidung | since the divorce | die Scheidung war der Anfang, und es ist noch so | kể từ khi ly hôn
+Er ist direkt nach dem Abitur für ein Jahr nach Australien gegangen. | direkt nach dem Abitur | straight after finishing school | gleich nach der Abschlussprüfung am Gymnasium | ngay sau khi tốt nghiệp trung học (Abitur)
+Die Firma sucht ab dem Herbst neue Auszubildende. | ab dem Herbst | from autumn on | im Herbst geht es los | kể từ mùa thu
+Das neue Kino liegt genau gegenüber dem Einkaufszentrum. | gegenüber dem Einkaufszentrum liegen | to be opposite the shopping centre | auf der anderen Seite, mit Blick auf das Einkaufszentrum | nằm đối diện trung tâm mua sắm
+Ich habe die Information von einer Mitarbeiterin der Stadt bekommen. | eine Information von jemandem bekommen | to get information from someone | jemand hat es einem gesagt | nhận được thông tin từ ai đó
+Sie hat drei Jahre bei einem Verlag in München gearbeitet. | bei einem Verlag arbeiten | to work for a publishing company | ein Verlag ist der Arbeitgeber | làm việc cho một nhà xuất bản
+Der Schmuck stammt aus dem Besitz meiner Urgroßmutter. | aus jemandes Besitz stammen | to have belonged to someone | früher hat es dieser Person gehört | vốn thuộc sở hữu của ai đó
+Kommen Sie bitte mit Ihren Unterlagen zu dem Gespräch. | zu einem Gespräch kommen | to come to a meeting | bei einem vereinbarten Gespräch erscheinen | đến dự một buổi trao đổi
+Er hat die Tür mit einem Draht geöffnet, weil er den Schlüssel verloren hatte. | etwas mit einem Draht öffnen | to open something with a piece of wire | einen Draht als Werkzeug benutzen | mở cái gì bằng một sợi dây thép
+Wir wurden von unseren Freunden am Flughafen abgeholt. | von jemandem abgeholt werden | to be picked up by someone | jemand kommt und nimmt einen mit | được ai đó đón
+Sie hat sich bei dem Sport am Knie verletzt. | sich bei dem Sport verletzen | to get injured while doing sport | die Verletzung passiert, während man Sport macht | bị thương khi chơi thể thao
+Das Paket lag seit einer Woche bei den Nachbarn. | seit einer Woche bei jemandem liegen | to have been at someone's place for a week | vor einer Woche kam es dorthin, und es ist noch dort | đã nằm ở chỗ ai đó một tuần nay
+Der Tisch wurde aus dem Holz alter Schiffe gebaut. | aus Holz gebaut werden | to be built out of wood | Holz ist das Material | được làm từ gỗ
+Ich bin mit der Entscheidung meiner Eltern einverstanden. | mit etwas einverstanden sein | to agree with something | etwas in Ordnung finden, Ja dazu sagen | đồng ý với điều gì
+Biegen Sie bitte nach der Brücke links ab. | nach der Brücke abbiegen | to turn off after the bridge | erst über die Brücke und dann in eine andere Straße | rẽ sau khi qua cầu
+Meine Großmutter war bei der Geburt ihrer Enkelin dabei. | bei der Geburt dabei sein | to be present at the birth | im selben Raum sein, wenn das Kind geboren wird | có mặt lúc em bé chào đời
 
 ## case_accusative B1
-Der Arzt hat ihr ein Mittel gegen die Allergie verschrieben. | ein Mittel gegen die Allergie | a remedy for the allergy | ein Medikament, das die Allergie besser macht
-Ich könnte mir ein Leben ohne meine Freunde nicht vorstellen. | ein Leben ohne jemanden | a life without someone | ein Leben, in dem jemand fehlt
-Sie hat den Job durch eine Freundin bekommen. | einen Job durch jemanden bekommen | to get a job through someone | jemand hat geholfen, den Job zu finden
-Er hat sich für seine Verspätung entschuldigt. | sich für etwas entschuldigen | to apologise for something | wegen etwas „Es tut mir leid“ sagen
-Wir sind stundenlang durch die Altstadt gelaufen und haben kein Café gefunden. | durch die Altstadt laufen | to walk around the old town | dort durch viele Straßen gehen
-Das Paar hat gegen den Willen der Eltern geheiratet. | gegen jemandes Willen | against someone's wishes | obwohl jemand es nicht möchte
-Es gibt rund um den See einen schönen Wanderweg. | rund um den See | all the way around the lake | auf allen Seiten vom See
-Diese Wohnung ist ideal für eine Familie mit kleinen Kindern. | ideal für jemanden sein | to be ideal for someone | genau zu jemandem passen
-Ich schaffe die Prüfung nicht ohne deine Hilfe. | etwas nicht ohne Hilfe schaffen | to not manage something without help | Hilfe brauchen, damit es klappt
-Die Firma hat durch den Umzug viele Kunden verloren. | durch den Umzug Kunden verlieren | to lose customers because of the move | der Umzug ist der Grund dafür
-Er ist mit dem Kopf gegen die Tür gestoßen. | mit dem Kopf gegen die Tür stoßen | to bang one's head against the door | den Kopf aus Versehen an der Tür anschlagen
-Der Kellner hat sich um einen Euro verrechnet. | sich um einen Euro verrechnen | to be out by one euro | das Ergebnis ist einen Euro zu hoch oder zu niedrig
-Sie hat das Formular für ihren Vater ausgefüllt, weil er wenig Deutsch spricht. | etwas für jemanden ausfüllen | to fill something in for someone | jemandem helfen und an seiner Stelle schreiben
-Ich bin zum ersten Mal ohne meine Eltern in den Urlaub gefahren. | ohne die Eltern in den Urlaub fahren | to go on holiday without one's parents | allein oder mit anderen Leuten Urlaub machen
-Das Wasser ist durch die Decke ins Wohnzimmer getropft. | durch die Decke tropfen | to drip through the ceiling | von oben durch die Zimmerdecke kommen
-Wir haben das alte Sofa gegen einen Sessel getauscht. | etwas gegen etwas tauschen | to swap something for something | etwas geben und dafür etwas anderes bekommen
-Die Kinder haben sich um das Feuer gesetzt und Lieder gesungen. | sich um das Feuer setzen | to sit down around the fire | sich im Kreis hinsetzen, das Feuer ist in der Mitte
-Ich habe mir für das Vorstellungsgespräch eine neue Jacke gekauft. | etwas für das Vorstellungsgespräch kaufen | to buy something for the job interview | es dort tragen oder benutzen wollen
-Er hat den Schrank ohne eine Anleitung aufgebaut. | etwas ohne Anleitung aufbauen | to put something together without instructions | beim Aufbauen in keiner Anleitung nachlesen
-Das Konzert wurde durch den Regen unterbrochen. | durch den Regen unterbrochen werden | to be interrupted by the rain | wegen des Regens eine Pause machen müssen
+Der Arzt hat ihr ein Mittel gegen die Allergie verschrieben. | ein Mittel gegen die Allergie | a remedy for the allergy | ein Medikament, das die Allergie besser macht | một loại thuốc trị dị ứng
+Ich könnte mir ein Leben ohne meine Freunde nicht vorstellen. | ein Leben ohne jemanden | a life without someone | ein Leben, in dem jemand fehlt | một cuộc sống không có ai đó
+Sie hat den Job durch eine Freundin bekommen. | einen Job durch jemanden bekommen | to get a job through someone | jemand hat geholfen, den Job zu finden | có được việc làm nhờ ai đó
+Er hat sich für seine Verspätung entschuldigt. | sich für etwas entschuldigen | to apologise for something | wegen etwas „Es tut mir leid“ sagen | xin lỗi vì điều gì
+Wir sind stundenlang durch die Altstadt gelaufen und haben kein Café gefunden. | durch die Altstadt laufen | to walk around the old town | dort durch viele Straßen gehen | đi khắp khu phố cổ
+Das Paar hat gegen den Willen der Eltern geheiratet. | gegen jemandes Willen | against someone's wishes | obwohl jemand es nicht möchte | trái với ý muốn của ai đó
+Es gibt rund um den See einen schönen Wanderweg. | rund um den See | all the way around the lake | auf allen Seiten vom See | khắp xung quanh hồ
+Diese Wohnung ist ideal für eine Familie mit kleinen Kindern. | ideal für jemanden sein | to be ideal for someone | genau zu jemandem passen | lý tưởng cho ai đó
+Ich schaffe die Prüfung nicht ohne deine Hilfe. | etwas nicht ohne Hilfe schaffen | to not manage something without help | Hilfe brauchen, damit es klappt | không làm được việc gì nếu không có người giúp
+Die Firma hat durch den Umzug viele Kunden verloren. | durch den Umzug Kunden verlieren | to lose customers because of the move | der Umzug ist der Grund dafür | mất khách hàng vì chuyển địa điểm
+Er ist mit dem Kopf gegen die Tür gestoßen. | mit dem Kopf gegen die Tür stoßen | to bang one's head against the door | den Kopf aus Versehen an der Tür anschlagen | va đầu vào cửa
+Der Kellner hat sich um einen Euro verrechnet. | sich um einen Euro verrechnen | to be out by one euro | das Ergebnis ist einen Euro zu hoch oder zu niedrig | tính nhầm một euro
+Sie hat das Formular für ihren Vater ausgefüllt, weil er wenig Deutsch spricht. | etwas für jemanden ausfüllen | to fill something in for someone | jemandem helfen und an seiner Stelle schreiben | điền cái gì giúp ai đó
+Ich bin zum ersten Mal ohne meine Eltern in den Urlaub gefahren. | ohne die Eltern in den Urlaub fahren | to go on holiday without one's parents | allein oder mit anderen Leuten Urlaub machen | đi nghỉ mà không có bố mẹ
+Das Wasser ist durch die Decke ins Wohnzimmer getropft. | durch die Decke tropfen | to drip through the ceiling | von oben durch die Zimmerdecke kommen | nhỏ giọt qua trần nhà
+Wir haben das alte Sofa gegen einen Sessel getauscht. | etwas gegen etwas tauschen | to swap something for something | etwas geben und dafür etwas anderes bekommen | đổi cái gì lấy cái khác
+Die Kinder haben sich um das Feuer gesetzt und Lieder gesungen. | sich um das Feuer setzen | to sit down around the fire | sich im Kreis hinsetzen, das Feuer ist in der Mitte | ngồi xuống quanh đống lửa
+Ich habe mir für das Vorstellungsgespräch eine neue Jacke gekauft. | etwas für das Vorstellungsgespräch kaufen | to buy something for the job interview | es dort tragen oder benutzen wollen | mua cái gì cho buổi phỏng vấn xin việc
+Er hat den Schrank ohne eine Anleitung aufgebaut. | etwas ohne Anleitung aufbauen | to put something together without instructions | beim Aufbauen in keiner Anleitung nachlesen | lắp ráp cái gì mà không có hướng dẫn
+Das Konzert wurde durch den Regen unterbrochen. | durch den Regen unterbrochen werden | to be interrupted by the rain | wegen des Regens eine Pause machen müssen | bị gián đoạn vì mưa
 
 ## case_two_way B1
-Ich habe den Brief gestern in den Briefkasten geworfen. | etwas in den Briefkasten werfen | to put something in the postbox | einen Brief abschicken
-Die Unterlagen liegen in der Schublade neben den Stiften. | in der Schublade liegen | to be in the drawer | die Schublade ist der Platz, wo etwas ist
-Sie hat den Spiegel über das Waschbecken gehängt. | etwas über das Waschbecken hängen | to hang something above the washbasin | der neue Platz ist höher als das Waschbecken
-Das Dorf liegt an einem Fluss in der Nähe von Passau. | an einem Fluss liegen | to be on a river | direkt am Ufer sein
-Er hat sich im Bus neben eine Dame mit Hund gesetzt. | sich im Bus neben jemanden setzen | to sit down next to someone on the bus | den Platz direkt an jemandes Seite nehmen
-Die Kinder haben sich hinter dem Vorhang versteckt. | sich hinter dem Vorhang verstecken | to hide behind the curtain | der Vorhang ist davor, damit einen niemand sieht
-Wir haben den Teppich unter den Tisch gelegt. | etwas unter den Tisch legen | to put something under the table | danach liegt es unter dem Tisch
-Bitte stellen Sie das Auto nicht vor die Einfahrt! | etwas vor die Einfahrt stellen | to park something in front of the driveway | dort parken, wo andere hinein- und hinausfahren
-Wir müssen vor der Abfahrt noch tanken. | vor der Abfahrt | before setting off | bevor man losfährt
-Er hat in der Nacht schlecht geschlafen. | in der Nacht | at night, during the night | zwischen Abend und Morgen
-Die Wohnung liegt genau über einer Bäckerei. | über einer Bäckerei liegen | to be above a bakery | im Stockwerk über der Bäckerei sein
-Der Bauernhof liegt zwischen den Feldern am Rand des Dorfes. | zwischen den Feldern liegen | to lie between the fields | auf beiden Seiten sind Felder
-Ich habe meine Brille zwischen die Bücher gelegt. | etwas zwischen die Bücher legen | to put something between the books | danach sind auf beiden Seiten Bücher
-Wir sind mit der Seilbahn auf den Berg gefahren. | auf den Berg fahren | to go up the mountain | nach oben bis zum Gipfel fahren
-Viele Familien fahren im August an die Küste. | an die Küste fahren | to go to the coast | dorthin fahren, wo das Land ans Meer kommt
-Sie arbeitet seit Kurzem an einer Universität in Graz. | an einer Universität arbeiten | to work at a university | eine Universität ist der Arbeitsplatz
-Das Fest findet auf dem Marktplatz statt. | auf dem Marktplatz stattfinden | to take place in the market square | der Marktplatz ist der Ort der Veranstaltung
-Der Kellner hat den Kaffee über meine Hose geschüttet. | etwas über die Hose schütten | to spill something over someone's trousers | die Hose wird dabei nass
-Die Prüfung ist schon in einer Woche. | in einer Woche sein | to be in a week's time | heute in sieben Tagen sein
-Ich habe den Schlüssel unter der Matte gefunden. | etwas unter der Matte finden | to find something under the mat | die Matte lag darauf
+Ich habe den Brief gestern in den Briefkasten geworfen. | etwas in den Briefkasten werfen | to put something in the postbox | einen Brief abschicken | bỏ cái gì vào thùng thư
+Die Unterlagen liegen in der Schublade neben den Stiften. | in der Schublade liegen | to be in the drawer | die Schublade ist der Platz, wo etwas ist | nằm trong ngăn kéo
+Sie hat den Spiegel über das Waschbecken gehängt. | etwas über das Waschbecken hängen | to hang something above the washbasin | der neue Platz ist höher als das Waschbecken | treo cái gì phía trên bồn rửa mặt
+Das Dorf liegt an einem Fluss in der Nähe von Passau. | an einem Fluss liegen | to be on a river | direkt am Ufer sein | nằm bên một con sông
+Er hat sich im Bus neben eine Dame mit Hund gesetzt. | sich im Bus neben jemanden setzen | to sit down next to someone on the bus | den Platz direkt an jemandes Seite nehmen | ngồi xuống cạnh ai đó trên xe buýt
+Die Kinder haben sich hinter dem Vorhang versteckt. | sich hinter dem Vorhang verstecken | to hide behind the curtain | der Vorhang ist davor, damit einen niemand sieht | trốn sau rèm cửa
+Wir haben den Teppich unter den Tisch gelegt. | etwas unter den Tisch legen | to put something under the table | danach liegt es unter dem Tisch | đặt cái gì xuống dưới bàn
+Bitte stellen Sie das Auto nicht vor die Einfahrt! | etwas vor die Einfahrt stellen | to park something in front of the driveway | dort parken, wo andere hinein- und hinausfahren | đỗ xe chắn trước lối ra vào
+Wir müssen vor der Abfahrt noch tanken. | vor der Abfahrt | before setting off | bevor man losfährt | trước khi khởi hành
+Er hat in der Nacht schlecht geschlafen. | in der Nacht | at night, during the night | zwischen Abend und Morgen | vào ban đêm, trong đêm
+Die Wohnung liegt genau über einer Bäckerei. | über einer Bäckerei liegen | to be above a bakery | im Stockwerk über der Bäckerei sein | nằm ngay phía trên một tiệm bánh
+Der Bauernhof liegt zwischen den Feldern am Rand des Dorfes. | zwischen den Feldern liegen | to lie between the fields | auf beiden Seiten sind Felder | nằm giữa những cánh đồng
+Ich habe meine Brille zwischen die Bücher gelegt. | etwas zwischen die Bücher legen | to put something between the books | danach sind auf beiden Seiten Bücher | đặt cái gì vào giữa những cuốn sách
+Wir sind mit der Seilbahn auf den Berg gefahren. | auf den Berg fahren | to go up the mountain | nach oben bis zum Gipfel fahren | đi lên núi
+Viele Familien fahren im August an die Küste. | an die Küste fahren | to go to the coast | dorthin fahren, wo das Land ans Meer kommt | đi đến vùng bờ biển
+Sie arbeitet seit Kurzem an einer Universität in Graz. | an einer Universität arbeiten | to work at a university | eine Universität ist der Arbeitsplatz | làm việc ở một trường đại học
+Das Fest findet auf dem Marktplatz statt. | auf dem Marktplatz stattfinden | to take place in the market square | der Marktplatz ist der Ort der Veranstaltung | diễn ra ở quảng trường chợ
+Der Kellner hat den Kaffee über meine Hose geschüttet. | etwas über die Hose schütten | to spill something over someone's trousers | die Hose wird dabei nass | làm đổ cái gì lên quần ai đó
+Die Prüfung ist schon in einer Woche. | in einer Woche sein | to be in a week's time | heute in sieben Tagen sein | còn một tuần nữa là đến
+Ich habe den Schlüssel unter der Matte gefunden. | etwas unter der Matte finden | to find something under the mat | die Matte lag darauf | tìm thấy cái gì dưới tấm thảm chùi chân
 
 ## case_genitive B1
-Ich kann heute wegen der Grippe nicht arbeiten. | wegen der Grippe | because of the flu | die Grippe ist der Grund
-Der Flug fällt wegen eines Streiks aus. | wegen eines Streiks ausfallen | to be cancelled because of a strike | nicht stattfinden, weil Leute streiken
-Wir sind trotz des Regens spazieren gegangen. | trotz des Regens | despite the rain | obwohl es regnet
-Bitte schalten Sie während des Unterrichts Ihr Handy aus. | während des Unterrichts | during the lesson | in der Zeit, in der Unterricht ist
-Sie hat statt des Autos das Fahrrad genommen. | statt des Autos das Fahrrad nehmen | to take the bike instead of the car | nicht mit dem Auto fahren, sondern mit dem Rad
-Niemand darf während der Prüfung sprechen. | während der Prüfung | during the exam | solange die Prüfung dauert
-Er ist trotz seiner Erkältung zur Arbeit gegangen. | trotz einer Erkältung | despite a cold | obwohl man erkältet ist
-Die Straße ist wegen einer Baustelle gesperrt. | wegen einer Baustelle gesperrt sein | to be closed because of roadworks | niemand darf durchfahren, weil dort gebaut wird
-Ich habe während meines Studiums in einem Café gejobbt. | während des Studiums | while studying at university | in der Zeit, in der man studiert
-Das Spiel findet trotz des Wetters statt. | trotz des Wetters stattfinden | to go ahead despite the weather | nicht ausfallen, obwohl das Wetter schlecht ist
-Wir nehmen statt des Aufzugs die Treppe. | statt des Aufzugs die Treppe nehmen | to take the stairs instead of the lift | zu Fuß gehen und nicht den Aufzug benutzen
-Sie blieb wegen ihrer Kinder zu Hause. | wegen der Kinder zu Hause bleiben | to stay at home because of the children | die Kinder sind der Grund dafür
-Viele Geschäfte haben während der Feiertage geschlossen. | während der Feiertage | over the public holidays | an den Tagen, an denen die meisten frei haben
-Der Zug kam wegen eines Unfalls zu spät. | wegen eines Unfalls | because of an accident | ein Unfall ist der Grund
-Er trinkt morgens statt eines Kaffees lieber einen Tee. | statt eines Kaffees | instead of a coffee | keinen Kaffee, sondern etwas anderes
-Das Paar kaufte das Haus trotz des Preises. | trotz des Preises | despite the price | obwohl es teuer ist
-Ich habe während der Fahrt geschlafen. | während der Fahrt | during the journey | solange man unterwegs ist
-Sie ruft wegen der Rechnung noch einmal an. | wegen der Rechnung anrufen | to call about the bill | die Rechnung ist der Grund für den Anruf
-Wir haben trotz des Lärms gut geschlafen. | trotz des Lärms | despite the noise | obwohl es laut ist
-Nimm doch statt des Zuckers etwas Honig. | statt des Zuckers | instead of the sugar | keinen Zucker, sondern etwas anderes
+Ich kann heute wegen der Grippe nicht arbeiten. | wegen der Grippe | because of the flu | die Grippe ist der Grund | vì bệnh cúm
+Der Flug fällt wegen eines Streiks aus. | wegen eines Streiks ausfallen | to be cancelled because of a strike | nicht stattfinden, weil Leute streiken | bị hủy vì đình công
+Wir sind trotz des Regens spazieren gegangen. | trotz des Regens | despite the rain | obwohl es regnet | bất chấp trời mưa
+Bitte schalten Sie während des Unterrichts Ihr Handy aus. | während des Unterrichts | during the lesson | in der Zeit, in der Unterricht ist | trong giờ học
+Sie hat statt des Autos das Fahrrad genommen. | statt des Autos das Fahrrad nehmen | to take the bike instead of the car | nicht mit dem Auto fahren, sondern mit dem Rad | đi xe đạp thay vì ô tô
+Niemand darf während der Prüfung sprechen. | während der Prüfung | during the exam | solange die Prüfung dauert | trong lúc thi
+Er ist trotz seiner Erkältung zur Arbeit gegangen. | trotz einer Erkältung | despite a cold | obwohl man erkältet ist | dù đang bị cảm
+Die Straße ist wegen einer Baustelle gesperrt. | wegen einer Baustelle gesperrt sein | to be closed because of roadworks | niemand darf durchfahren, weil dort gebaut wird | bị chặn vì công trình đang thi công
+Ich habe während meines Studiums in einem Café gejobbt. | während des Studiums | while studying at university | in der Zeit, in der man studiert | trong thời gian học đại học
+Das Spiel findet trotz des Wetters statt. | trotz des Wetters stattfinden | to go ahead despite the weather | nicht ausfallen, obwohl das Wetter schlecht ist | vẫn diễn ra bất chấp thời tiết
+Wir nehmen statt des Aufzugs die Treppe. | statt des Aufzugs die Treppe nehmen | to take the stairs instead of the lift | zu Fuß gehen und nicht den Aufzug benutzen | đi thang bộ thay vì thang máy
+Sie blieb wegen ihrer Kinder zu Hause. | wegen der Kinder zu Hause bleiben | to stay at home because of the children | die Kinder sind der Grund dafür | ở nhà vì con cái
+Viele Geschäfte haben während der Feiertage geschlossen. | während der Feiertage | over the public holidays | an den Tagen, an denen die meisten frei haben | trong những ngày lễ
+Der Zug kam wegen eines Unfalls zu spät. | wegen eines Unfalls | because of an accident | ein Unfall ist der Grund | vì một vụ tai nạn
+Er trinkt morgens statt eines Kaffees lieber einen Tee. | statt eines Kaffees | instead of a coffee | keinen Kaffee, sondern etwas anderes | thay vì cà phê
+Das Paar kaufte das Haus trotz des Preises. | trotz des Preises | despite the price | obwohl es teuer ist | bất chấp giá cao
+Ich habe während der Fahrt geschlafen. | während der Fahrt | during the journey | solange man unterwegs ist | trong suốt chuyến đi
+Sie ruft wegen der Rechnung noch einmal an. | wegen der Rechnung anrufen | to call about the bill | die Rechnung ist der Grund für den Anruf | gọi điện vì chuyện hóa đơn
+Wir haben trotz des Lärms gut geschlafen. | trotz des Lärms | despite the noise | obwohl es laut ist | bất chấp tiếng ồn
+Nimm doch statt des Zuckers etwas Honig. | statt des Zuckers | instead of the sugar | keinen Zucker, sondern etwas anderes | thay vì đường
 
 ## case_dative B2
-Die Zahl der Radfahrer ist laut einer Studie deutlich gestiegen. | laut einer Studie | according to a study | so steht es in einer Studie
-Der Zug soll laut dem Fahrplan um zehn Uhr abfahren. | laut dem Fahrplan | according to the timetable | so steht es im Fahrplan
-Es wird laut dem Wetterbericht am Abend schneien. | laut dem Wetterbericht | according to the weather forecast | so sagt es der Wetterbericht
-Die Firma zahlt außer dem Gehalt auch einen Bonus. | außer dem Gehalt | in addition to the salary | das Gehalt und noch etwas dazu
-Er hat außer seiner Muttersprache noch vier weitere Sprachen gelernt. | außer der Muttersprache | besides one's native language | die Muttersprache und noch andere Sprachen
-Sie verhält sich gegenüber ihren Kollegen immer sehr höflich. | sich gegenüber jemandem höflich verhalten | to behave politely towards someone | jemanden freundlich und mit Respekt behandeln
-Die Firma ist gegenüber der Konkurrenz deutlich im Vorteil. | gegenüber jemandem im Vorteil sein | to have an advantage over someone | in einer besseren Lage sein als jemand
-Das Unternehmen hat seit der Gründung mehr als tausend Mitarbeiter eingestellt. | seit der Gründung | since it was founded | von der Entstehung der Firma bis heute
-Die neue Regelung gilt ab dem Zeitpunkt der Veröffentlichung. | ab einem Zeitpunkt gelten | to apply from a certain time on | von diesem Moment an gültig sein
-Der Roman wurde aus dem Französischen übersetzt. | aus dem Französischen übersetzen | to translate from French | einen französischen Text in eine andere Sprache übertragen
-Das Projekt wurde von der Stiftung finanziell unterstützt. | von jemandem unterstützt werden | to be supported by someone | jemand hilft, zum Beispiel mit Geld
-Er hat den Vertrag erst nach einer Beratung mit seinem Anwalt unterschrieben. | nach einer Beratung | after a consultation | wenn man sich vorher Rat geholt hat
-Wir stehen mit dem Hersteller in regelmäßigem Kontakt. | mit jemandem in Kontakt stehen | to be in contact with someone | immer wieder miteinander sprechen oder sich schreiben
-Die Künstlerin hat bei einem Wettbewerb den ersten Preis gewonnen. | bei einem Wettbewerb gewinnen | to win at a competition | in einem Wettbewerb besser sein als die anderen
-Sie ist zu der Überzeugung gelangt, dass sie kündigen muss. | zu der Überzeugung gelangen | to become convinced | nach und nach ganz sicher werden, dass etwas so ist
-Die Daten stammen aus einer Umfrage unter Studierenden. | aus etwas stammen | to come from something | dort seinen Ursprung haben
-Das Museum ist seit der Renovierung wieder für Besucher geöffnet. | seit der Renovierung | since the renovation | seit das Gebäude erneuert wurde
-Die Ware wird ab einem Bestellwert von fünfzig Euro kostenlos geliefert. | ab einem Bestellwert von … | for orders of … or more | wenn die Bestellung mindestens so viel kostet
-Er reagierte mit einem Lächeln auf die unfreundliche Bemerkung. | mit einem Lächeln reagieren | to respond with a smile | als Antwort lächeln
-Das Gebäude wurde nach den Plänen einer jungen Architektin errichtet. | etwas nach jemandes Plänen errichten | to build something to someone's plans | so bauen, wie jemand es gezeichnet und geplant hat
+Die Zahl der Radfahrer ist laut einer Studie deutlich gestiegen. | laut einer Studie | according to a study | so steht es in einer Studie | theo một nghiên cứu
+Der Zug soll laut dem Fahrplan um zehn Uhr abfahren. | laut dem Fahrplan | according to the timetable | so steht es im Fahrplan | theo lịch trình tàu xe
+Es wird laut dem Wetterbericht am Abend schneien. | laut dem Wetterbericht | according to the weather forecast | so sagt es der Wetterbericht | theo dự báo thời tiết
+Die Firma zahlt außer dem Gehalt auch einen Bonus. | außer dem Gehalt | in addition to the salary | das Gehalt und noch etwas dazu | ngoài tiền lương ra
+Er hat außer seiner Muttersprache noch vier weitere Sprachen gelernt. | außer der Muttersprache | besides one's native language | die Muttersprache und noch andere Sprachen | ngoài tiếng mẹ đẻ ra
+Sie verhält sich gegenüber ihren Kollegen immer sehr höflich. | sich gegenüber jemandem höflich verhalten | to behave politely towards someone | jemanden freundlich und mit Respekt behandeln | cư xử lịch sự với ai đó
+Die Firma ist gegenüber der Konkurrenz deutlich im Vorteil. | gegenüber jemandem im Vorteil sein | to have an advantage over someone | in einer besseren Lage sein als jemand | có lợi thế so với ai đó
+Das Unternehmen hat seit der Gründung mehr als tausend Mitarbeiter eingestellt. | seit der Gründung | since it was founded | von der Entstehung der Firma bis heute | kể từ khi thành lập
+Die neue Regelung gilt ab dem Zeitpunkt der Veröffentlichung. | ab einem Zeitpunkt gelten | to apply from a certain time on | von diesem Moment an gültig sein | có hiệu lực từ một thời điểm
+Der Roman wurde aus dem Französischen übersetzt. | aus dem Französischen übersetzen | to translate from French | einen französischen Text in eine andere Sprache übertragen | dịch từ tiếng Pháp
+Das Projekt wurde von der Stiftung finanziell unterstützt. | von jemandem unterstützt werden | to be supported by someone | jemand hilft, zum Beispiel mit Geld | được ai đó hỗ trợ
+Er hat den Vertrag erst nach einer Beratung mit seinem Anwalt unterschrieben. | nach einer Beratung | after a consultation | wenn man sich vorher Rat geholt hat | sau một buổi tư vấn
+Wir stehen mit dem Hersteller in regelmäßigem Kontakt. | mit jemandem in Kontakt stehen | to be in contact with someone | immer wieder miteinander sprechen oder sich schreiben | giữ liên lạc với ai đó
+Die Künstlerin hat bei einem Wettbewerb den ersten Preis gewonnen. | bei einem Wettbewerb gewinnen | to win at a competition | in einem Wettbewerb besser sein als die anderen | thắng giải ở một cuộc thi
+Sie ist zu der Überzeugung gelangt, dass sie kündigen muss. | zu der Überzeugung gelangen | to become convinced | nach und nach ganz sicher werden, dass etwas so ist | đi đến niềm tin chắc chắn
+Die Daten stammen aus einer Umfrage unter Studierenden. | aus etwas stammen | to come from something | dort seinen Ursprung haben | bắt nguồn từ cái gì
+Das Museum ist seit der Renovierung wieder für Besucher geöffnet. | seit der Renovierung | since the renovation | seit das Gebäude erneuert wurde | kể từ khi tu sửa
+Die Ware wird ab einem Bestellwert von fünfzig Euro kostenlos geliefert. | ab einem Bestellwert von … | for orders of … or more | wenn die Bestellung mindestens so viel kostet | cho đơn hàng từ … trở lên
+Er reagierte mit einem Lächeln auf die unfreundliche Bemerkung. | mit einem Lächeln reagieren | to respond with a smile | als Antwort lächeln | đáp lại bằng một nụ cười
+Das Gebäude wurde nach den Plänen einer jungen Architektin errichtet. | etwas nach jemandes Plänen errichten | to build something to someone's plans | so bauen, wie jemand es gezeichnet und geplant hat | xây cái gì theo bản thiết kế của ai đó
 
 ## case_accusative B2
-Die Anwohner protestieren gegen den Bau einer Autobahn. | gegen etwas protestieren | to protest against something | öffentlich zeigen, dass man etwas nicht will
-Die Firma konnte ihren Umsatz durch den Verkauf im Internet verdoppeln. | durch den Verkauf im Internet | by selling online | indem man im Internet verkauft
-Der Umsatz ist im letzten Jahr um ein Drittel gestiegen. | um ein Drittel steigen | to rise by a third | ein Drittel mehr werden als vorher
-Das Verfahren wurde ohne eine Begründung eingestellt. | ohne Begründung | without giving a reason | niemand sagt, warum
-Er hat gegen die Regeln der Hausordnung verstoßen. | gegen die Regeln verstoßen | to break the rules | etwas tun, das nicht erlaubt ist
-Die Ergebnisse sind für die Forschung von großer Bedeutung. | für etwas von Bedeutung sein | to be important for something | für etwas wichtig sein
-Das Medikament wurde durch einen Zufall entdeckt. | durch einen Zufall | by chance | ohne Plan, weil es sich so ergeben hat
-Sie hat sich durch ihre Erfahrung schnell in das Thema eingearbeitet. | durch die eigene Erfahrung | thanks to one's experience | weil man schon viel Erfahrung hat
-Wir tauschen die defekte Ware selbstverständlich gegen ein Neugerät um. | etwas gegen ein Neugerät umtauschen | to exchange something for a new device | das alte Gerät zurückgeben und ein neues bekommen
-Das Team kann die Frist ohne die Unterstützung der Kollegen nicht einhalten. | ohne jemandes Unterstützung | without someone's support | wenn jemand nicht hilft
-Die Versicherung zahlt nur für den Schaden am Fahrzeug. | für den Schaden zahlen | to pay for the damage | die Kosten des Schadens übernehmen
-Der Prozess dreht sich um eine Erbschaft in Millionenhöhe. | sich um etwas drehen | to be about something | etwas ist das Thema
-Der Vorschlag wurde gegen die Stimmen der Mieter angenommen. | gegen die Stimmen der Mieter | with the tenants voting against | obwohl die Mieter mit Nein gestimmt haben
-Das Licht fällt durch ein Fenster in der Decke. | durch ein Fenster fallen | to come in through a window | das Fenster lässt das Licht herein
-Er wurde für seine Verdienste um die Stadt geehrt. | jemanden für etwas ehren | to honour someone for something | jemandem öffentlich für seine Leistung danken
-Die Veranstaltung musste um einen Tag verschoben werden. | etwas um einen Tag verschieben | to postpone something by a day | etwas einen Tag später machen
-Die Stadt hat durch das Hochwasser große Schäden erlitten. | durch das Hochwasser Schäden erleiden | to suffer damage from the flood | das Hochwasser hat viel kaputt gemacht
-Man kann das Gerät auch ohne ein Passwort benutzen. | etwas ohne Passwort benutzen | to use something without a password | man muss kein Passwort eingeben
-Die Kritik richtet sich vor allem gegen die Leitung des Hauses. | sich gegen jemanden richten | to be directed at someone | jemand ist das Ziel, zum Beispiel einer Kritik
-Es gibt seit Wochen Streit um das Grundstück am See. | Streit um etwas | a dispute over something | mehrere wollen dasselbe und streiten deshalb
+Die Anwohner protestieren gegen den Bau einer Autobahn. | gegen etwas protestieren | to protest against something | öffentlich zeigen, dass man etwas nicht will | biểu tình phản đối điều gì
+Die Firma konnte ihren Umsatz durch den Verkauf im Internet verdoppeln. | durch den Verkauf im Internet | by selling online | indem man im Internet verkauft | nhờ bán hàng trên mạng
+Der Umsatz ist im letzten Jahr um ein Drittel gestiegen. | um ein Drittel steigen | to rise by a third | ein Drittel mehr werden als vorher | tăng thêm một phần ba
+Das Verfahren wurde ohne eine Begründung eingestellt. | ohne Begründung | without giving a reason | niemand sagt, warum | không nêu lý do
+Er hat gegen die Regeln der Hausordnung verstoßen. | gegen die Regeln verstoßen | to break the rules | etwas tun, das nicht erlaubt ist | vi phạm quy định
+Die Ergebnisse sind für die Forschung von großer Bedeutung. | für etwas von Bedeutung sein | to be important for something | für etwas wichtig sein | có ý nghĩa quan trọng đối với điều gì
+Das Medikament wurde durch einen Zufall entdeckt. | durch einen Zufall | by chance | ohne Plan, weil es sich so ergeben hat | nhờ một sự tình cờ
+Sie hat sich durch ihre Erfahrung schnell in das Thema eingearbeitet. | durch die eigene Erfahrung | thanks to one's experience | weil man schon viel Erfahrung hat | nhờ kinh nghiệm của bản thân
+Wir tauschen die defekte Ware selbstverständlich gegen ein Neugerät um. | etwas gegen ein Neugerät umtauschen | to exchange something for a new device | das alte Gerät zurückgeben und ein neues bekommen | đổi cái gì lấy máy mới
+Das Team kann die Frist ohne die Unterstützung der Kollegen nicht einhalten. | ohne jemandes Unterstützung | without someone's support | wenn jemand nicht hilft | nếu không có sự hỗ trợ của ai đó
+Die Versicherung zahlt nur für den Schaden am Fahrzeug. | für den Schaden zahlen | to pay for the damage | die Kosten des Schadens übernehmen | chi trả cho thiệt hại
+Der Prozess dreht sich um eine Erbschaft in Millionenhöhe. | sich um etwas drehen | to be about something | etwas ist das Thema | xoay quanh điều gì
+Der Vorschlag wurde gegen die Stimmen der Mieter angenommen. | gegen die Stimmen der Mieter | with the tenants voting against | obwohl die Mieter mit Nein gestimmt haben | dù những người thuê nhà bỏ phiếu chống
+Das Licht fällt durch ein Fenster in der Decke. | durch ein Fenster fallen | to come in through a window | das Fenster lässt das Licht herein | chiếu qua cửa sổ
+Er wurde für seine Verdienste um die Stadt geehrt. | jemanden für etwas ehren | to honour someone for something | jemandem öffentlich für seine Leistung danken | vinh danh ai đó vì điều gì
+Die Veranstaltung musste um einen Tag verschoben werden. | etwas um einen Tag verschieben | to postpone something by a day | etwas einen Tag später machen | dời cái gì lại một ngày
+Die Stadt hat durch das Hochwasser große Schäden erlitten. | durch das Hochwasser Schäden erleiden | to suffer damage from the flood | das Hochwasser hat viel kaputt gemacht | chịu thiệt hại vì lũ lụt
+Man kann das Gerät auch ohne ein Passwort benutzen. | etwas ohne Passwort benutzen | to use something without a password | man muss kein Passwort eingeben | dùng cái gì mà không cần mật khẩu
+Die Kritik richtet sich vor allem gegen die Leitung des Hauses. | sich gegen jemanden richten | to be directed at someone | jemand ist das Ziel, zum Beispiel einer Kritik | nhắm vào ai đó
+Es gibt seit Wochen Streit um das Grundstück am See. | Streit um etwas | a dispute over something | mehrere wollen dasselbe und streiten deshalb | tranh chấp về cái gì
 
 ## case_two_way B2
-Der Konzern hat seinen Hauptsitz in die Schweiz verlegt. | etwas in die Schweiz verlegen | to move something to Switzerland | den Standort wechseln und in die Schweiz gehen
-Die Kosten liegen deutlich über dem Durchschnitt. | über dem Durchschnitt liegen | to be above average | höher sein als der mittlere Wert
-Der Autor beschreibt das Leben in einem Dorf an der Nordsee. | das Leben in einem Dorf | life in a village | der Alltag an einem kleinen Ort auf dem Land
-Die Temperatur ist in der Nacht unter den Gefrierpunkt gefallen. | unter den Gefrierpunkt fallen | to fall below freezing | kälter als null Grad werden
-Der Fahrer hat das Taxi direkt vor den Eingang gestellt. | etwas vor den Eingang stellen | to park something in front of the entrance | direkt an die Tür fahren und dort stehen bleiben
-Der Gärtner hat die Werkzeuge hinter den Schuppen geräumt. | etwas hinter den Schuppen räumen | to clear something away behind the shed | aufräumen und etwas auf die Rückseite vom Schuppen bringen
-Die Zeugin saß im Gerichtssaal neben ihrem Anwalt. | neben jemandem sitzen | to sit next to someone | der Platz ist direkt an jemandes Seite
-Der Dirigent trat vor das Publikum und verbeugte sich. | vor das Publikum treten | to step out in front of the audience | sich den Zuschauern zeigen
-Der Tunnel zwischen den Inseln wurde erst vor wenigen Jahren eröffnet. | ein Tunnel zwischen den Inseln | a tunnel between the islands | der Tunnel verbindet die Inseln
-Das Schiff ist am Morgen in den Hafen gefahren. | in den Hafen fahren | to sail into the harbour | vom Meer aus im Hafen ankommen
-Der Wissenschaftler hat mehrere Jahre an einem Institut in Zürich geforscht. | an einem Institut forschen | to do research at an institute | als Wissenschaftler dort arbeiten
-Die Skulptur wurde auf den Platz vor dem Rathaus gestellt. | etwas auf den Platz stellen | to put something in the square | der neue Standort ist der Platz
-Die Kletterer übernachteten in einer Hütte auf dem Gipfel. | in einer Hütte übernachten | to spend the night in a hut | dort die Nacht verbringen
-Wir sollten das Thema vor der Sitzung noch einmal besprechen. | vor der Sitzung | before the meeting | bevor die Sitzung anfängt
-Die Ausstellung wird in einem Jahr auch in Dresden gezeigt. | in einem Jahr | in a year | wenn ein Jahr vergangen ist
-Er lehnte die Leiter vorsichtig an den Apfelbaum. | etwas an den Baum lehnen | to lean something against the tree | etwas schräg an den Baum stellen
-Das Archiv befindet sich unter dem Museum. | sich unter dem Museum befinden | to be located beneath the museum | in den Räumen unter dem Museum sein
-Die Wanderer stiegen langsam über den Zaun. | über den Zaun steigen | to climb over the fence | auf die andere Seite vom Zaun klettern
-Die Band trat auf einer Bühne mitten im Wald auf. | auf einer Bühne auftreten | to perform on a stage | dort vor Zuschauern spielen oder singen
-Sie hat an dem Abend der Preisverleihung kein Wort gesagt. | an dem Abend | on the evening | zu der Zeit, als es Abend war
+Der Konzern hat seinen Hauptsitz in die Schweiz verlegt. | etwas in die Schweiz verlegen | to move something to Switzerland | den Standort wechseln und in die Schweiz gehen | chuyển cái gì sang Thụy Sĩ
+Die Kosten liegen deutlich über dem Durchschnitt. | über dem Durchschnitt liegen | to be above average | höher sein als der mittlere Wert | cao hơn mức trung bình
+Der Autor beschreibt das Leben in einem Dorf an der Nordsee. | das Leben in einem Dorf | life in a village | der Alltag an einem kleinen Ort auf dem Land | cuộc sống ở một ngôi làng
+Die Temperatur ist in der Nacht unter den Gefrierpunkt gefallen. | unter den Gefrierpunkt fallen | to fall below freezing | kälter als null Grad werden | giảm xuống dưới mức đóng băng
+Der Fahrer hat das Taxi direkt vor den Eingang gestellt. | etwas vor den Eingang stellen | to park something in front of the entrance | direkt an die Tür fahren und dort stehen bleiben | đỗ xe ngay trước lối vào
+Der Gärtner hat die Werkzeuge hinter den Schuppen geräumt. | etwas hinter den Schuppen räumen | to clear something away behind the shed | aufräumen und etwas auf die Rückseite vom Schuppen bringen | dọn cái gì ra sau nhà kho
+Die Zeugin saß im Gerichtssaal neben ihrem Anwalt. | neben jemandem sitzen | to sit next to someone | der Platz ist direkt an jemandes Seite | ngồi cạnh ai đó
+Der Dirigent trat vor das Publikum und verbeugte sich. | vor das Publikum treten | to step out in front of the audience | sich den Zuschauern zeigen | bước ra trước khán giả
+Der Tunnel zwischen den Inseln wurde erst vor wenigen Jahren eröffnet. | ein Tunnel zwischen den Inseln | a tunnel between the islands | der Tunnel verbindet die Inseln | một đường hầm nối giữa các hòn đảo
+Das Schiff ist am Morgen in den Hafen gefahren. | in den Hafen fahren | to sail into the harbour | vom Meer aus im Hafen ankommen | đi vào cảng
+Der Wissenschaftler hat mehrere Jahre an einem Institut in Zürich geforscht. | an einem Institut forschen | to do research at an institute | als Wissenschaftler dort arbeiten | làm nghiên cứu ở một viện
+Die Skulptur wurde auf den Platz vor dem Rathaus gestellt. | etwas auf den Platz stellen | to put something in the square | der neue Standort ist der Platz | đặt cái gì ra quảng trường
+Die Kletterer übernachteten in einer Hütte auf dem Gipfel. | in einer Hütte übernachten | to spend the night in a hut | dort die Nacht verbringen | ngủ qua đêm trong một căn nhà gỗ trên núi
+Wir sollten das Thema vor der Sitzung noch einmal besprechen. | vor der Sitzung | before the meeting | bevor die Sitzung anfängt | trước cuộc họp
+Die Ausstellung wird in einem Jahr auch in Dresden gezeigt. | in einem Jahr | in a year | wenn ein Jahr vergangen ist | một năm nữa
+Er lehnte die Leiter vorsichtig an den Apfelbaum. | etwas an den Baum lehnen | to lean something against the tree | etwas schräg an den Baum stellen | dựa cái gì vào cây
+Das Archiv befindet sich unter dem Museum. | sich unter dem Museum befinden | to be located beneath the museum | in den Räumen unter dem Museum sein | nằm bên dưới bảo tàng
+Die Wanderer stiegen langsam über den Zaun. | über den Zaun steigen | to climb over the fence | auf die andere Seite vom Zaun klettern | trèo qua hàng rào
+Die Band trat auf einer Bühne mitten im Wald auf. | auf einer Bühne auftreten | to perform on a stage | dort vor Zuschauern spielen oder singen | biểu diễn trên sân khấu
+Sie hat an dem Abend der Preisverleihung kein Wort gesagt. | an dem Abend | on the evening | zu der Zeit, als es Abend war | vào buổi tối hôm đó
 
 ## case_genitive B2
-Die Veranstaltung wurde aufgrund des Wetters abgesagt. | aufgrund des Wetters | due to the weather | das Wetter ist der Grund
-Bitte bezahlen Sie die Rechnung innerhalb einer Woche. | innerhalb einer Woche | within a week | in höchstens sieben Tagen
-Das Hotel liegt etwas außerhalb der Stadt. | außerhalb der Stadt liegen | to be outside the city | nicht in der Stadt, sondern vor ihr sein
-Der Lehrer erklärt die Regel anhand eines Beispiels. | etwas anhand eines Beispiels erklären | to explain something using an example | ein Beispiel zeigen, damit man es versteht
-Wir konnten das Rätsel mithilfe eines Computers lösen. | etwas mithilfe eines Computers lösen | to solve something with the help of a computer | einen Computer dafür benutzen
-Er hat die Stelle aufgrund seiner Erfahrung bekommen. | aufgrund seiner Erfahrung | because of his experience | weil er viel Erfahrung hat
-Die Praxis ist außerhalb der Sprechzeiten telefonisch erreichbar. | außerhalb der Sprechzeiten | outside office hours | wenn die Praxis eigentlich geschlossen ist
-Sie hat ihre Dissertation innerhalb eines Jahres geschrieben. | innerhalb eines Jahres | within a year | in höchstens zwölf Monaten
-Die Polizei hat den Täter anhand seiner Fingerabdrücke identifiziert. | jemanden anhand der Fingerabdrücke identifizieren | to identify someone by their fingerprints | die Fingerabdrücke zeigen, wer es ist
-Viele Wege sind aufgrund der Lawinengefahr geschlossen. | aufgrund der Lawinengefahr | due to the risk of avalanches | weil Schnee vom Berg stürzen könnte
-Man kann den Text mithilfe einer App übersetzen. | etwas mithilfe einer App übersetzen | to translate something using an app | eine App für die Übersetzung benutzen
-Der Antrag muss innerhalb der Frist eingereicht werden. | innerhalb der Frist | by the deadline | bevor die erlaubte Zeit abläuft
-Das Unternehmen verlor aufgrund eines Fehlers viele Kunden. | aufgrund eines Fehlers | because of a mistake | ein Fehler ist der Grund
-Die Forscher zeigen die Entwicklung anhand einer Grafik. | etwas anhand einer Grafik zeigen | to show something using a chart | eine Grafik macht es deutlich
-Er lebt mit seiner Familie außerhalb des Dorfes. | außerhalb des Dorfes leben | to live outside the village | in der Nähe wohnen, aber nicht im Dorf selbst
-Die Mannschaft hat trotz der Niederlage gute Laune. | trotz der Niederlage | despite the defeat | obwohl man verloren hat
-Sie hat den Schrank mithilfe der Anleitung in einer Stunde aufgebaut. | etwas mithilfe der Anleitung aufbauen | to put something together with the help of the instructions | beim Aufbauen der Anleitung folgen
-Rauchen ist nur außerhalb des Gebäudes erlaubt. | außerhalb des Gebäudes | outside the building | draußen, nicht im Haus
-Er hat statt eines Briefes nur eine kurze Nachricht geschickt. | statt eines Briefes | instead of a letter | keinen Brief, sondern etwas anderes
-Die Zahl der Anfragen hat sich während der Sommermonate verdoppelt. | während der Sommermonate | during the summer months | in der Zeit von Juni bis August
+Die Veranstaltung wurde aufgrund des Wetters abgesagt. | aufgrund des Wetters | due to the weather | das Wetter ist der Grund | do thời tiết
+Bitte bezahlen Sie die Rechnung innerhalb einer Woche. | innerhalb einer Woche | within a week | in höchstens sieben Tagen | trong vòng một tuần
+Das Hotel liegt etwas außerhalb der Stadt. | außerhalb der Stadt liegen | to be outside the city | nicht in der Stadt, sondern vor ihr sein | nằm ngoài thành phố
+Der Lehrer erklärt die Regel anhand eines Beispiels. | etwas anhand eines Beispiels erklären | to explain something using an example | ein Beispiel zeigen, damit man es versteht | giải thích điều gì bằng một ví dụ
+Wir konnten das Rätsel mithilfe eines Computers lösen. | etwas mithilfe eines Computers lösen | to solve something with the help of a computer | einen Computer dafür benutzen | giải cái gì nhờ máy tính
+Er hat die Stelle aufgrund seiner Erfahrung bekommen. | aufgrund seiner Erfahrung | because of his experience | weil er viel Erfahrung hat | nhờ kinh nghiệm của mình
+Die Praxis ist außerhalb der Sprechzeiten telefonisch erreichbar. | außerhalb der Sprechzeiten | outside office hours | wenn die Praxis eigentlich geschlossen ist | ngoài giờ khám bệnh
+Sie hat ihre Dissertation innerhalb eines Jahres geschrieben. | innerhalb eines Jahres | within a year | in höchstens zwölf Monaten | trong vòng một năm
+Die Polizei hat den Täter anhand seiner Fingerabdrücke identifiziert. | jemanden anhand der Fingerabdrücke identifizieren | to identify someone by their fingerprints | die Fingerabdrücke zeigen, wer es ist | nhận dạng ai đó nhờ dấu vân tay
+Viele Wege sind aufgrund der Lawinengefahr geschlossen. | aufgrund der Lawinengefahr | due to the risk of avalanches | weil Schnee vom Berg stürzen könnte | do nguy cơ lở tuyết
+Man kann den Text mithilfe einer App übersetzen. | etwas mithilfe einer App übersetzen | to translate something using an app | eine App für die Übersetzung benutzen | dịch cái gì nhờ một ứng dụng
+Der Antrag muss innerhalb der Frist eingereicht werden. | innerhalb der Frist | by the deadline | bevor die erlaubte Zeit abläuft | trong thời hạn
+Das Unternehmen verlor aufgrund eines Fehlers viele Kunden. | aufgrund eines Fehlers | because of a mistake | ein Fehler ist der Grund | vì một sai lầm
+Die Forscher zeigen die Entwicklung anhand einer Grafik. | etwas anhand einer Grafik zeigen | to show something using a chart | eine Grafik macht es deutlich | trình bày điều gì bằng biểu đồ
+Er lebt mit seiner Familie außerhalb des Dorfes. | außerhalb des Dorfes leben | to live outside the village | in der Nähe wohnen, aber nicht im Dorf selbst | sống ngoài làng
+Die Mannschaft hat trotz der Niederlage gute Laune. | trotz der Niederlage | despite the defeat | obwohl man verloren hat | bất chấp thất bại
+Sie hat den Schrank mithilfe der Anleitung in einer Stunde aufgebaut. | etwas mithilfe der Anleitung aufbauen | to put something together with the help of the instructions | beim Aufbauen der Anleitung folgen | lắp ráp cái gì theo hướng dẫn
+Rauchen ist nur außerhalb des Gebäudes erlaubt. | außerhalb des Gebäudes | outside the building | draußen, nicht im Haus | bên ngoài tòa nhà
+Er hat statt eines Briefes nur eine kurze Nachricht geschickt. | statt eines Briefes | instead of a letter | keinen Brief, sondern etwas anderes | thay vì một lá thư
+Die Zahl der Anfragen hat sich während der Sommermonate verdoppelt. | während der Sommermonate | during the summer months | in der Zeit von Juni bis August | trong những tháng hè

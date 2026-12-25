@@ -7,18 +7,21 @@ export type Case = "accusative" | "dative" | "genitive";
 export type Gender = "m" | "f" | "n";
 export type TwoWayUse = "direction" | "place" | "time";
 
+/** What a preposition, verb or noun means, in each interface language of the app. */
+export type Gloss = { en: string; de: string; vi: string };
+
 export type Syllabus = {
   levels: Level[];
   two_way_uses: Record<TwoWayUse, Level>;
   topics: { id: string; kind: "case" | "verb" | "noun"; case: Case | null; from_level: Level; rules: string[] }[];
-  prepositions: { preposition: string; topic: string; from_level: Level }[];
+  prepositions: { preposition: string; topic: string; from_level: Level; gloss: Gloss }[];
   verbs: {
     phrase: string;
     verb: string;
     preposition: string;
     topic: string;
     from_level: Level;
-    gloss: { en: string; de: string };
+    gloss: Gloss;
   }[];
   /** Nouns with a fixed preposition. The case belongs to the noun, not to the topic. */
   nouns: {
@@ -28,7 +31,7 @@ export type Syllabus = {
     case: Case;
     topic: string;
     from_level: Level;
-    gloss: { en: string; de: string };
+    gloss: Gloss;
   }[];
 };
 

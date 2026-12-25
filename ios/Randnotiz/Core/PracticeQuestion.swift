@@ -80,10 +80,11 @@ struct PracticeQuestion: Identifiable, Codable, Hashable, Sendable {
     /// For example "warten auf", or "Mitleid mit" in the noun topic. `nil` in case topics.
     let verbPhrase: String?
     /// The words around the preposition in dictionary form, "in der Küche sein", and what they
-    /// mean. Only in case topics, and `nil` before migration 0012.
+    /// mean. Only in case topics, and `nil` before migration 0012 (Vietnamese: 0013).
     var phrase: String? = nil
     var phraseEnglish: String? = nil
     var phraseGerman: String? = nil
+    var phraseVietnamese: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case id, topic, level, sentence, preposition, determiner, article, gender, plural
@@ -96,6 +97,7 @@ struct PracticeQuestion: Identifiable, Codable, Hashable, Sendable {
         case phrase
         case phraseEnglish = "phrase_en"
         case phraseGerman = "phrase_de"
+        case phraseVietnamese = "phrase_vi"
     }
 
     private static let gaps = "{prep} {det}"

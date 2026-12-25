@@ -27,6 +27,7 @@ struct PracticeQuestionTests {
          "determiner_options":["den","der","die"],"article":"der","noun_base":"die Wand","gender":"f",
          "plural":false,"grammatical_case":"accusative","two_way_use":"direction","verb_phrase":null,
          "phrase":"etwas an die Wand hängen","phrase_en":"to hang something on the wall","phrase_de":"x",
+         "phrase_vi":"treo cái gì lên tường",
          "source":"curated","status":"active","sentence_key":"x","generation_run_id":null,
          "created_at":"2026-12-24T09:00:00+00:00","updated_at":"2026-12-24T09:00:00+00:00"}
         """
@@ -34,6 +35,7 @@ struct PracticeQuestionTests {
         #expect(decoded.topic == .caseTwoWay)
         #expect(decoded.twoWayUse == .direction)
         #expect(decoded.phraseEnglish == "to hang something on the wall")
+        #expect(decoded.phraseVietnamese == "treo cái gì lên tường")
         #expect(decoded.finishedSentence == "Ich hänge das Bild an die Wand.")
     }
 
@@ -172,15 +174,19 @@ struct PracticeExplanationTests {
         PracticeExplanation.lines(for: try question(start), in: language)
     }
 
-    @Test func everyTemplateInBothLanguages() throws {
+    @Test func everyTemplateInEveryLanguage() throws {
         #expect(try lines("Ich warte", .english) == ["“warten” goes with “auf” + accusative. der Bus → den Bus"])
         #expect(try lines("Ich warte", .german) == ["„warten“ steht mit „auf“ + Akkusativ. der Bus → den Bus"])
+        #expect(try lines("Ich warte", .vietnamese) == ["“warten” đi với “auf” + Akkusativ. der Bus → den Bus"])
         #expect(try lines("Ich hänge", .english) == ["Wohin? Movement towards a place takes the accusative. die Wand (accusative)"])
         #expect(try lines("Ich hänge", .german) == ["Wohin? Bei einer Richtung steht der Akkusativ. die Wand (Akkusativ)"])
+        #expect(try lines("Ich hänge", .vietnamese) == ["Wohin? Chỉ hướng di chuyển đến đâu thì dùng Akkusativ. die Wand (Akkusativ)"])
         #expect(try lines("Das Bild hängt", .english) == ["Wo? A fixed place takes the dative. die Wand → der Wand"])
         #expect(try lines("Das Bild hängt", .german) == ["Wo? Bei einem Ort steht der Dativ. die Wand → der Wand"])
+        #expect(try lines("Das Bild hängt", .vietnamese) == ["Wo? Chỉ vị trí cố định thì dùng Dativ. die Wand → der Wand"])
         #expect(try lines("Wir sind", .english) == ["“trotz” takes the genitive. der Regen → des Regens"])
         #expect(try lines("Wir sind", .german) == ["„trotz“ steht mit Genitiv. der Regen → des Regens"])
+        #expect(try lines("Wir sind", .vietnamese) == ["“trotz” đi với Genitiv. der Regen → des Regens"])
         #expect(try lines("Ich habe Mitleid", .english) == ["“Mitleid” goes with “mit” + dative. der Hund → dem Hund"])
         #expect(try lines("Ich habe Mitleid", .german) == ["„Mitleid“ steht mit „mit“ + Dativ. der Hund → dem Hund"])
     }
@@ -196,6 +202,8 @@ struct PracticeExplanationTests {
         }
         #expect(try meaning("Ich fahre", .english) == .init(phrase: "mit dem Bus fahren", meaning: "to go by bus"))
         #expect(try meaning("Ich fahre", .german) == .init(phrase: "mit dem Bus fahren", meaning: "den Bus nehmen"))
+        #expect(try meaning("Ich fahre", .vietnamese) == .init(phrase: "mit dem Bus fahren", meaning: "đi bằng xe buýt"))
+        #expect(try meaning("Ich warte", .vietnamese) == .init(phrase: "warten auf", meaning: "chờ, đợi"))
         #expect(try meaning("Ich warte", .english) == .init(phrase: "warten auf", meaning: "to wait for"))
         #expect(try meaning("Ich habe Mitleid", .english) == .init(phrase: "Mitleid mit", meaning: "pity for, sympathy for"))
     }

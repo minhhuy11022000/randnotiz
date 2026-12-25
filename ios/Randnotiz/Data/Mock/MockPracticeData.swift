@@ -12,7 +12,8 @@ enum MockPracticeData {
             article: "der", nounBase: "der Bus", gender: .masculine, plural: false,
             grammaticalCase: .dative, twoWayUse: nil, verbPhrase: nil,
             phrase: "mit dem Bus fahren", phraseEnglish: "to go by bus",
-            phraseGerman: "den Bus nehmen"
+            phraseGerman: "den Bus nehmen",
+            phraseVietnamese: "đi bằng xe buýt"
         ),
         PracticeQuestion(
             id: id(2), topic: .caseDative, level: .a1,
@@ -22,7 +23,8 @@ enum MockPracticeData {
             article: "ein", nounBase: "die Bank", gender: .feminine, plural: false,
             grammaticalCase: .dative, twoWayUse: nil, verbPhrase: nil,
             phrase: "bei einer Bank arbeiten", phraseEnglish: "to work for a bank",
-            phraseGerman: "eine Bank ist der Arbeitgeber"
+            phraseGerman: "eine Bank ist der Arbeitgeber",
+            phraseVietnamese: "làm việc cho một ngân hàng"
         ),
         PracticeQuestion(
             id: id(3), topic: .caseAccusative, level: .a1,
@@ -32,7 +34,8 @@ enum MockPracticeData {
             article: "der", nounBase: "die Lehrerin", gender: .feminine, plural: false,
             grammaticalCase: .accusative, twoWayUse: nil, verbPhrase: nil,
             phrase: "ein Geschenk für jemanden sein", phraseEnglish: "to be a present for someone",
-            phraseGerman: "jemand soll das Geschenk bekommen"
+            phraseGerman: "jemand soll das Geschenk bekommen",
+            phraseVietnamese: "là quà cho ai đó"
         ),
         PracticeQuestion(
             id: id(4), topic: .caseAccusative, level: .a1,
@@ -42,7 +45,8 @@ enum MockPracticeData {
             article: "der", nounBase: "der Park", gender: .masculine, plural: false,
             grammaticalCase: .accusative, twoWayUse: nil, verbPhrase: nil,
             phrase: "durch den Park laufen", phraseEnglish: "to run through the park",
-            phraseGerman: "auf den Wegen im Park laufen"
+            phraseGerman: "auf den Wegen im Park laufen",
+            phraseVietnamese: "chạy qua công viên"
         ),
         PracticeQuestion(
             id: id(5), topic: .caseTwoWay, level: .a1,
@@ -52,7 +56,8 @@ enum MockPracticeData {
             article: "der", nounBase: "die Wand", gender: .feminine, plural: false,
             grammaticalCase: .dative, twoWayUse: .place, verbPhrase: nil,
             phrase: "an der Wand hängen", phraseEnglish: "to hang on the wall",
-            phraseGerman: "an der Wand fest sein"
+            phraseGerman: "an der Wand fest sein",
+            phraseVietnamese: "treo trên tường"
         ),
         PracticeQuestion(
             id: id(6), topic: .caseTwoWay, level: .a2,
@@ -62,7 +67,8 @@ enum MockPracticeData {
             article: "der", nounBase: "die Wand", gender: .feminine, plural: false,
             grammaticalCase: .accusative, twoWayUse: .direction, verbPhrase: nil,
             phrase: "etwas an die Wand hängen", phraseEnglish: "to hang something on the wall",
-            phraseGerman: "etwas an der Wand festmachen"
+            phraseGerman: "etwas an der Wand festmachen",
+            phraseVietnamese: "treo cái gì lên tường"
         ),
         PracticeQuestion(
             id: id(7), topic: .caseGenitive, level: .b1,
@@ -72,7 +78,8 @@ enum MockPracticeData {
             article: "der", nounBase: "die Grippe", gender: .feminine, plural: false,
             grammaticalCase: .genitive, twoWayUse: nil, verbPhrase: nil,
             phrase: "wegen der Grippe", phraseEnglish: "because of the flu",
-            phraseGerman: "die Grippe ist der Grund"
+            phraseGerman: "die Grippe ist der Grund",
+            phraseVietnamese: "vì bệnh cúm"
         ),
         PracticeQuestion(
             id: id(8), topic: .caseGenitive, level: .b1,
@@ -82,7 +89,8 @@ enum MockPracticeData {
             article: "der", nounBase: "der Regen", gender: .masculine, plural: false,
             grammaticalCase: .genitive, twoWayUse: nil, verbPhrase: nil,
             phrase: "trotz des Regens", phraseEnglish: "despite the rain",
-            phraseGerman: "obwohl es regnet"
+            phraseGerman: "obwohl es regnet",
+            phraseVietnamese: "bất chấp trời mưa"
         ),
         PracticeQuestion(
             id: id(9), topic: .verbAccusative, level: .a2,

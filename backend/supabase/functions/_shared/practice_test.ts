@@ -17,7 +17,13 @@ import {
   migrationURL,
   parseBank,
 } from "../../../scripts/build_practice_bank.ts";
-import { loadMeanings, MEANINGS_MIGRATION, meaningsSQL } from "../../../scripts/build_practice_meanings.ts";
+import {
+  loadMeanings,
+  MEANINGS_MIGRATION,
+  meaningsSQL,
+  VIETNAMESE_MIGRATION,
+  vietnameseSQL,
+} from "../../../scripts/build_practice_meanings.ts";
 
 const syllabus = await loadSyllabus();
 const banks = await Promise.all(BANKS.map((bank) => loadBank(bank, syllabus)));
@@ -222,10 +228,11 @@ Deno.test("every question has a meaning for its phrase", async () => {
   const sentences = banks.flat().filter((r) => r.verb_phrase === null)
     .map((r) => r.sentence.replace("{prep}", r.preposition).replace("{det}", r.determiner));
   assertEquals(meanings.map((m) => m.sentence).sort(), sentences.sort());
-  for (const phrase of [...syllabus.verbs, ...syllabus.nouns]) {
-    assert(phrase.gloss.en !== "" && phrase.gloss.de !== "", phrase.phrase);
+  for (const { gloss } of [...syllabus.prepositions, ...syllabus.verbs, ...syllabus.nouns]) {
+    assert(gloss.en && gloss.de && gloss.vi, JSON.stringify(gloss));
   }
   assertEquals(await Deno.readTextFile(MEANINGS_MIGRATION), meaningsSQL(meanings));
+  assertEquals(await Deno.readTextFile(VIETNAMESE_MIGRATION), vietnameseSQL(meanings));
 });
 
 Deno.test("the bank migrations match the banks", async () => {

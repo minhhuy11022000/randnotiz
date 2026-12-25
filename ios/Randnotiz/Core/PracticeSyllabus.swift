@@ -6,11 +6,13 @@ struct PracticeSyllabus: Sendable {
     struct LocalizedText: Decodable, Sendable {
         let en: String
         let de: String
+        let vi: String
 
         subscript(language: AppLanguage) -> String {
             switch language {
             case .english: en
             case .german: de
+            case .vietnamese: vi
             }
         }
     }

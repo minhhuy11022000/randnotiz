@@ -218,6 +218,7 @@ struct RuleTaxonomyTests {
         #expect(Set(taxonomy.rules.map(\.category)) == Set(ErrorCategory.allCases))
         #expect(taxonomy.name(for: "wortstellung.v2", in: .english) == "Verb in second position in a main clause")
         #expect(taxonomy.name(for: "wortstellung.v2", in: .german) == "Verb an zweiter Stelle im Hauptsatz")
+        #expect(taxonomy.name(for: "wortstellung.v2", in: .vietnamese) == "Động từ ở vị trí thứ hai trong câu chính")
     }
 
     @Test func aRuleFromBeforeTheTaxonomyShowsItsID() {

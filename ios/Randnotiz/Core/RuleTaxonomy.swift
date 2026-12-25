@@ -7,6 +7,7 @@ struct RuleTaxonomy: Sendable {
         struct Name: Decodable, Sendable {
             let en: String
             let de: String
+            let vi: String
         }
 
         let id: String
@@ -47,6 +48,7 @@ struct RuleTaxonomy: Sendable {
         return switch language {
         case .english: name.en
         case .german: name.de
+        case .vietnamese: name.vi
         }
     }
 

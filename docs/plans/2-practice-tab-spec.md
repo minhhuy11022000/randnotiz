@@ -95,7 +95,7 @@ New items per level. A level includes everything from the levels below it. The p
 
 Left out on purpose: *bis* (rarely takes an article), *entlang* and *zufolge* (both usually follow the noun).
 
-The syllabus lives in `backend/practice/syllabus-v1.json`: topics, levels, prepositions with their case and a short gloss in English and German, the verb list, and the noun list with the case of each noun. The app bundles an identical copy for topic names and explanations, as it does with `taxonomy-v1.json`. A test fails when the copies differ.
+The syllabus lives in `backend/practice/syllabus-v1.json`: topics, levels, prepositions with their case and a short gloss in English, German and Vietnamese, the verb list, and the noun list with the case of each noun. The app bundles an identical copy for topic names and explanations, as it does with `taxonomy-v1.json`. A test fails when the copies differ.
 
 ### 3.3 Shape of a question
 
@@ -150,9 +150,10 @@ Built in the app from the question's stored facts, in the interface language.
 
 - **Meaning.** After right and wrong answers alike, the card first says what the whole phrase means: "aus etwas stammen: to come from something", "warten auf: to wait for" (Dylan, 2026-12-24). It uses the interface language; in German it says the same in other words.
   - Verbs and nouns: `gloss` in `syllabus-v1.json`.
-  - Case topics: each question has its own phrase in the columns `phrase`, `phrase_en` and `phrase_de`. The source is `backend/practice/meanings-v1.txt`. `backend/scripts/build_practice_meanings.ts` turns it into migration `0012_practice_meanings.sql`.
+  - Case topics: each question has its own phrase in the columns `phrase`, `phrase_en`, `phrase_de` and `phrase_vi`. The source is `backend/practice/meanings-v1.txt`. `backend/scripts/build_practice_meanings.ts` turns it into migrations `0012_practice_meanings.sql` and `0013_practice_meanings_vi.sql`.
   - A case question without a phrase shows the gloss of its preposition: "mit: with, by (transport)".
-  - Claude wrote the meanings. No German speaker has read them yet.
+  - Claude wrote the meanings. No German or Vietnamese speaker has read them yet.
+- **Vietnamese** uses the same templates and the German names of the cases: "“warten” đi với “auf” + Akkusativ." The texts are in `PracticeExplanation.swift`.
 - After a contraction, add "an + dem = am".
 - With *mein*, *ein* and so on, the last part shows that article: "mein Chef → meinem Chef".
 - When both forms are the same (*die Wand → die Wand*), show the form once with the case: "die Wand (accusative)".
@@ -294,7 +295,7 @@ Reply format, enforced with a strict JSON schema:
 
 `article` is the dictionary form (*der*, *ein*, *mein* …). `noun` is the form in the sentence, such as *Kindern*, and `noun_base` the nominative with its definite article, such as *die Kinder*. `use` is `direction`, `place` or `time` for two-way prepositions, else `null`. Groq's strict mode needs every field listed as required, so unused fields are `null`.
 
-For case topics the format also needs `phrase`, `phrase_en` and `phrase_de` (section 3.5). For verb and noun topics they stay `null`.
+For case topics the format also needs `phrase`, `phrase_en`, `phrase_de` and `phrase_vi` (section 3.5). For verb and noun topics they stay `null`.
 
 ### 5.3 Check
 
@@ -500,7 +501,7 @@ The app receives the answers together with the questions. That is fine here: lea
 | `Data/` | `PracticeRepository` protocol: `overview()`, `level()`, `setLevel(_:)`, `loadRound(topic:level:)`, `save(_:)`, `report(_:)`, `growBank(topic:level:)`. Implemented in `SupabaseBackend` and `MockBackend`. `PendingAnswerStore` for answers not yet sent. |
 | `App/` | `AppServices.practice`. A Practice tab between Calendar and Trends in `RootTabView`, symbol `text.badge.checkmark`. |
 | `Features/Practice/` | `PracticeHomeView`, `LevelPickerSheet`, `PracticeRoundView`, `ReportQuestionSheet`, `PracticeResultView` |
-| `Resources/` | `syllabus-v1.json`, new strings in English and German |
+| `Resources/` | `syllabus-v1.json`, new strings in English, German and Vietnamese |
 
 The app then has five tabs, the most an iPhone tab bar shows without a "More" tab.
 

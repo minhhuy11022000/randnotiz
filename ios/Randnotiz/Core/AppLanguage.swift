@@ -9,6 +9,7 @@ import Foundation
 enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     case english = "en"
     case german = "de"
+    case vietnamese = "vi"
 
     /// The `UserDefaults` / `@AppStorage` key.
     static let storageKey = "appLanguage"
@@ -21,6 +22,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .english: "English"
         case .german: "Deutsch"
+        case .vietnamese: "Tiếng Việt"
         }
     }
 

@@ -165,6 +165,7 @@
 			knownRegions = (
 				en,
 				de,
+				vi,
 				Base,
 			);
 			mainGroup = A10000000000000000000002;

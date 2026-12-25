@@ -22,6 +22,7 @@ enum PracticeExplanation {
         let stored = switch language {
         case .english: question.phraseEnglish
         case .german: question.phraseGerman
+        case .vietnamese: question.phraseVietnamese
         }
         if let phrase = question.phrase, let stored {
             return Meaning(phrase: phrase, meaning: stored)
@@ -50,17 +51,22 @@ enum PracticeExplanation {
             return switch language {
             case .english: "“\(verb)” goes with “\(preposition)” + \(caseName)."
             case .german: "„\(verb)“ steht mit „\(preposition)“ + \(caseName)."
+            case .vietnamese: "“\(verb)” đi với “\(preposition)” + \(caseName)."
             }
         }
         return switch (question.twoWayUse, language) {
         case (.direction, .english): "Wohin? Movement towards a place takes the accusative."
         case (.direction, .german): "Wohin? Bei einer Richtung steht der Akkusativ."
+        case (.direction, .vietnamese): "Wohin? Chỉ hướng di chuyển đến đâu thì dùng Akkusativ."
         case (.place, .english): "Wo? A fixed place takes the dative."
         case (.place, .german): "Wo? Bei einem Ort steht der Dativ."
+        case (.place, .vietnamese): "Wo? Chỉ vị trí cố định thì dùng Dativ."
         case (.time, .english): "Wann? With a time, “\(preposition)” takes the dative."
         case (.time, .german): "Wann? Bei der Zeit steht „\(preposition)“ mit Dativ."
+        case (.time, .vietnamese): "Wann? Khi chỉ thời gian, “\(preposition)” đi với Dativ."
         case (nil, .english): "“\(preposition)” takes the \(caseName)."
         case (nil, .german): "„\(preposition)“ steht mit \(caseName)."
+        case (nil, .vietnamese): "“\(preposition)” đi với \(caseName)."
         }
     }
 
@@ -79,14 +85,15 @@ enum PracticeExplanation {
         return "\(question.article)\(ending) \(noun)"
     }
 
+    /// Vietnamese courses use the German names of the cases.
     private static func name(of grammaticalCase: PracticeQuestion.GrammaticalCase, in language: AppLanguage) -> String {
         switch (grammaticalCase, language) {
         case (.accusative, .english): "accusative"
         case (.dative, .english): "dative"
         case (.genitive, .english): "genitive"
-        case (.accusative, .german): "Akkusativ"
-        case (.dative, .german): "Dativ"
-        case (.genitive, .german): "Genitiv"
+        case (.accusative, .german), (.accusative, .vietnamese): "Akkusativ"
+        case (.dative, .german), (.dative, .vietnamese): "Dativ"
+        case (.genitive, .german), (.genitive, .vietnamese): "Genitiv"
         }
     }
 }

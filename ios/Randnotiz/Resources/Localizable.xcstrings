@@ -8,6 +8,12 @@
             "state" : "translated",
             "value" : "%@, kein Eintrag"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, chưa có bài"
+          }
         }
       }
     },
@@ -19,6 +25,12 @@
             "state" : "translated",
             "value" : "%lld Korrekturen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld chỗ sửa"
+          }
         }
       }
     },
@@ -28,6 +40,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Tage"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ngày"
           }
         }
       }
@@ -39,6 +57,12 @@
             "state" : "translated",
             "value" : "%lld Tage am Stück"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ngày liên tiếp"
+          }
         }
       }
     },
@@ -48,6 +72,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Einträge"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld bài"
           }
         }
       }
@@ -59,6 +89,12 @@
             "state" : "translated",
             "value" : "%1$lld von %2$lld"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
+          }
         }
       }
     },
@@ -68,6 +104,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld von %2$lld richtig"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đúng %1$lld/%2$lld câu"
           }
         }
       }
@@ -79,6 +121,12 @@
             "state" : "translated",
             "value" : "%1$lld der letzten %2$lld richtig"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đúng %1$lld/%2$lld câu gần nhất"
+          }
         }
       }
     },
@@ -88,6 +136,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld gemeldete Fragen zählen nicht mit"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tính %lld câu đã báo lỗi"
           }
         }
       }
@@ -99,6 +153,12 @@
             "state" : "translated",
             "value" : "%lld Wörter"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld từ"
+          }
         }
       }
     },
@@ -108,6 +168,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 Korrektur"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 chỗ sửa"
           }
         }
       }
@@ -119,6 +185,12 @@
             "state" : "translated",
             "value" : "1 Tag"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 ngày"
+          }
         }
       }
     },
@@ -128,6 +200,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 Tag am Stück"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 ngày liên tiếp"
           }
         }
       }
@@ -139,6 +217,12 @@
             "state" : "translated",
             "value" : "1 Eintrag"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 bài"
+          }
         }
       }
     },
@@ -148,6 +232,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 gemeldete Frage zählt nicht mit"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tính 1 câu đã báo lỗi"
           }
         }
       }
@@ -159,6 +249,12 @@
             "state" : "translated",
             "value" : "1 Wort"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 từ"
+          }
         }
       }
     },
@@ -168,6 +264,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Von allem etwas"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi thứ một chút"
           }
         }
       }
@@ -179,6 +281,12 @@
             "state" : "translated",
             "value" : "Eine sanfte Erinnerung zum Schreiben. Benachrichtigungen kommen in einem späteren Update."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một lời nhắc nhẹ để bạn viết bài. Thông báo sẽ có trong bản cập nhật sau."
+          }
         }
       }
     },
@@ -188,6 +296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein guter Anfang"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khởi đầu phù hợp cho bạn"
           }
         }
       }
@@ -199,6 +313,12 @@
             "state" : "translated",
             "value" : "Konto"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tài khoản"
+          }
         }
       }
     },
@@ -208,6 +328,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alle Themen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tất cả chủ đề"
           }
         }
       }
@@ -219,6 +345,12 @@
             "state" : "translated",
             "value" : "Noch eine Runde"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm một lượt nữa"
+          }
         }
       }
     },
@@ -228,6 +360,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Darstellung"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giao diện"
           }
         }
       }
@@ -239,6 +377,12 @@
             "state" : "translated",
             "value" : "Zurück"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quay lại"
+          }
         }
       }
     },
@@ -248,6 +392,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "wird zu"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sửa thành"
           }
         }
       }
@@ -259,6 +409,12 @@
             "state" : "translated",
             "value" : "Bevor du loslegst"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trước khi bắt đầu"
+          }
         }
       }
     },
@@ -268,6 +424,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Besser"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nên viết"
           }
         }
       }
@@ -279,6 +441,12 @@
             "state" : "translated",
             "value" : "Lücke"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chỗ trống"
+          }
         }
       }
     },
@@ -288,6 +456,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kalender"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lịch"
           }
         }
       }
@@ -299,6 +473,12 @@
             "state" : "translated",
             "value" : "Abbrechen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hủy"
+          }
         }
       }
     },
@@ -308,6 +488,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bearbeiten abbrechen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hủy chỉnh sửa"
           }
         }
       }
@@ -319,6 +505,12 @@
             "state" : "translated",
             "value" : "Kategorie"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loại lỗi"
+          }
         }
       }
     },
@@ -328,6 +520,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schau in dein Postfach"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra hộp thư của bạn"
           }
         }
       }
@@ -339,6 +537,12 @@
             "state" : "translated",
             "value" : "Dein Eintrag wird geprüft"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang kiểm tra bài của bạn"
+          }
         }
       }
     },
@@ -348,6 +552,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wähle den Artikel"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn mạo từ"
           }
         }
       }
@@ -359,6 +569,12 @@
             "state" : "translated",
             "value" : "Wähle die Präposition"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn giới từ"
+          }
         }
       }
     },
@@ -368,6 +584,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schließen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đóng"
           }
         }
       }
@@ -379,6 +601,12 @@
             "state" : "translated",
             "value" : "Kommentar"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi chú"
+          }
         }
       }
     },
@@ -388,6 +616,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kommentar (optional)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi chú (không bắt buộc)"
           }
         }
       }
@@ -399,6 +633,12 @@
             "state" : "translated",
             "value" : "Komplexe Themen und längere Texte"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chủ đề phức tạp và bài viết dài hơn"
+          }
         }
       }
     },
@@ -408,6 +648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Richtig"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đúng"
           }
         }
       }
@@ -419,6 +665,12 @@
             "state" : "translated",
             "value" : "Richtige Antworten pro Woche"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tỉ lệ đúng theo tuần"
+          }
         }
       }
     },
@@ -428,6 +680,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Korrigiert"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản sửa"
           }
         }
       }
@@ -439,6 +697,12 @@
             "state" : "translated",
             "value" : "Die Korrektur ist gerade nicht verfügbar. Dein Eintrag ist gespeichert."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện chưa sửa bài được. Bài của bạn đã được lưu."
+          }
         }
       }
     },
@@ -448,6 +712,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beispiele können gerade nicht geladen werden."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện không tải được ví dụ."
           }
         }
       }
@@ -459,6 +729,12 @@
             "state" : "translated",
             "value" : "Dein Konto konnte nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tải được tài khoản. Bạn kiểm tra kết nối rồi thử lại nhé."
+          }
         }
       }
     },
@@ -469,6 +745,12 @@
             "state" : "translated",
             "value" : "Deine Übungen konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tải được phần luyện tập. Bạn kiểm tra kết nối rồi thử lại nhé."
+          }
         }
       }
     },
@@ -478,6 +760,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Trends konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tải được phần tiến bộ. Bạn kiểm tra kết nối rồi thử lại nhé."
           }
         }
       }
@@ -490,6 +778,12 @@
             "state" : "translated",
             "value" : "Speichern ging gerade nicht. Dein Text ist noch da, versuch es gleich noch einmal."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện chưa lưu được. Bài của bạn vẫn còn đây, lát nữa thử lại nhé."
+          }
         }
       }
     },
@@ -499,6 +793,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das konnte gerade nicht gespeichert werden. Prüfe deine Verbindung und versuch es noch einmal."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện chưa lưu được. Bạn kiểm tra kết nối rồi thử lại nhé."
           }
         }
       }
@@ -510,6 +810,12 @@
             "state" : "translated",
             "value" : "Speichern hat nicht geklappt. Versuch es noch einmal."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không lưu được. Bạn thử lại nhé."
+          }
         }
       }
     },
@@ -519,6 +825,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Link konnte gerade nicht gesendet werden. Prüfe deine Verbindung und versuch es noch einmal."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện chưa gửi được liên kết. Bạn kiểm tra kết nối rồi thử lại nhé."
           }
         }
       }
@@ -530,6 +842,12 @@
             "state" : "translated",
             "value" : "Senden hat nicht geklappt. Versuch es noch einmal."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không gửi được. Bạn thử lại nhé."
+          }
         }
       }
     },
@@ -539,6 +857,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tägliche Erinnerung"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhắc hằng ngày"
           }
         }
       }
@@ -550,6 +874,12 @@
             "state" : "translated",
             "value" : "Dunkel"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tối"
+          }
         }
       }
     },
@@ -559,6 +889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Daten liegen im Speicher und werden beim Neustart der App zurückgesetzt."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu chỉ nằm trong bộ nhớ và sẽ được đặt lại khi mở lại ứng dụng."
           }
         }
       }
@@ -570,6 +906,12 @@
             "state" : "translated",
             "value" : "Konto löschen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa tài khoản"
+          }
         }
       }
     },
@@ -579,6 +921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dein Konto löschen?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa tài khoản của bạn?"
           }
         }
       }
@@ -590,6 +938,12 @@
             "state" : "translated",
             "value" : "Entwickler (Testdaten)"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhà phát triển (dữ liệu giả)"
+          }
         }
       }
     },
@@ -599,6 +953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diktieren"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc để viết"
           }
         }
       }
@@ -610,6 +970,12 @@
             "state" : "translated",
             "value" : "Diktat"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc chính tả"
+          }
         }
       }
     },
@@ -619,6 +985,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diktat kommt bald"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sắp có tính năng đọc chính tả"
           }
         }
       }
@@ -630,6 +1002,12 @@
             "state" : "translated",
             "value" : "Fertig"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xong"
+          }
         }
       }
     },
@@ -639,6 +1017,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eintrag bearbeiten"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sửa bài viết"
           }
         }
       }
@@ -650,6 +1034,12 @@
             "state" : "translated",
             "value" : "Bearbeitet"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản mới"
+          }
         }
       }
     },
@@ -659,6 +1049,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "E-Mail"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
           }
         }
       }
@@ -670,6 +1066,12 @@
             "state" : "translated",
             "value" : "Einträge und Korrekturen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài viết và phần sửa lỗi"
+          }
         }
       }
     },
@@ -679,6 +1081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fehler"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lỗi"
           }
         }
       }
@@ -690,6 +1098,12 @@
             "state" : "translated",
             "value" : "Fehler pro Woche"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số lỗi theo tuần"
+          }
         }
       }
     },
@@ -699,6 +1113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alltagssituationen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tình huống hằng ngày"
           }
         }
       }
@@ -710,6 +1130,12 @@
             "state" : "translated",
             "value" : "Beispiele"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ví dụ"
+          }
         }
       }
     },
@@ -719,6 +1145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Karteikarten exportieren"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xuất thẻ ghi nhớ"
           }
         }
       }
@@ -730,6 +1162,12 @@
             "state" : "translated",
             "value" : "Filter"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lọc"
+          }
         }
       }
     },
@@ -739,6 +1177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erste Wörter und einfache Sätze"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Những từ đầu tiên và câu đơn giản"
           }
         }
       }
@@ -750,6 +1194,12 @@
             "state" : "translated",
             "value" : "passt hier"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mới đúng ở đây"
+          }
         }
       }
     },
@@ -759,6 +1209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Karteikarten-Export kommt in einem späteren Update."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tính năng xuất thẻ ghi nhớ sẽ có trong bản cập nhật sau."
           }
         }
       }
@@ -770,6 +1226,12 @@
             "state" : "translated",
             "value" : "Tippe deinen Eintrag vorerst. Schon ein Satz zählt."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạm thời bạn gõ bài nhé. Chỉ một câu cũng được."
+          }
         }
       }
     },
@@ -779,6 +1241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kostenlos"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miễn phí"
           }
         }
       }
@@ -790,6 +1258,12 @@
             "state" : "translated",
             "value" : "Ab Niveau %@"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ trình độ %@"
+          }
         }
       }
     },
@@ -799,6 +1273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus den letzten %lld Tagen. Tippe auf einen Eintrag, um ihn gleich zu üben."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trong %lld ngày qua. Chạm vào một mục để luyện ngay."
           }
         }
       }
@@ -810,6 +1290,12 @@
             "state" : "translated",
             "value" : "Aus deinem Tagebuch: %lld Einträge in 30 Tagen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ nhật ký của bạn: %lld bài trong 30 ngày"
+          }
         }
       }
     },
@@ -819,6 +1305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus deinem Tagebuch: 1 Eintrag in 30 Tagen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ nhật ký của bạn: 1 bài trong 30 ngày"
           }
         }
       }
@@ -830,6 +1322,12 @@
             "state" : "translated",
             "value" : "Deutsch"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếng Đức"
+          }
         }
       }
     },
@@ -839,6 +1337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verstanden"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã hiểu"
           }
         }
       }
@@ -850,6 +1354,12 @@
             "state" : "translated",
             "value" : "Verstanden"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tôi đã hiểu"
+          }
         }
       }
     },
@@ -859,6 +1369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In %1$lld Einträgen in den letzten %2$lld Tagen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trong %1$lld bài, %2$lld ngày qua"
           }
         }
       }
@@ -870,6 +1386,12 @@
             "state" : "translated",
             "value" : "Satzzeichen aus Spracheingabe einbeziehen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tính cả dấu câu khi nhập bằng giọng nói"
+          }
         }
       }
     },
@@ -879,6 +1401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sprache der App"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngôn ngữ giao diện"
           }
         }
       }
@@ -890,6 +1418,12 @@
             "state" : "translated",
             "value" : "Tagebuch: Fehler in %1$lld von %2$lld Einträgen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhật ký: có lỗi trong %1$lld/%2$lld bài"
+          }
         }
       }
     },
@@ -899,6 +1433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bleib dran, ein Eintrag pro Tag."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếp tục nhé, mỗi ngày một bài."
           }
         }
       }
@@ -910,6 +1450,12 @@
             "state" : "translated",
             "value" : "Sprache"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngôn ngữ"
+          }
         }
       }
     },
@@ -919,6 +1465,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zuletzt am %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gần nhất: %@"
           }
         }
       }
@@ -930,6 +1482,12 @@
             "state" : "translated",
             "value" : "Niveau %@"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trình độ %@"
+          }
         }
       }
     },
@@ -939,6 +1497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hell"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sáng"
           }
         }
       }
@@ -950,6 +1514,12 @@
             "state" : "translated",
             "value" : "%1$lld von %2$lld falsch"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sai %1$lld/%2$lld câu"
+          }
         }
       }
     },
@@ -959,6 +1529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemischt"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tổng hợp"
           }
         }
       }
@@ -970,6 +1546,12 @@
             "state" : "translated",
             "value" : "Mehrere Antworten passen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có nhiều đáp án đúng"
+          }
         }
       }
     },
@@ -979,6 +1561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beim Üben am häufigsten falsch"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay sai nhất khi luyện tập"
           }
         }
       }
@@ -990,6 +1578,12 @@
             "state" : "translated",
             "value" : "Neu"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mới"
+          }
         }
       }
     },
@@ -999,6 +1593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neue Korrekturen werden auch in dieser Sprache erklärt."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các lỗi được sửa từ bây giờ cũng sẽ được giải thích bằng ngôn ngữ này."
           }
         }
       }
@@ -1010,6 +1610,12 @@
             "state" : "translated",
             "value" : "Weiter"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếp"
+          }
         }
       }
     },
@@ -1019,6 +1625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nächster Monat"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tháng sau"
           }
         }
       }
@@ -1030,6 +1642,12 @@
             "state" : "translated",
             "value" : "Keine Verbindung"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có kết nối"
+          }
         }
       }
     },
@@ -1039,6 +1657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Korrekturen nötig. Schön geschrieben!"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không cần sửa gì. Schön geschrieben!"
           }
         }
       }
@@ -1050,6 +1674,12 @@
             "state" : "translated",
             "value" : "Keine Fehler in den letzten %lld Wochen."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có lỗi nào trong %lld tuần qua."
+          }
         }
       }
     },
@@ -1059,6 +1689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hier gibt es gerade keine neuen Fragen. Probier ein anderes Thema."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện chưa có câu hỏi mới ở đây. Bạn thử chủ đề khác nhé."
           }
         }
       }
@@ -1070,6 +1706,12 @@
             "state" : "translated",
             "value" : "Noch keine wiederkehrenden Fehler. Gut gemacht."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có lỗi nào lặp lại. Làm tốt lắm."
+          }
         }
       }
     },
@@ -1079,6 +1721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht ganz"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa đúng"
           }
         }
       }
@@ -1090,6 +1738,12 @@
             "state" : "translated",
             "value" : "Gerade nichts Neues"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có gì mới"
+          }
         }
       }
     },
@@ -1099,6 +1753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gerade gibt es nichts zu wiederholen. Gut gemacht."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện không có câu nào cần luyện lại. Làm tốt lắm."
           }
         }
       }
@@ -1110,6 +1770,12 @@
             "state" : "translated",
             "value" : "Öffnet den Eintrag dieses Tages"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở bài viết của ngày này"
+          }
         }
       }
     },
@@ -1119,6 +1785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Original"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản gốc"
           }
         }
       }
@@ -1131,6 +1803,12 @@
             "state" : "translated",
             "value" : "Sonstiges"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khác"
+          }
         }
       }
     },
@@ -1140,6 +1818,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tarif"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói"
           }
         }
       }
@@ -1151,6 +1835,12 @@
             "state" : "translated",
             "value" : "Üben"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luyện tập"
+          }
         }
       }
     },
@@ -1160,6 +1850,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Üben und Tagebuch"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luyện tập và nhật ký"
           }
         }
       }
@@ -1171,6 +1867,12 @@
             "state" : "translated",
             "value" : "Üben: %@ richtig"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luyện tập: đúng %@"
+          }
         }
       }
     },
@@ -1180,6 +1882,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fehler noch einmal üben"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luyện lại câu sai"
           }
         }
       }
@@ -1191,6 +1899,12 @@
             "state" : "translated",
             "value" : "Vorheriger Monat"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tháng trước"
+          }
         }
       }
     },
@@ -1200,6 +1914,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datenschutz"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền riêng tư"
           }
         }
       }
@@ -1211,6 +1931,12 @@
             "state" : "translated",
             "value" : "Randnotiz funktioniert am besten, wenn du weißt, wohin deine Texte gehen."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn nên biết bài viết của mình được gửi đi đâu trước khi dùng Randnotiz."
+          }
         }
       }
     },
@@ -1220,6 +1946,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vollständige Datenschutzerklärung lesen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc toàn bộ chính sách quyền riêng tư"
           }
         }
       }
@@ -1231,6 +1963,12 @@
             "state" : "translated",
             "value" : "Wiederkehrende Fehler"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lỗi lặp lại"
+          }
         }
       }
     },
@@ -1240,6 +1978,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wiederkehrend in diesem Monat"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lặp lại trong tháng này"
           }
         }
       }
@@ -1251,6 +1995,12 @@
             "state" : "translated",
             "value" : "Erinnerungen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lời nhắc"
+          }
         }
       }
     },
@@ -1260,6 +2010,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Problem melden"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báo lỗi câu hỏi"
           }
         }
       }
@@ -1271,12 +2027,24 @@
             "state" : "translated",
             "value" : "Gemeldet. Danke!"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã gửi. Cảm ơn bạn!"
+          }
         }
       }
     },
     "Richtig!" : {
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtig!"
+          }
+        },
+        "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Richtig!"
@@ -1291,6 +2059,12 @@
             "state" : "translated",
             "value" : "Runde beendet"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã xong lượt này"
+          }
         }
       }
     },
@@ -1300,6 +2074,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Speichern"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu"
           }
         }
       }
@@ -1311,6 +2091,12 @@
             "state" : "translated",
             "value" : "Heute gespeichert"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã lưu hôm nay"
+          }
         }
       }
     },
@@ -1320,6 +2106,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird gespeichert…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang lưu…"
           }
         }
       }
@@ -1331,6 +2123,12 @@
             "state" : "translated",
             "value" : "Schön gemacht! Diesmal gibt es nichts zu wiederholen."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schön gemacht! Lần này không có câu nào cần luyện lại."
+          }
         }
       }
     },
@@ -1340,6 +2138,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alle ansehen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem tất cả"
           }
         }
       }
@@ -1351,6 +2155,12 @@
             "state" : "translated",
             "value" : "Korrekturen ansehen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem phần sửa lỗi"
+          }
         }
       }
     },
@@ -1360,6 +2170,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ergebnis ansehen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem kết quả"
           }
         }
       }
@@ -1371,6 +2187,12 @@
             "state" : "translated",
             "value" : "Link senden"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi liên kết"
+          }
         }
       }
     },
@@ -1380,6 +2202,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meldung senden"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi báo lỗi"
           }
         }
       }
@@ -1391,6 +2219,12 @@
             "state" : "translated",
             "value" : "Einstellungen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt"
+          }
         }
       }
     },
@@ -1400,6 +2234,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abmelden"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đăng xuất"
           }
         }
       }
@@ -1411,6 +2251,12 @@
             "state" : "translated",
             "value" : "Korrektur nicht verfügbar simulieren"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giả lập không sửa bài được"
+          }
         }
       }
     },
@@ -1420,6 +2266,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leeren Fragenvorrat simulieren"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giả lập hết câu hỏi luyện tập"
           }
         }
       }
@@ -1431,6 +2283,12 @@
             "state" : "translated",
             "value" : "Üben ohne Verbindung simulieren"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giả lập luyện tập khi mất mạng"
+          }
         }
       }
     },
@@ -1440,6 +2298,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Speicherfehler simulieren"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giả lập lỗi khi lưu"
           }
         }
       }
@@ -1451,6 +2315,12 @@
             "state" : "translated",
             "value" : "Einige Satzzeichen-Korrekturen können von der Spracheingabe stammen."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một số chỗ sửa dấu câu có thể do nhập bằng giọng nói."
+          }
         }
       }
     },
@@ -1460,6 +2330,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etwas anderes"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lỗi khác"
           }
         }
       }
@@ -1471,6 +2347,12 @@
             "state" : "translated",
             "value" : "Runde starten"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bắt đầu luyện"
+          }
         }
       }
     },
@@ -1480,6 +2362,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Startet eine Runde"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bắt đầu một lượt luyện tập"
           }
         }
       }
@@ -1491,6 +2379,12 @@
             "state" : "translated",
             "value" : "Serie: %lld Tage"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuỗi: %lld ngày"
+          }
         }
       }
     },
@@ -1500,6 +2394,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abo"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói đăng ký"
           }
         }
       }
@@ -1511,6 +2411,12 @@
             "state" : "translated",
             "value" : "Für dich vorgeschlagen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gợi ý cho bạn"
+          }
         }
       }
     },
@@ -1520,6 +2426,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "System"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hệ thống"
           }
         }
       }
@@ -1531,6 +2443,12 @@
             "state" : "translated",
             "value" : "„System“ folgt der hellen oder dunklen Einstellung deines Geräts."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Hệ thống” dùng chế độ sáng hoặc tối theo cài đặt của máy."
+          }
         }
       }
     },
@@ -1540,6 +2458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Über Erfahrungen und Pläne sprechen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nói về trải nghiệm và kế hoạch"
           }
         }
       }
@@ -1551,6 +2475,12 @@
             "state" : "translated",
             "value" : "Das sieht noch nicht wie eine E-Mail-Adresse aus."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Địa chỉ email này có vẻ chưa đúng."
+          }
         }
       }
     },
@@ -1560,6 +2490,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Lösung ist falsch"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đáp án sai"
           }
         }
       }
@@ -1571,6 +2507,12 @@
             "state" : "translated",
             "value" : "Der Entwickler kann auf gespeicherte Einträge zugreifen, zum Beispiel um Fehler zu beheben oder Korrekturen zu verbessern."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhà phát triển có thể xem các bài viết đã lưu, ví dụ để khắc phục sự cố hoặc cải thiện phần sửa lỗi."
+          }
         }
       }
     },
@@ -1580,6 +2522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die letzten %lld Tage im Vergleich."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So sánh trong %lld ngày qua."
           }
         }
       }
@@ -1591,6 +2539,12 @@
             "state" : "translated",
             "value" : "Was noch nicht saß, kommt in den nächsten Runden wieder."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Những câu sai sẽ quay lại trong các lượt sau."
+          }
         }
       }
     },
@@ -1600,6 +2554,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Satz klingt unnatürlich"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câu nghe không tự nhiên"
           }
         }
       }
@@ -1611,6 +2571,12 @@
             "state" : "translated",
             "value" : "Design"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chế độ màu"
+          }
         }
       }
     },
@@ -1620,6 +2586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dadurch werden alle Einträge, Korrekturen und dein Profil gelöscht. Das lässt sich nicht rückgängig machen."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toàn bộ bài viết, phần sửa lỗi và hồ sơ của bạn sẽ bị xóa. Không thể hoàn tác."
           }
         }
       }
@@ -1632,6 +2604,12 @@
             "state" : "translated",
             "value" : "Dieser Eintrag wurde nicht gefunden."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy bài viết này."
+          }
         }
       }
     },
@@ -1643,6 +2621,12 @@
             "state" : "translated",
             "value" : "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liên kết này đã hết hạn hoặc đã được dùng. Bạn gửi liên kết mới nhé."
+          }
         }
       }
     },
@@ -1652,6 +2636,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Woche: %1$lld von %2$lld richtig"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuần này: đúng %1$lld/%2$lld câu"
           }
         }
       }
@@ -1663,6 +2653,12 @@
             "state" : "translated",
             "value" : "Uhrzeit"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giờ"
+          }
         }
       }
     },
@@ -1672,6 +2668,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heute"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay"
           }
         }
       }
@@ -1683,6 +2685,12 @@
             "state" : "translated",
             "value" : "Heutiger Eintrag"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài hôm nay"
+          }
         }
       }
     },
@@ -1692,6 +2700,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Häufigste Kategorien"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loại lỗi hay gặp"
           }
         }
       }
@@ -1703,6 +2717,12 @@
             "state" : "translated",
             "value" : "Trends"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiến bộ"
+          }
         }
       }
     },
@@ -1712,6 +2732,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trends erscheinen nach ein paar Einträgen. Schreib weiter."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biểu đồ sẽ hiện sau vài bài viết. Bạn cứ viết tiếp nhé."
           }
         }
       }
@@ -1723,6 +2749,12 @@
             "state" : "translated",
             "value" : "Erneut versuchen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử lại"
+          }
         }
       }
     },
@@ -1732,6 +2764,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lieber tippen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gõ bàn phím"
           }
         }
       }
@@ -1743,6 +2781,12 @@
             "state" : "translated",
             "value" : "Getippt"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gõ phím"
+          }
         }
       }
     },
@@ -1752,6 +2796,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Andere E-Mail verwenden"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng email khác"
           }
         }
       }
@@ -1763,6 +2813,12 @@
             "state" : "translated",
             "value" : "Verben mit Präposition"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Động từ đi với giới từ"
+          }
         }
       }
     },
@@ -1772,6 +2828,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản"
           }
         }
       }
@@ -1783,6 +2845,12 @@
             "state" : "translated",
             "value" : "Gesprochen"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giọng nói"
+          }
         }
       }
     },
@@ -1792,6 +2860,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wir haben einen Link an %@ geschickt. Öffne ihn auf diesem iPhone, um dich anzumelden."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chúng tôi đã gửi liên kết đến %@. Mở liên kết trên iPhone này để đăng nhập."
           }
         }
       }
@@ -1803,6 +2877,12 @@
             "state" : "translated",
             "value" : "Wir schicken dir einen Anmeldelink per E-Mail. Öffne ihn auf diesem iPhone. Kein Passwort nötig."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chúng tôi sẽ gửi liên kết đăng nhập qua email. Mở liên kết trên iPhone này, không cần mật khẩu."
+          }
         }
       }
     },
@@ -1812,6 +2892,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Woche"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuần"
           }
         }
       }
@@ -1823,6 +2909,12 @@
             "state" : "translated",
             "value" : "Was gespeichert wird"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu được lưu"
+          }
         }
       }
     },
@@ -1833,6 +2925,12 @@
             "state" : "translated",
             "value" : "Was stimmt nicht?"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câu này sai ở đâu?"
+          }
         }
       }
     },
@@ -1842,6 +2940,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wenn du einen Eintrag speicherst, wird sein Text an einen KI-Dienst gesendet, der dein Deutsch prüft."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bạn lưu bài, nội dung bài được gửi đến một dịch vụ AI để kiểm tra tiếng Đức của bạn."
           }
         }
       }
@@ -1854,6 +2958,12 @@
             "state" : "translated",
             "value" : "Schau dir das noch einmal an"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nên xem lại"
+          }
         }
       }
     },
@@ -1865,6 +2975,12 @@
             "state" : "translated",
             "value" : "Schreib vor dem Speichern mindestens ein Wort."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn viết ít nhất một từ rồi hãy lưu nhé."
+          }
         }
       }
     },
@@ -1874,6 +2990,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schreib jeden Tag einen Eintrag auf Deutsch. Sanfte Korrekturen gibt es am Rand."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi ngày viết một bài bằng tiếng Đức. Lỗi được sửa nhẹ nhàng ngay bên lề."
           }
         }
       }
@@ -1885,6 +3007,12 @@
             "state" : "translated",
             "value" : "Schreib heute, um eine neue Serie zu starten."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viết bài hôm nay để bắt đầu chuỗi mới."
+          }
         }
       }
     },
@@ -1894,6 +3022,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du kannst das jederzeit ändern."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn có thể đổi bất cứ lúc nào."
           }
         }
       }
@@ -1905,6 +3039,12 @@
             "state" : "translated",
             "value" : "Das war für dich nicht so leicht"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần này bạn còn hay sai"
+          }
         }
       }
     },
@@ -1914,6 +3054,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du bekommst eine Korrektur pro Tag. Diese gehört zu deinem Text vor der Bearbeitung."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi ngày bạn được sửa bài một lần. Phần sửa này là cho bài trước khi bạn chỉnh sửa."
           }
         }
       }
@@ -1925,6 +3071,12 @@
             "state" : "translated",
             "value" : "Du bekommst eine Korrektur pro Tag. Schreib deinen Eintrag also fertig, bevor du speicherst."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi ngày bạn được sửa bài một lần, nên hãy viết xong rồi mới lưu nhé."
+          }
         }
       }
     },
@@ -1934,6 +3086,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beim Üben klappt es, beim Schreiben noch nicht immer."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi luyện tập bạn làm đúng, nhưng khi viết vẫn còn sai."
           }
         }
       }
@@ -1945,6 +3103,12 @@
             "state" : "translated",
             "value" : "Du hast geschrieben"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn viết"
+          }
         }
       }
     },
@@ -1954,6 +3118,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du hast die Korrektur für heute schon genutzt. Dein Eintrag ist gespeichert, und morgen gibt es eine neue."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã dùng lượt sửa bài hôm nay. Bài của bạn đã được lưu, và ngày mai bạn sẽ có lượt mới."
           }
         }
       }
@@ -1965,6 +3135,12 @@
             "state" : "translated",
             "value" : "du@beispiel.de"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ban@example.com"
+          }
         }
       }
     },
@@ -1974,6 +3150,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Antwort: %1$@. Richtig ist: %2$@."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn chọn: %1$@. Đáp án đúng: %2$@."
           }
         }
       }
@@ -1985,6 +3167,12 @@
             "state" : "translated",
             "value" : "Deine Antworten sind auf diesem Gerät gespeichert und werden später übertragen."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câu trả lời của bạn đã được lưu trên máy này và sẽ đồng bộ sau."
+          }
         }
       }
     },
@@ -1994,6 +3182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Einträge werden auf unserem Server gespeichert. So werden sie synchronisiert und bleiben sicher, auch wenn du dein Handy verlierst."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài viết của bạn được lưu trên máy chủ của chúng tôi, nên vẫn đồng bộ và không bị mất nếu bạn mất điện thoại."
           }
         }
       }
@@ -2005,6 +3199,12 @@
             "state" : "translated",
             "value" : "Deine Einträge werden auf unserem Server gespeichert. Beim Speichern wird der Text zur Korrektur an einen KI-Dienst gesendet."
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài viết của bạn được lưu trên máy chủ của chúng tôi. Khi bạn lưu, nội dung bài được gửi đến một dịch vụ AI để sửa lỗi."
+          }
         }
       }
     },
@@ -2014,6 +3214,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dein erster Eintrag wartet. Schon ein Satz zählt."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài đầu tiên đang chờ bạn. Chỉ một câu cũng được."
           }
         }
       }
@@ -2025,6 +3231,12 @@
             "state" : "translated",
             "value" : "Dein Deutschniveau"
           }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trình độ tiếng Đức của bạn"
+          }
         }
       }
     },
@@ -2034,6 +3246,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Ergebnisse erscheinen hier nach deiner ersten Übungsrunde."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết quả sẽ hiện ở đây sau lượt luyện tập đầu tiên."
           }
         }
       }
