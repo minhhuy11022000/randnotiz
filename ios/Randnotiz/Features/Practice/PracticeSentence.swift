@@ -15,6 +15,7 @@ struct PracticeSentence: View {
         /// The learner's first choice while the second step is open. Neutral, so it does
         /// not say yet whether it is right.
         case chosen(String)
+        /// The right answer, or the one word of it that the learner got right.
         case right(String)
         /// A wrong choice, struck through. The right words follow as `correction`.
         case wrong(String)
@@ -48,10 +49,10 @@ struct PracticeSentence: View {
     private var answer: [Piece] {
         guard let mistake = item.mistake else { return [.right(item.question.answerText)] }
         return [
-            mistake.before.map { .word($0) },
+            mistake.before.map { .right($0) },
             .wrong(mistake.wrong),
             .correction(mistake.right),
-            mistake.after.map { .word($0) },
+            mistake.after.map { .right($0) },
         ].compactMap { $0 }
     }
 
