@@ -46,9 +46,13 @@ struct PracticeSentence: View {
     }
 
     private var answer: [Piece] {
-        let right = item.question.answerText
-        guard let wrong = item.wrongText else { return [.right(right)] }
-        return [.wrong(wrong), .correction(right)]
+        guard let mistake = item.mistake else { return [.right(item.question.answerText)] }
+        return [
+            mistake.before.map { .word($0) },
+            .wrong(mistake.wrong),
+            .correction(mistake.right),
+            mistake.after.map { .word($0) },
+        ].compactMap { $0 }
     }
 
     private func words(_ text: String) -> [Piece] {
@@ -124,17 +128,22 @@ struct PracticeSentence: View {
     }
 }
 
-/// "für → auf den": the wrong part of the learner's answer struck through, then the whole right answer.
+/// "für den → auf den": the learner's answer with its wrong part struck through, then the right one.
 struct PracticeAnswerChange: View {
     let item: PracticeRound.Item
 
     var body: some View {
-        if let chosen = item.chosenText, let wrong = item.wrongText {
+        if let chosen = item.chosenText, let mistake = item.mistake {
             let answer = item.question.answerText
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(verbatim: wrong)
-                    .strikethrough()
-                    .foregroundStyle(Theme.Colors.mistake)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    if let before = mistake.before { Text(verbatim: before) }
+                    Text(verbatim: mistake.wrong)
+                        .strikethrough()
+                        .foregroundStyle(Theme.Colors.mistake)
+                    if let after = mistake.after { Text(verbatim: after) }
+                }
+                .foregroundStyle(Theme.Colors.secondaryText)
                 Image(systemName: "arrow.right")
                     .font(.caption)
                     .foregroundStyle(Theme.Colors.secondaryText)
