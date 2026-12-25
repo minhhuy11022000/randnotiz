@@ -71,7 +71,7 @@ struct CorrectionResult: Codable, Hashable, Sendable {
         case corrections
     }
 
-    /// Whether the entry was edited after this correction. It stays, because there is one a day.
+    /// Whether the entry was edited after this correction. It stays until a new one replaces it.
     func isOutdated(for entry: Entry) -> Bool {
         sourceText.map { $0 != entry.originalText } ?? false
     }
@@ -82,6 +82,6 @@ enum CorrectionOutcome: Hashable, Sendable {
     case corrected(CorrectionResult)
     /// The AI call failed or returned an invalid response. The entry is still saved.
     case unavailable
-    /// Today's correction was already made. The server allows one per person per day.
+    /// The server won't correct again: the day's two corrections were made, or this text has one.
     case limitReached
 }

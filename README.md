@@ -72,7 +72,7 @@ Every new table with user data needs `references auth.users(id) on delete cascad
 
 1. checks the caller's access token and that the entry is theirs,
 2. loads the active prompt from `prompt_versions` (canonical text in `backend/prompts/`),
-3. takes the user's one correction for the day (`claim_correction_turn()`), or stops with `{"status":"unavailable","reason":"daily_limit"}`,
+3. takes one of the user's two corrections for the day (`claim_correction_turn()`), or stops with `{"status":"unavailable","reason":"daily_limit"}`,
 4. calls the model through `callModel(provider, model, messages)` in `functions/_shared/model-adapter.ts`,
 5. validates the JSON against schema version 1 and retries once, then drops copies of a correction beyond the number of times its fragment occurs in the entry,
 6. returns `{"status":"unavailable"}` if both attempts fail, stores nothing and gives the turn back,
@@ -83,11 +83,11 @@ Every correction names a rule from the taxonomy in `backend/prompts/taxonomy-v1.
 
 Only the function writes `error_events`, `ai_call_logs` and corrections. The app cannot.
 
-### One correction a day
+### Two corrections a day
 
-Each person gets one correction a day. The server enforces it with `correction_turns` (migration `0011`); the app only shows it. The day is the entry's date, so it follows the user's own time zone. A failed AI call doesn't count, but after 10 failed requests the server stops trying for that day. Editing an entry keeps its correction, together with the text it was made for (`entries.corrected_source`).
+Each person gets two corrections a day. The server enforces it with `correction_turns` (migrations `0011` and `0015`, where `c_daily_limit` sets the number); the app only shows it. The day is the entry's date, so it follows the user's own time zone. A failed AI call doesn't count, but after 10 failed requests the server stops trying for that day. Saving the same text again costs nothing. Editing an entry keeps its correction until the new one is stored, together with the text it was made for (`entries.corrected_source`).
 
-To test again on the same day, give yourself a new turn in the SQL Editor, then save the entry in the app:
+To test again on the same day, give yourself new turns in the SQL Editor, then save the entry in the app:
 
 ```sql
 delete from public.correction_turns

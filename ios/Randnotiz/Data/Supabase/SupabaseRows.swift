@@ -85,7 +85,7 @@ struct EntryRow: Decodable, Sendable {
 }
 
 /// The body of the upsert that creates or replaces today's entry. It leaves the stored
-/// correction out, so an edit keeps it: there is only one correction a day.
+/// correction out, so an edit keeps it until a new one replaces it: corrections are limited per day.
 struct EntryUpsert: Encodable, Sendable {
     let userID: UUID
     let originalText: String

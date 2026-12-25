@@ -43,7 +43,7 @@ export type CallLog = {
   errorDetail: string | null;
 };
 
-/** What claiming the day's correction answers. See claim_correction_turn() in migration 0011. */
+/** What claiming the day's correction answers. See claim_correction_turn() in migration 0015. */
 export type TurnClaim = "claimed" | "used" | "in_progress" | "too_many_attempts" | "not_today";
 
 export interface Store {
@@ -52,7 +52,7 @@ export interface Store {
   /** The entry, only if it belongs to the user. */
   loadEntry(entryId: string, userId: string): Promise<EntryRecord | null>;
   loadActivePrompt(): Promise<PromptVersion | null>;
-  /** Takes the user's one correction for the entry's day. Ask before calling the model. */
+  /** Takes one of the user's two corrections for the entry's day. Ask before calling the model. */
   claimTurn(userId: string, entryId: string): Promise<TurnClaim>;
   /** Gives the turn back when no correction was stored. saveCorrection uses it up. */
   releaseTurn(userId: string, entryId: string): Promise<void>;
@@ -104,7 +104,7 @@ export async function handleRequest(request: Request, deps: Deps): Promise<Respo
     return unavailable("no_prompt");
   }
 
-  // 3. One correction per person per day.
+  // 3. Two corrections per person per day.
   const claim = await deps.store.claimTurn(userId, entry.id);
   if (claim !== "claimed") return unavailable(claim === "used" ? "daily_limit" : claim);
 

@@ -2,38 +2,46 @@ import Foundation
 import Testing
 @testable import Randnotiz
 
-/// One correction per person per day. The server enforces it; the mock behaves the same.
+/// Two corrections per person per day. The server enforces it; the mock behaves the same.
 struct CorrectionLimitTests {
     private let backend = MockBackend(options: .init(latency: .zero), seeded: false)
 
-    @Test func anEditAfterTheCorrectionKeepsItAndItsSource() async throws {
-        let first = try await backend.save(text: "Heute ich bin froh.", inputMethod: .typed)
-        guard case .corrected(let original) = await backend.correction(for: first, reuseStored: false) else {
-            Issue.record("Expected a correction")
-            return
+    /// Saves `text` and returns what the correction screen then shows.
+    private func saveAndCorrect(_ text: String, reuseStored: Bool = false) async throws -> (Entry, CorrectionResult) {
+        let entry = try await backend.save(text: text, inputMethod: .typed)
+        guard case .corrected(let result) = await backend.correction(for: entry, reuseStored: reuseStored) else {
+            throw RandnotizError.notFound
         }
+        return (entry, result)
+    }
+
+    @Test func anEditGetsTheSecondCorrectionAlsoWhenOpenedLater() async throws {
+        let (first, original) = try await saveAndCorrect("Heute ich bin froh.")
         #expect(!original.isOutdated(for: first))
 
-        let edited = try await backend.save(text: "Heute ich bin sehr froh.", inputMethod: .typed)
-        guard case .corrected(let kept) = await backend.correction(for: edited, reuseStored: false) else {
-            Issue.record("Expected the first correction")
-            return
-        }
+        // "See corrections" must not stop at the stored correction of the earlier text.
+        let (edited, second) = try await saveAndCorrect("Heute ich bin sehr froh.", reuseStored: true)
+        #expect(second.correctedText == "Heute bin ich sehr froh.")
+        #expect(!second.isOutdated(for: edited))
+    }
+
+    @Test func anEditAfterBothCorrectionsKeepsTheLastOneAndItsSource() async throws {
+        _ = try await saveAndCorrect("Heute ich bin müde.")
+        _ = try await saveAndCorrect("Heute ich bin froh.")
+        let (edited, kept) = try await saveAndCorrect("Heute ich bin sehr froh.")
         #expect(kept.correctedText == "Heute bin ich froh.")
         #expect(kept.sourceText == "Heute ich bin froh.")
         #expect(kept.isOutdated(for: edited))
         #expect(try await backend.fetchEvents(since: .distantPast).count == 1)
     }
 
-    @Test func savingTheSameTextAgainIsNotOutdated() async throws {
-        let entry = try await backend.save(text: "Heute ich bin froh.", inputMethod: .typed)
-        _ = await backend.correction(for: entry, reuseStored: false)
-        let again = try await backend.save(text: entry.originalText, inputMethod: .typed)
-        guard case .corrected(let result) = await backend.correction(for: again, reuseStored: false) else {
-            Issue.record("Expected the first correction")
-            return
-        }
+    @Test func savingTheSameTextAgainCostsNothing() async throws {
+        _ = try await saveAndCorrect("Heute ich bin froh.")
+        let (again, result) = try await saveAndCorrect("Heute ich bin froh.")
         #expect(!result.isOutdated(for: again))
+        // The second correction is still there.
+        let (_, second) = try await saveAndCorrect("Heute ich bin sehr froh.")
+        #expect(second.correctedText == "Heute bin ich sehr froh.")
     }
 
     @Test func aFailedCorrectionDoesNotUseUpTheTurn() async throws {

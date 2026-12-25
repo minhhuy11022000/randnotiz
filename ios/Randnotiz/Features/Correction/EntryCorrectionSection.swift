@@ -26,7 +26,7 @@ struct EntryCorrectionSection: View {
             case .limitReached:
                 GentleNote(
                     systemImage: "calendar",
-                    text: "You've used today's correction. Your entry is saved, and you can get a new one tomorrow."
+                    text: "You've used both corrections for today. Your entry is saved, and you can get new ones tomorrow."
                 )
                 textCard(Text(entry.originalText))
 
@@ -35,7 +35,7 @@ struct EntryCorrectionSection: View {
                 if isOutdated {
                     GentleNote(
                         systemImage: "calendar",
-                        text: "You get one correction a day. This one is for your text before the edit."
+                        text: "You get two corrections a day. This one is for your text before the edit."
                     )
                 }
 

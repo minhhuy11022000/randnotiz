@@ -68,7 +68,7 @@ struct SupabaseRowTests {
             updatedAt: "2026-12-10T15:50:56.386Z"
         )
         let object = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(row)) as? [String: Any])
-        // There is one correction a day, so a second save must not clear it.
+        // Corrections are limited per day, so a second save must not clear the stored one.
         #expect(!object.keys.contains("corrected_text"))
         #expect(!object.keys.contains("corrections"))
         #expect(object["entry_date"] as? String == "2026-12-10")

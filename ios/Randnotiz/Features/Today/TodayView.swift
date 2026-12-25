@@ -42,7 +42,7 @@ private struct TodayContent: View {
             if model.phase == .editing, !model.isEditingSavedEntry {
                 GentleNote(
                     systemImage: "sparkles",
-                    text: "You get one correction a day, so finish your entry before you save."
+                    text: "You get two corrections a day, so finish your entry before you save."
                 )
                 .padding(.horizontal, 4)
                 .padding(.bottom, 12)

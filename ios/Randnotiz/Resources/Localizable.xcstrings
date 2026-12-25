@@ -3080,34 +3080,34 @@
         }
       }
     },
-    "You get one correction a day. This one is for your text before the edit." : {
+    "You get two corrections a day. This one is for your text before the edit." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du bekommst eine Korrektur pro Tag. Diese gehört zu deinem Text vor der Bearbeitung."
+            "value" : "Du bekommst zwei Korrekturen pro Tag. Diese gehört zu deinem Text vor der Bearbeitung."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mỗi ngày bạn được sửa bài một lần. Phần sửa này là cho bài trước khi bạn chỉnh sửa."
+            "value" : "Mỗi ngày bạn được sửa bài hai lần. Phần sửa này là cho bài trước khi bạn chỉnh sửa."
           }
         }
       }
     },
-    "You get one correction a day, so finish your entry before you save." : {
+    "You get two corrections a day, so finish your entry before you save." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du bekommst eine Korrektur pro Tag. Schreib deinen Eintrag also fertig, bevor du speicherst."
+            "value" : "Du bekommst zwei Korrekturen pro Tag. Schreib deinen Eintrag also fertig, bevor du speicherst."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mỗi ngày bạn được sửa bài một lần, nên hãy viết xong rồi mới lưu nhé."
+            "value" : "Mỗi ngày bạn được sửa bài hai lần, nên hãy viết xong rồi mới lưu nhé."
           }
         }
       }
@@ -3144,18 +3144,18 @@
         }
       }
     },
-    "You've used today's correction. Your entry is saved, and you can get a new one tomorrow." : {
+    "You've used both corrections for today. Your entry is saved, and you can get new ones tomorrow." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast die Korrektur für heute schon genutzt. Dein Eintrag ist gespeichert, und morgen gibt es eine neue."
+            "value" : "Du hast beide Korrekturen für heute schon genutzt. Dein Eintrag ist gespeichert, und morgen gibt es neue."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bạn đã dùng lượt sửa bài hôm nay. Bài của bạn đã được lưu, và ngày mai bạn sẽ có lượt mới."
+            "value" : "Bạn đã dùng hết hai lượt sửa bài hôm nay. Bài của bạn đã được lưu, và ngày mai bạn sẽ có lượt mới."
           }
         }
       }
