@@ -28,6 +28,7 @@ struct PracticeQuestionTests {
          "plural":false,"grammatical_case":"accusative","two_way_use":"direction","verb_phrase":null,
          "phrase":"etwas an die Wand hängen","phrase_en":"to hang something on the wall","phrase_de":"x",
          "phrase_vi":"treo cái gì lên tường",
+         "sentence_en":"I'm hanging the picture on the wall.","sentence_vi":"Tôi treo bức tranh lên tường.",
          "source":"curated","status":"active","sentence_key":"x","generation_run_id":null,
          "created_at":"2026-12-24T09:00:00+00:00","updated_at":"2026-12-24T09:00:00+00:00"}
         """
@@ -36,6 +37,8 @@ struct PracticeQuestionTests {
         #expect(decoded.twoWayUse == .direction)
         #expect(decoded.phraseEnglish == "to hang something on the wall")
         #expect(decoded.phraseVietnamese == "treo cái gì lên tường")
+        #expect(decoded.sentenceEnglish == "I'm hanging the picture on the wall.")
+        #expect(decoded.sentenceVietnamese == "Tôi treo bức tranh lên tường.")
         #expect(decoded.finishedSentence == "Ich hänge das Bild an die Wand.")
     }
 
@@ -212,6 +215,20 @@ struct PracticeExplanationTests {
         var bus = try question("Ich fahre")
         bus.phrase = nil
         #expect(PracticeExplanation.meaning(of: bus, in: .english) == .init(phrase: "mit", meaning: "with, by (transport)"))
+    }
+
+    @Test func theSentenceIsTranslatedIntoTheInterfaceLanguage() throws {
+        let bus = try question("Ich warte")
+        #expect(PracticeExplanation.translation(of: bus, in: .english) == "I've been waiting for the bus for a long time.")
+        #expect(PracticeExplanation.translation(of: bus, in: .vietnamese) == "Tôi đợi xe buýt lâu lắm rồi.")
+        // The sentence is German already, so there is nothing to show.
+        #expect(PracticeExplanation.translation(of: bus, in: .german) == nil)
+    }
+
+    @Test func withoutAStoredTranslationThereIsNone() throws {
+        var bus = try question("Ich warte")
+        bus.sentenceEnglish = nil
+        #expect(PracticeExplanation.translation(of: bus, in: .english) == nil)
     }
 
     @Test func contractionLine() throws {

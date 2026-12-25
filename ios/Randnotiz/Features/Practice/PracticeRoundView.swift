@@ -185,6 +185,10 @@ private struct PracticeQuestionView: View {
                         .foregroundStyle(Theme.Colors.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                if let translation = PracticeExplanation.translation(of: item.question, in: language) {
+                    // The id hides the translation again for every new question.
+                    PracticeTranslation(text: translation).id(item.question.id)
+                }
             }
         }
     }
@@ -240,6 +244,37 @@ private struct PracticeQuestionView: View {
         var result = AttributedString(text)
         result.languageIdentifier = "de"
         return result
+    }
+}
+
+/// What the whole sentence means, hidden until the learner asks for it.
+private struct PracticeTranslation: View {
+    let text: String
+
+    @State private var isShown = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                isShown.toggle()
+            } label: {
+                Label(
+                    isShown ? "Hide sentence meaning" : "Show sentence meaning",
+                    systemImage: isShown ? "eye.slash" : "eye"
+                )
+                .font(Theme.Fonts.sans(14, .medium, relativeTo: .footnote))
+                .foregroundStyle(Theme.Colors.accent)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            if isShown {
+                Text(verbatim: text)
+                    .font(Theme.Fonts.body)
+                    .foregroundStyle(Theme.Colors.primaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 

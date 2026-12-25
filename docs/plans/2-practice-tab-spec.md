@@ -153,6 +153,9 @@ Built in the app from the question's stored facts, in the interface language.
   - Case topics: each question has its own phrase in the columns `phrase`, `phrase_en`, `phrase_de` and `phrase_vi`. The source is `backend/practice/meanings-v1.txt`. `backend/scripts/build_practice_meanings.ts` turns it into migrations `0012_practice_meanings.sql` and `0013_practice_meanings_vi.sql`.
   - A case question without a phrase shows the gloss of its preposition: "mit: with, by (transport)".
   - Claude wrote the meanings. No German or Vietnamese speaker has read them yet.
+- **Sentence meaning.** At the bottom of the card, after right and wrong answers alike, "Show sentence meaning" shows the whole sentence in English or Vietnamese, whichever the interface uses. It is hidden until the learner taps, and again on every new question (Dylan, 2026-12-25). With the German interface there is no button.
+  - The columns are `sentence_en` and `sentence_vi`. The source is `backend/practice/translations-v1.txt`. `backend/scripts/build_practice_translations.ts` turns it into migration `0016_practice_sentence_translations.sql`. A question without a translation shows no button.
+  - Claude wrote the translations. No English or Vietnamese speaker has read them yet.
 - **Vietnamese** uses the same templates and the German names of the cases: "“warten” đi với “auf” + Akkusativ." The texts are in `PracticeExplanation.swift`.
 - After a contraction, add "an + dem = am".
 - With *mein*, *ein* and so on, the last part shows that article: "mein Chef → meinem Chef".
@@ -295,7 +298,7 @@ Reply format, enforced with a strict JSON schema:
 
 `article` is the dictionary form (*der*, *ein*, *mein* …). `noun` is the form in the sentence, such as *Kindern*, and `noun_base` the nominative with its definite article, such as *die Kinder*. `use` is `direction`, `place` or `time` for two-way prepositions, else `null`. Groq's strict mode needs every field listed as required, so unused fields are `null`.
 
-For case topics the format also needs `phrase`, `phrase_en`, `phrase_de` and `phrase_vi` (section 3.5). For verb and noun topics they stay `null`.
+For case topics the format also needs `phrase`, `phrase_en`, `phrase_de` and `phrase_vi` (section 3.5). For verb and noun topics they stay `null`. Every question also needs `sentence_en` and `sentence_vi`.
 
 ### 5.3 Check
 

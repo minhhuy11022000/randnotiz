@@ -85,6 +85,9 @@ struct PracticeQuestion: Identifiable, Codable, Hashable, Sendable {
     var phraseEnglish: String? = nil
     var phraseGerman: String? = nil
     var phraseVietnamese: String? = nil
+    /// The finished sentence in other languages. `nil` before migration 0016.
+    var sentenceEnglish: String? = nil
+    var sentenceVietnamese: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case id, topic, level, sentence, preposition, determiner, article, gender, plural
@@ -98,6 +101,8 @@ struct PracticeQuestion: Identifiable, Codable, Hashable, Sendable {
         case phraseEnglish = "phrase_en"
         case phraseGerman = "phrase_de"
         case phraseVietnamese = "phrase_vi"
+        case sentenceEnglish = "sentence_en"
+        case sentenceVietnamese = "sentence_vi"
     }
 
     private static let gaps = "{prep} {det}"

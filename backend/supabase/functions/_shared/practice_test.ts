@@ -24,6 +24,11 @@ import {
   VIETNAMESE_MIGRATION,
   vietnameseSQL,
 } from "../../../scripts/build_practice_meanings.ts";
+import {
+  loadTranslations,
+  TRANSLATIONS_MIGRATION,
+  translationsSQL,
+} from "../../../scripts/build_practice_translations.ts";
 
 const syllabus = await loadSyllabus();
 const banks = await Promise.all(BANKS.map((bank) => loadBank(bank, syllabus)));
@@ -233,6 +238,18 @@ Deno.test("every question has a meaning for its phrase", async () => {
   }
   assertEquals(await Deno.readTextFile(MEANINGS_MIGRATION), meaningsSQL(meanings));
   assertEquals(await Deno.readTextFile(VIETNAMESE_MIGRATION), vietnameseSQL(meanings));
+});
+
+Deno.test("every sentence of the banks has an English and a Vietnamese translation", async () => {
+  const translations = await loadTranslations();
+  const sentences = banks.flat()
+    .map((r) => r.sentence.replace("{prep}", r.preposition).replace("{det}", r.determiner));
+  assertEquals(translations.map((t) => t.sentence).sort(), sentences.sort());
+  for (const { sentence, en, vi } of translations) {
+    // A question stays a question, which also catches a translation on the wrong line.
+    assertEquals([en.endsWith("?"), vi.endsWith("?")], Array(2).fill(sentence.endsWith("?")), sentence);
+  }
+  assertEquals(await Deno.readTextFile(TRANSLATIONS_MIGRATION), translationsSQL(translations));
 });
 
 Deno.test("the bank migrations match the banks", async () => {

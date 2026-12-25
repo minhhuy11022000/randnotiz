@@ -308,6 +308,7 @@ The suggested topic is not repeated in "All topics".
 | Finished, both right | P3c |
 | Finished, a mistake | In the sentence, the wrong word is struck through in red and the right one follows in soft yellow: "Ich warte schon lange ~~für~~ auf den Bus." A word that was right is semibold in `accent`, as in a right answer: "zahlt **außer** ~~das~~ dem Gehalt". With a contraction the whole answer is corrected: "~~in dem~~" shows as "~~im~~ am". The card shows "~~für~~ den → auf den" and the explanation. |
 | Meaning | After right and wrong answers, the card first says what the whole phrase means, with the phrase in semibold: "**aus etwas stammen:** to come from something". The rule follows below it. |
+| Sentence meaning | The last line of the card is a button in `accent` with an eye icon: "Show sentence meaning". A tap shows the whole sentence in the interface language below it, and the button says "Hide sentence meaning" with a crossed-out eye. Hidden again on every new question. Not there with the German interface. |
 | Contraction | The sentence shows "am Ausflug". The card adds "an + dem = am". |
 | Reported | The link becomes "Reported. Thank you!" with a check and cannot be tapped again. |
 | Last question | The button says "See result" instead of "Next" |
@@ -399,6 +400,7 @@ The interface exists in English, German (informal "du") and Vietnamese ("bạn")
 | Richtig! | Richtig! |
 | Not quite | Nicht ganz |
 | Next / See result | Weiter / Ergebnis ansehen |
+| Show sentence meaning / Hide sentence meaning | (not shown in German) |
 | Report a problem | Problem melden |
 | Reported. Thank you! | Gemeldet. Danke! |
 | What's wrong? | Was stimmt nicht? |

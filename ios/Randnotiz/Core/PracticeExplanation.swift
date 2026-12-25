@@ -31,6 +31,16 @@ enum PracticeExplanation {
             .map { Meaning(phrase: question.preposition, meaning: $0) }
     }
 
+    /// The whole sentence in the interface language, shown only on request. `nil` in German,
+    /// because the sentence is German already.
+    static func translation(of question: PracticeQuestion, in language: AppLanguage) -> String? {
+        switch language {
+        case .english: question.sentenceEnglish
+        case .german: nil
+        case .vietnamese: question.sentenceVietnamese
+        }
+    }
+
     /// The rule behind the answer in one or two short lines, in the interface language.
     static func lines(for question: PracticeQuestion, in language: AppLanguage) -> [String] {
         var lines = [rule(for: question, in: language) + " " + change(of: question, in: language)]

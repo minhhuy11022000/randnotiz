@@ -1,0 +1,746 @@
+# What each whole sentence of the question banks means, in English and Vietnamese
+# (docs/plans/2-practice-tab-spec.md, section 3.5). The app shows it only on request.
+#
+# Each line is: finished sentence as in the question bank | English | Vietnamese
+# Written by Claude, not yet read by a German or Vietnamese speaker.
+#
+# After a change, run:
+#   deno run --allow-read --allow-write backend/scripts/build_practice_translations.ts
+
+## case_dative A1
+Ich fahre mit dem Bus zur Arbeit. | I take the bus to work. | Tôi đi làm bằng xe buýt.
+Ich wohne bei meinen Eltern. | I live with my parents. | Tôi sống cùng bố mẹ.
+Heute gehe ich zu der Ärztin. | I'm going to the doctor today. | Hôm nay tôi đi khám bác sĩ.
+Sie kommt aus der Schweiz. | She comes from Switzerland. | Cô ấy đến từ Thụy Sĩ.
+Er lernt seit einem Jahr Deutsch. | He has been learning German for a year. | Anh ấy học tiếng Đức được một năm rồi.
+Wir trinken nach dem Essen einen Kaffee. | We have a coffee after the meal. | Chúng tôi uống cà phê sau bữa ăn.
+Das ist ein Foto von meiner Schwester. | This is a photo of my sister. | Đây là ảnh của chị gái tôi.
+Er arbeitet bei einer Bank. | He works for a bank. | Anh ấy làm việc ở một ngân hàng.
+Wir fahren am Samstag zu unserer Oma. | We're going to see our grandma on Saturday. | Thứ Bảy chúng tôi đến thăm bà.
+Ich telefoniere heute mit meinem Bruder. | I'm talking to my brother on the phone today. | Hôm nay tôi gọi điện cho anh trai tôi.
+Er nimmt die Milch aus dem Kühlschrank. | He takes the milk out of the fridge. | Anh ấy lấy sữa ra khỏi tủ lạnh.
+Das Kind spielt mit dem Ball. | The child is playing with the ball. | Đứa bé đang chơi với quả bóng.
+Die Kinder kommen um eins aus der Schule. | The children come home from school at one o'clock. | Bọn trẻ đi học về lúc một giờ.
+Ich schreibe mit einem Bleistift. | I write with a pencil. | Tôi viết bằng bút chì.
+Meine Tante wohnt seit einer Woche in Köln. | My aunt has been living in Cologne for a week. | Dì tôi sống ở Köln được một tuần rồi.
+Ich trinke Tee mit einer Freundin. | I'm having tea with a friend. | Tôi uống trà với một cô bạn.
+Mein Mann ist heute bei dem Zahnarzt. | My husband is at the dentist's today. | Hôm nay chồng tôi ở chỗ nha sĩ.
+Das Geschenk ist von meinem Vater. | The present is from my father. | Món quà này là của bố tôi tặng.
+Wir gehen nach dem Kurs ins Café. | We're going to the café after class. | Sau giờ học chúng tôi đi quán cà phê.
+Sie fährt mit dem Fahrrad zur Schule. | She rides her bike to school. | Cô ấy đi học bằng xe đạp.
+
+## case_accusative A1
+Das Geschenk ist für die Lehrerin. | The present is for the teacher. | Món quà này dành cho cô giáo.
+Er geht heute ohne seine Frau ins Kino. | He is going to the cinema without his wife today. | Hôm nay anh ấy đi xem phim mà không có vợ đi cùng.
+Wir laufen jeden Morgen durch den Park. | We run through the park every morning. | Sáng nào chúng tôi cũng chạy bộ qua công viên.
+Die Kinder sitzen um den Tisch. | The children are sitting around the table. | Bọn trẻ ngồi quanh bàn.
+Ich kaufe Blumen für meine Mutter. | I'm buying flowers for my mother. | Tôi mua hoa cho mẹ.
+Der Kuchen ist für die Kinder. | The cake is for the children. | Cái bánh này dành cho bọn trẻ.
+Ich kann ohne meine Brille nicht lesen. | I can't read without my glasses. | Không có kính thì tôi không đọc được.
+Er kommt heute ohne seinen Sohn. | He is coming without his son today. | Hôm nay anh ấy đến mà không có con trai đi cùng.
+Wir gehen durch die Stadt. | We walk through the city. | Chúng tôi đi dạo qua thành phố.
+Sie braucht einen Stuhl für das Kinderzimmer. | She needs a chair for the children's room. | Cô ấy cần một cái ghế cho phòng trẻ em.
+Der Hund läuft um das Haus. | The dog runs around the house. | Con chó chạy quanh nhà.
+Ich suche ein Geschenk für einen Freund. | I'm looking for a present for a friend. | Tôi đang tìm quà cho một người bạn.
+Das Buch ist für den Deutschkurs. | The book is for the German course. | Quyển sách này dùng cho khóa học tiếng Đức.
+Die Katze springt durch das Fenster. | The cat jumps through the window. | Con mèo nhảy qua cửa sổ.
+Ich gehe nie ohne mein Handy aus dem Haus. | I never leave the house without my phone. | Tôi không bao giờ ra khỏi nhà mà không mang điện thoại.
+Wir machen einen Spaziergang um den See. | We go for a walk around the lake. | Chúng tôi đi dạo quanh hồ.
+Ich lerne viel für die Prüfung. | I'm studying a lot for the exam. | Tôi học rất nhiều cho kỳ thi.
+Wir fahren mit dem Auto durch einen Tunnel. | We drive through a tunnel. | Chúng tôi lái xe qua một đường hầm.
+Er kocht heute für seine Familie. | He is cooking for his family today. | Hôm nay anh ấy nấu ăn cho gia đình.
+Sie macht die Übung ohne ihr Wörterbuch. | She does the exercise without her dictionary. | Cô ấy làm bài tập mà không dùng từ điển.
+
+## case_two_way A1
+Das Buch liegt auf dem Tisch. | The book is on the table. | Quyển sách nằm trên bàn.
+Meine Eltern sind in der Küche. | My parents are in the kitchen. | Bố mẹ tôi đang ở trong bếp.
+Das Bild hängt an der Wand. | The picture is hanging on the wall. | Bức tranh treo trên tường.
+Die Kinder spielen in dem Garten. | The children are playing in the garden. | Bọn trẻ đang chơi trong vườn.
+Wir essen heute in einem Restaurant. | We're eating in a restaurant today. | Hôm nay chúng tôi ăn ở nhà hàng.
+Ich warte an der Haltestelle. | I'm waiting at the stop. | Tôi đang đợi ở bến xe.
+Die Milch steht in dem Kühlschrank. | The milk is in the fridge. | Sữa ở trong tủ lạnh.
+Die Katze schläft auf dem Sofa. | The cat is sleeping on the sofa. | Con mèo đang ngủ trên ghế sofa.
+Der Lehrer steht an der Tafel. | The teacher is standing at the board. | Thầy giáo đứng bên bảng.
+Mein Schlüssel ist in meiner Tasche. | My key is in my bag. | Chìa khóa của tôi ở trong túi.
+Meine Schwester ist heute in der Schule. | My sister is at school today. | Hôm nay chị gái tôi ở trường.
+Im Sommer sind wir oft an dem Meer. | In summer we are often at the seaside. | Mùa hè chúng tôi hay ở biển.
+Die Lampe steht auf dem Schreibtisch. | The lamp is on the desk. | Cái đèn đặt trên bàn làm việc.
+Viele Leute sitzen in dem Zug. | Many people are sitting on the train. | Có nhiều người ngồi trên tàu.
+Das Kind sitzt auf dem Stuhl. | The child is sitting on the chair. | Đứa bé ngồi trên ghế.
+Frau Berger arbeitet in einem Büro. | Ms Berger works in an office. | Bà Berger làm việc ở một văn phòng.
+Das Auto steht auf dem Parkplatz. | The car is in the car park. | Chiếc ô tô đậu ở bãi đỗ xe.
+Ich habe die Fotos auf meinem Handy. | I have the photos on my phone. | Tôi có những tấm ảnh đó trong điện thoại.
+Wir wohnen in einer Wohnung. | We live in a flat. | Chúng tôi sống trong một căn hộ.
+Die Kleider sind in dem Schrank. | The clothes are in the wardrobe. | Quần áo ở trong tủ.
+
+## case_dative A2
+Die Apotheke ist gegenüber dem Bahnhof. | The pharmacy is opposite the station. | Hiệu thuốc nằm đối diện nhà ga.
+Das Hotel liegt gegenüber der Kirche. | The hotel is opposite the church. | Khách sạn nằm đối diện nhà thờ.
+Ich arbeite ab dem Sommer in Berlin. | From the summer on, I'll be working in Berlin. | Từ mùa hè tôi sẽ làm việc ở Berlin.
+Wir gehen ab der Haltestelle zu Fuß. | From the stop we go on foot. | Từ bến xe chúng tôi đi bộ.
+Ich bringe das Paket zu der Post. | I'm taking the parcel to the post office. | Tôi mang gói hàng ra bưu điện.
+Wir räumen nach der Party zusammen auf. | We tidy up together after the party. | Sau bữa tiệc chúng tôi cùng nhau dọn dẹp.
+Sie hat seit dem Unfall Angst vor Autos. | She has been afraid of cars since the accident. | Từ sau vụ tai nạn, cô ấy sợ ô tô.
+Das Kleid ist aus einem Geschäft in der Altstadt. | The dress is from a shop in the old town. | Chiếc váy này mua ở một cửa hàng trong khu phố cổ.
+Ich habe die Nachricht von meiner Chefin bekommen. | I got the message from my boss. | Tôi nhận được tin nhắn từ sếp (nữ) của tôi.
+Nina macht ein Praktikum bei einer Zeitung. | Nina is doing an internship at a newspaper. | Nina đang thực tập ở một tòa soạn báo.
+Er ist mit seinen Kollegen in die Kantine gegangen. | He went to the canteen with his colleagues. | Anh ấy đã đi ăn ở căng tin với các đồng nghiệp.
+Wir treffen uns nach der Arbeit im Biergarten. | We're meeting in the beer garden after work. | Chúng tôi gặp nhau ở quán bia ngoài trời sau giờ làm.
+Kommst du morgen zu meiner Feier? | Are you coming to my party tomorrow? | Mai bạn có đến bữa tiệc của tôi không?
+Das Brot ist frisch aus dem Ofen. | The bread is fresh from the oven. | Bánh mì vừa mới ra lò.
+Ich habe seit einem Monat eine neue Wohnung. | I've had a new flat for a month. | Tôi có căn hộ mới được một tháng rồi.
+Er schneidet das Brot mit einem Messer. | He cuts the bread with a knife. | Anh ấy cắt bánh mì bằng dao.
+Wie komme ich zu dem Rathaus? | How do I get to the town hall? | Đi đến tòa thị chính thế nào ạ?
+Sie ist gerade bei ihrer Freundin zu Besuch. | She is visiting her friend at the moment. | Cô ấy đang đến chơi nhà bạn gái.
+Die Tasche ist von meinem Großvater. | The bag is from my grandfather. | Cái túi này là của ông tôi cho.
+Paul hat nach dem Frühstück die Zeitung gelesen. | Paul read the newspaper after breakfast. | Paul đọc báo sau bữa sáng.
+
+## case_accusative A2
+Das Auto ist gegen einen Baum gefahren. | The car drove into a tree. | Chiếc ô tô đã đâm vào một cái cây.
+Ich nehme eine Tablette gegen die Kopfschmerzen. | I'm taking a tablet for the headache. | Tôi uống một viên thuốc chữa đau đầu.
+Unsere Mannschaft spielt morgen gegen den Meister. | Our team is playing against the champions tomorrow. | Ngày mai đội chúng tôi đấu với đội vô địch.
+Wir haben eine Radtour um den Bodensee gemacht. | We went on a bike tour around Lake Constance. | Chúng tôi đã đạp xe một vòng quanh hồ Bodensee.
+Sie spart Geld für eine Reise. | She is saving money for a trip. | Cô ấy đang tiết kiệm tiền cho một chuyến du lịch.
+Er hat die Wohnung ohne einen Makler gefunden. | He found the flat without an estate agent. | Anh ấy tìm được căn hộ mà không cần môi giới.
+Der Weg führt durch einen Wald. | The path leads through a forest. | Con đường dẫn qua một khu rừng.
+Der Ball ist gegen das Fenster geflogen. | The ball hit the window. | Quả bóng bay trúng cửa sổ.
+Ich habe Karten für das Konzert gekauft. | I've bought tickets for the concert. | Tôi đã mua vé xem hòa nhạc.
+Sie ist ohne ihren Koffer in den Zug gestiegen. | She got on the train without her suitcase. | Cô ấy đã lên tàu mà không mang theo va li.
+Wir sind mit dem Fahrrad durch das Dorf gefahren. | We cycled through the village. | Chúng tôi đã đạp xe qua ngôi làng.
+Ich brauche einen Termin für meine Tochter. | I need an appointment for my daughter. | Tôi cần đặt một lịch hẹn cho con gái tôi.
+Dieser Tee hilft gegen den Husten. | This tea helps against the cough. | Loại trà này giúp giảm ho.
+Sie trägt einen Schal um den Hals. | She is wearing a scarf around her neck. | Cô ấy quàng khăn quanh cổ.
+Das Zimmer ist zu klein für unsere Möbel. | The room is too small for our furniture. | Căn phòng quá nhỏ so với đồ đạc của chúng tôi.
+Wir mussten ohne unseren Reiseführer weiterfahren. | We had to travel on without our guide. | Chúng tôi phải đi tiếp mà không có hướng dẫn viên.
+Der Einbrecher ist durch den Keller ins Haus gekommen. | The burglar got into the house through the cellar. | Tên trộm đã vào nhà qua tầng hầm.
+Sie lehnt das Fahrrad gegen die Mauer. | She leans the bike against the wall. | Cô ấy dựa xe đạp vào tường.
+Er hat für den Test die ganze Nacht gelernt. | He studied all night for the test. | Anh ấy đã học cả đêm cho bài kiểm tra.
+Die Kinder tanzen um den Weihnachtsbaum. | The children dance around the Christmas tree. | Bọn trẻ nhảy múa quanh cây thông Noel.
+
+## case_two_way A2
+Ich hänge das Bild an die Wand. | I'm hanging the picture on the wall. | Tôi treo bức tranh lên tường.
+Stell die Flasche bitte in den Kühlschrank. | Please put the bottle in the fridge. | Bạn cất cái chai vào tủ lạnh nhé.
+Er legt die Zeitung auf den Tisch. | He puts the newspaper on the table. | Anh ấy đặt tờ báo lên bàn.
+Die Katze ist vor dem Hund unter das Bett geflohen. | The cat fled from the dog under the bed. | Con mèo chạy trốn con chó xuống gầm giường.
+Der Hund liegt unter dem Tisch. | The dog is lying under the table. | Con chó nằm dưới gầm bàn.
+Wir sind mit dem Auto über die Brücke gefahren. | We drove over the bridge. | Chúng tôi đã lái xe qua cầu.
+Der Parkplatz ist hinter dem Supermarkt. | The car park is behind the supermarket. | Bãi đỗ xe ở phía sau siêu thị.
+Wir treffen uns um acht vor dem Kino. | We're meeting outside the cinema at eight. | Chúng ta gặp nhau lúc tám giờ trước rạp chiếu phim.
+Ich stehe zwischen meinen Brüdern auf dem Foto. | In the photo I'm standing between my brothers. | Trong ảnh, tôi đứng giữa các anh em trai của tôi.
+Die Lampe hängt über dem Esstisch. | The lamp hangs over the dining table. | Cái đèn treo phía trên bàn ăn.
+Die Bank ist neben der Post. | The bank is next to the post office. | Ngân hàng nằm bên cạnh bưu điện.
+Setz dich doch neben deine Schwester. | Come and sit next to your sister. | Bạn ngồi xuống cạnh chị gái bạn đi.
+Ich war vor einem Jahr in Wien. | I was in Vienna a year ago. | Một năm trước tôi đã ở Viên.
+Wir ziehen in einem Monat um. | We're moving in a month. | Một tháng nữa chúng tôi chuyển nhà.
+Was machst du an dem Wochenende? | What are you doing at the weekend? | Cuối tuần bạn làm gì?
+Er wäscht sich vor dem Essen die Hände. | He washes his hands before the meal. | Anh ấy rửa tay trước bữa ăn.
+Wir gehen heute Abend in das Theater. | We're going to the theatre tonight. | Tối nay chúng tôi đi xem kịch.
+Stell die Mülltonne bitte hinter das Haus. | Please put the bin behind the house. | Bạn để thùng rác ra sau nhà nhé.
+Mein Handy ist hinter das Sofa gefallen. | My phone has fallen behind the sofa. | Điện thoại của tôi rơi ra sau ghế sofa.
+Der Bus hält direkt vor der Schule. | The bus stops right in front of the school. | Xe buýt dừng ngay trước trường học.
+
+## verb_accusative A2
+Ich warte schon lange auf den Bus. | I've been waiting for the bus for a long time. | Tôi đợi xe buýt lâu lắm rồi.
+Wir warten seit zehn Minuten auf die Kellnerin. | We've been waiting for the waitress for ten minutes. | Chúng tôi đợi cô phục vụ được mười phút rồi.
+Er wartet noch auf eine Antwort. | He is still waiting for an answer. | Anh ấy vẫn đang chờ câu trả lời.
+Ich denke oft an meine Großeltern. | I often think of my grandparents. | Tôi thường nghĩ đến ông bà tôi.
+Denkst du bitte an den Termin? | Will you please remember the appointment? | Bạn nhớ cuộc hẹn nhé?
+Sie denkt jeden Tag an ihren Freund. | She thinks of her boyfriend every day. | Ngày nào cô ấy cũng nghĩ đến bạn trai.
+Die Kinder freuen sich schon sehr auf die Ferien. | The children are already really looking forward to the holidays. | Bọn trẻ đang rất háo hức chờ đến kỳ nghỉ.
+Ich freue mich auf das Wochenende. | I'm looking forward to the weekend. | Tôi đang mong đến cuối tuần.
+Er hat sich sehr über das Geschenk gefreut. | He was very happy about the present. | Anh ấy đã rất vui vì món quà.
+Meine Oma freut sich immer über einen Besuch. | My grandma is always happy to have a visitor. | Bà tôi lúc nào cũng vui khi có khách đến thăm.
+Ich interessiere mich für die Geschichte der Stadt. | I'm interested in the history of the city. | Tôi quan tâm đến lịch sử của thành phố.
+Interessierst du dich für den Kurs? | Are you interested in the course? | Bạn có quan tâm đến khóa học này không?
+Mein Bruder interessiert sich nur für sein Motorrad. | My brother is only interested in his motorbike. | Anh trai tôi chỉ quan tâm đến chiếc xe máy của mình.
+Wer kümmert sich um die Katze? | Who is looking after the cat? | Ai chăm con mèo?
+Sie kümmert sich am Nachmittag um ihre Geschwister. | She looks after her brothers and sisters in the afternoon. | Buổi chiều cô ấy trông các em.
+Wir haben lange über den Film gesprochen. | We talked about the film for a long time. | Chúng tôi đã nói chuyện rất lâu về bộ phim.
+Die Kollegen sprechen oft über ihre Chefin. | The colleagues often talk about their boss. | Các đồng nghiệp hay nói về sếp (nữ) của họ.
+Ich ärgere mich über das Wetter. | I'm annoyed about the weather. | Tôi bực mình vì thời tiết.
+Er hat sich über seinen Nachbarn geärgert. | He got annoyed with his neighbour. | Anh ấy đã bực mình vì người hàng xóm.
+Ich danke Ihnen für die Einladung. | Thank you for the invitation. | Tôi cảm ơn ông/bà vì lời mời.
+
+## verb_dative A2
+Ich möchte kurz mit dem Arzt sprechen. | I'd like to speak to the doctor for a moment. | Tôi muốn nói chuyện với bác sĩ một chút.
+Hast du schon mit deiner Lehrerin gesprochen? | Have you spoken to your teacher yet? | Bạn đã nói chuyện với cô giáo của bạn chưa?
+Sie telefoniert jeden Abend mit ihrer Mutter. | She talks to her mother on the phone every evening. | Tối nào cô ấy cũng gọi điện cho mẹ.
+Er hat eine Stunde mit seinem Chef telefoniert. | He was on the phone with his boss for an hour. | Anh ấy đã nói chuyện điện thoại với sếp suốt một tiếng.
+Ich treffe mich heute mit einem Freund. | I'm meeting a friend today. | Hôm nay tôi gặp một người bạn.
+Wir treffen uns morgen mit den Nachbarn. | We're meeting the neighbours tomorrow. | Ngày mai chúng tôi gặp mấy người hàng xóm.
+Wir fangen jetzt mit der Übung an. | We're starting the exercise now. | Bây giờ chúng ta bắt đầu làm bài tập.
+Wann fängst du mit der Arbeit an? | When do you start work? | Khi nào bạn bắt đầu làm việc?
+Ich habe heute Nacht von einem Haus am Meer geträumt. | Last night I dreamt of a house by the sea. | Đêm qua tôi mơ thấy một ngôi nhà bên bờ biển.
+Sie träumt von einer Reise nach Japan. | She dreams of a trip to Japan. | Cô ấy mơ về một chuyến đi Nhật Bản.
+Opa erzählt gern von seiner Kindheit. | Grandpa likes to talk about his childhood. | Ông thích kể về tuổi thơ của mình.
+Erzähl mir doch von deinem Urlaub! | Tell me about your holiday! | Kể cho tôi nghe về kỳ nghỉ của bạn đi!
+Eine Touristin hat mich nach dem Weg gefragt. | A tourist asked me the way. | Một nữ du khách đã hỏi đường tôi.
+Er fragt den Verkäufer nach dem Preis. | He asks the shop assistant about the price. | Anh ấy hỏi người bán hàng về giá.
+Lena hat mich zu ihrer Party eingeladen. | Lena has invited me to her party. | Lena đã mời tôi đến bữa tiệc của cô ấy.
+Ich möchte dich zu einem Kaffee einladen. | I'd like to invite you for a coffee. | Tôi muốn mời bạn một ly cà phê.
+Kannst du mir bei den Hausaufgaben helfen? | Can you help me with my homework? | Bạn giúp tôi làm bài tập về nhà được không?
+Mein Vater hilft uns bei dem Umzug. | My father is helping us with the move. | Bố tôi giúp chúng tôi chuyển nhà.
+Der Kollege hat mir bei der Bewerbung geholfen. | My colleague helped me with the application. | Anh đồng nghiệp đã giúp tôi làm hồ sơ xin việc.
+Ich fange morgen mit dem Sprachkurs an. | I'm starting the language course tomorrow. | Ngày mai tôi bắt đầu khóa học tiếng.
+
+## case_dative B1
+Er besucht außer dem Deutschkurs noch einen Kochkurs. | Besides the German course, he is also taking a cooking course. | Ngoài khóa tiếng Đức, anh ấy còn học một khóa nấu ăn.
+Alle waren pünktlich da, außer meinem Kollegen. | Everyone was there on time except my colleague. | Mọi người đều đến đúng giờ, trừ đồng nghiệp của tôi.
+Sie hat außer einem Apfel auch zwei Birnen gegessen. | Besides an apple, she also ate two pears. | Ngoài một quả táo, cô ấy còn ăn hai quả lê.
+Wir haben seit dem Umzug kaum noch Kontakt zu unseren alten Nachbarn. | Since the move we've hardly had any contact with our old neighbours. | Từ khi chuyển nhà, chúng tôi hầu như không còn liên lạc với hàng xóm cũ.
+Meine Schwester lebt seit ihrer Scheidung allein in einer kleinen Wohnung. | Since her divorce, my sister has been living alone in a small flat. | Từ khi ly hôn, chị gái tôi sống một mình trong một căn hộ nhỏ.
+Er ist direkt nach dem Abitur für ein Jahr nach Australien gegangen. | He went to Australia for a year straight after his school-leaving exams. | Ngay sau khi tốt nghiệp phổ thông, anh ấy đã sang Úc một năm.
+Die Firma sucht ab dem Herbst neue Auszubildende. | The company is looking for new trainees from the autumn. | Công ty tìm học viên học nghề mới bắt đầu từ mùa thu.
+Das neue Kino liegt genau gegenüber dem Einkaufszentrum. | The new cinema is right opposite the shopping centre. | Rạp chiếu phim mới nằm ngay đối diện trung tâm mua sắm.
+Ich habe die Information von einer Mitarbeiterin der Stadt bekommen. | I got the information from an employee of the city. | Tôi nhận được thông tin này từ một nữ nhân viên của thành phố.
+Sie hat drei Jahre bei einem Verlag in München gearbeitet. | She worked for a publisher in Munich for three years. | Cô ấy đã làm việc ba năm ở một nhà xuất bản tại München.
+Der Schmuck stammt aus dem Besitz meiner Urgroßmutter. | The jewellery comes from my great-grandmother's possessions. | Món trang sức này vốn thuộc sở hữu của cụ bà tôi.
+Kommen Sie bitte mit Ihren Unterlagen zu dem Gespräch. | Please bring your documents with you to the interview. | Ông/bà vui lòng mang theo giấy tờ khi đến buổi trao đổi.
+Er hat die Tür mit einem Draht geöffnet, weil er den Schlüssel verloren hatte. | He opened the door with a wire because he had lost the key. | Anh ấy đã mở cửa bằng một sợi dây kim loại vì làm mất chìa khóa.
+Wir wurden von unseren Freunden am Flughafen abgeholt. | We were picked up at the airport by our friends. | Chúng tôi được bạn bè đón ở sân bay.
+Sie hat sich bei dem Sport am Knie verletzt. | She injured her knee doing sport. | Cô ấy bị chấn thương đầu gối khi chơi thể thao.
+Das Paket lag seit einer Woche bei den Nachbarn. | The parcel had been at the neighbours' for a week. | Gói hàng đã nằm ở nhà hàng xóm suốt một tuần.
+Der Tisch wurde aus dem Holz alter Schiffe gebaut. | The table was made from the wood of old ships. | Chiếc bàn được làm từ gỗ của những con tàu cũ.
+Ich bin mit der Entscheidung meiner Eltern einverstanden. | I agree with my parents' decision. | Tôi đồng ý với quyết định của bố mẹ tôi.
+Biegen Sie bitte nach der Brücke links ab. | Please turn left after the bridge. | Qua cầu, ông/bà vui lòng rẽ trái.
+Meine Großmutter war bei der Geburt ihrer Enkelin dabei. | My grandmother was present at the birth of her granddaughter. | Bà tôi đã có mặt khi cháu gái của bà chào đời.
+
+## case_accusative B1
+Der Arzt hat ihr ein Mittel gegen die Allergie verschrieben. | The doctor prescribed her something for the allergy. | Bác sĩ đã kê cho cô ấy một loại thuốc chống dị ứng.
+Ich könnte mir ein Leben ohne meine Freunde nicht vorstellen. | I couldn't imagine a life without my friends. | Tôi không thể hình dung cuộc sống mà không có bạn bè.
+Sie hat den Job durch eine Freundin bekommen. | She got the job through a friend. | Cô ấy có được công việc này nhờ một người bạn gái.
+Er hat sich für seine Verspätung entschuldigt. | He apologised for being late. | Anh ấy đã xin lỗi vì đến muộn.
+Wir sind stundenlang durch die Altstadt gelaufen und haben kein Café gefunden. | We walked through the old town for hours and didn't find a café. | Chúng tôi đi khắp khu phố cổ hàng giờ liền mà không tìm thấy quán cà phê nào.
+Das Paar hat gegen den Willen der Eltern geheiratet. | The couple got married against their parents' wishes. | Cặp đôi đã kết hôn trái với ý muốn của bố mẹ.
+Es gibt rund um den See einen schönen Wanderweg. | There is a beautiful hiking trail all around the lake. | Có một con đường đi bộ rất đẹp vòng quanh hồ.
+Diese Wohnung ist ideal für eine Familie mit kleinen Kindern. | This flat is ideal for a family with small children. | Căn hộ này rất lý tưởng cho gia đình có con nhỏ.
+Ich schaffe die Prüfung nicht ohne deine Hilfe. | I won't pass the exam without your help. | Không có bạn giúp thì tôi không thi đỗ được.
+Die Firma hat durch den Umzug viele Kunden verloren. | The company lost many customers because of the move. | Công ty đã mất nhiều khách hàng do chuyển địa điểm.
+Er ist mit dem Kopf gegen die Tür gestoßen. | He bumped his head against the door. | Anh ấy bị va đầu vào cửa.
+Der Kellner hat sich um einen Euro verrechnet. | The waiter miscalculated by one euro. | Người phục vụ đã tính nhầm một euro.
+Sie hat das Formular für ihren Vater ausgefüllt, weil er wenig Deutsch spricht. | She filled in the form for her father because he speaks little German. | Cô ấy điền mẫu đơn giúp bố vì ông nói được ít tiếng Đức.
+Ich bin zum ersten Mal ohne meine Eltern in den Urlaub gefahren. | I went on holiday without my parents for the first time. | Lần đầu tiên tôi đi nghỉ mà không có bố mẹ.
+Das Wasser ist durch die Decke ins Wohnzimmer getropft. | The water dripped through the ceiling into the living room. | Nước nhỏ giọt qua trần nhà xuống phòng khách.
+Wir haben das alte Sofa gegen einen Sessel getauscht. | We swapped the old sofa for an armchair. | Chúng tôi đã đổi chiếc sofa cũ lấy một chiếc ghế bành.
+Die Kinder haben sich um das Feuer gesetzt und Lieder gesungen. | The children sat down around the fire and sang songs. | Bọn trẻ ngồi xuống quanh đống lửa và hát.
+Ich habe mir für das Vorstellungsgespräch eine neue Jacke gekauft. | I bought a new jacket for the job interview. | Tôi đã mua một chiếc áo khoác mới cho buổi phỏng vấn xin việc.
+Er hat den Schrank ohne eine Anleitung aufgebaut. | He put the wardrobe together without any instructions. | Anh ấy đã lắp chiếc tủ mà không cần hướng dẫn.
+Das Konzert wurde durch den Regen unterbrochen. | The concert was interrupted by the rain. | Buổi hòa nhạc bị gián đoạn vì mưa.
+
+## case_two_way B1
+Ich habe den Brief gestern in den Briefkasten geworfen. | I put the letter in the postbox yesterday. | Hôm qua tôi đã bỏ lá thư vào hòm thư.
+Die Unterlagen liegen in der Schublade neben den Stiften. | The documents are in the drawer next to the pens. | Giấy tờ nằm trong ngăn kéo, bên cạnh mấy cây bút.
+Sie hat den Spiegel über das Waschbecken gehängt. | She hung the mirror above the washbasin. | Cô ấy đã treo chiếc gương lên phía trên bồn rửa mặt.
+Das Dorf liegt an einem Fluss in der Nähe von Passau. | The village lies on a river near Passau. | Ngôi làng nằm bên một con sông gần Passau.
+Er hat sich im Bus neben eine Dame mit Hund gesetzt. | On the bus he sat down next to a lady with a dog. | Trên xe buýt, anh ấy ngồi xuống cạnh một bà dắt theo chó.
+Die Kinder haben sich hinter dem Vorhang versteckt. | The children have hidden behind the curtain. | Bọn trẻ đã trốn sau tấm rèm.
+Wir haben den Teppich unter den Tisch gelegt. | We put the carpet under the table. | Chúng tôi đã trải tấm thảm xuống dưới bàn.
+Bitte stellen Sie das Auto nicht vor die Einfahrt! | Please don't park the car in front of the driveway! | Xin đừng đỗ xe trước lối ra vào!
+Wir müssen vor der Abfahrt noch tanken. | We still have to fill up before we leave. | Chúng ta còn phải đổ xăng trước khi khởi hành.
+Er hat in der Nacht schlecht geschlafen. | He slept badly during the night. | Đêm qua anh ấy ngủ không ngon.
+Die Wohnung liegt genau über einer Bäckerei. | The flat is right above a bakery. | Căn hộ nằm ngay phía trên một tiệm bánh.
+Der Bauernhof liegt zwischen den Feldern am Rand des Dorfes. | The farm lies between the fields on the edge of the village. | Trang trại nằm giữa những cánh đồng ở rìa làng.
+Ich habe meine Brille zwischen die Bücher gelegt. | I put my glasses between the books. | Tôi đã để kính vào giữa mấy quyển sách.
+Wir sind mit der Seilbahn auf den Berg gefahren. | We took the cable car up the mountain. | Chúng tôi đã đi cáp treo lên núi.
+Viele Familien fahren im August an die Küste. | Many families go to the coast in August. | Nhiều gia đình đi ra vùng biển vào tháng Tám.
+Sie arbeitet seit Kurzem an einer Universität in Graz. | She has recently started working at a university in Graz. | Gần đây cô ấy làm việc tại một trường đại học ở Graz.
+Das Fest findet auf dem Marktplatz statt. | The festival takes place on the market square. | Lễ hội diễn ra ở quảng trường chợ.
+Der Kellner hat den Kaffee über meine Hose geschüttet. | The waiter spilled the coffee over my trousers. | Người phục vụ đã làm đổ cà phê lên quần tôi.
+Die Prüfung ist schon in einer Woche. | The exam is only a week away. | Chỉ một tuần nữa là đến kỳ thi rồi.
+Ich habe den Schlüssel unter der Matte gefunden. | I found the key under the mat. | Tôi đã tìm thấy chìa khóa dưới tấm thảm chùi chân.
+
+## case_genitive B1
+Ich kann heute wegen der Grippe nicht arbeiten. | I can't work today because of the flu. | Hôm nay tôi không đi làm được vì bị cúm.
+Der Flug fällt wegen eines Streiks aus. | The flight is cancelled because of a strike. | Chuyến bay bị hủy vì đình công.
+Wir sind trotz des Regens spazieren gegangen. | We went for a walk despite the rain. | Chúng tôi vẫn đi dạo dù trời mưa.
+Bitte schalten Sie während des Unterrichts Ihr Handy aus. | Please switch off your phone during the lesson. | Vui lòng tắt điện thoại trong giờ học.
+Sie hat statt des Autos das Fahrrad genommen. | She took the bike instead of the car. | Cô ấy đã đi xe đạp thay vì ô tô.
+Niemand darf während der Prüfung sprechen. | Nobody is allowed to talk during the exam. | Không ai được nói chuyện trong giờ thi.
+Er ist trotz seiner Erkältung zur Arbeit gegangen. | He went to work despite his cold. | Anh ấy vẫn đi làm dù bị cảm.
+Die Straße ist wegen einer Baustelle gesperrt. | The road is closed because of roadworks. | Con đường bị chặn vì đang thi công.
+Ich habe während meines Studiums in einem Café gejobbt. | I worked part-time in a café during my studies. | Hồi học đại học, tôi làm thêm ở một quán cà phê.
+Das Spiel findet trotz des Wetters statt. | The match is taking place despite the weather. | Trận đấu vẫn diễn ra bất chấp thời tiết.
+Wir nehmen statt des Aufzugs die Treppe. | We're taking the stairs instead of the lift. | Chúng tôi đi cầu thang bộ thay vì thang máy.
+Sie blieb wegen ihrer Kinder zu Hause. | She stayed at home because of her children. | Cô ấy ở nhà vì các con.
+Viele Geschäfte haben während der Feiertage geschlossen. | Many shops are closed during the holidays. | Nhiều cửa hàng đóng cửa trong những ngày lễ.
+Der Zug kam wegen eines Unfalls zu spät. | The train was late because of an accident. | Tàu đến muộn vì một vụ tai nạn.
+Er trinkt morgens statt eines Kaffees lieber einen Tee. | In the morning he prefers a tea instead of a coffee. | Buổi sáng anh ấy thích uống trà thay vì cà phê.
+Das Paar kaufte das Haus trotz des Preises. | The couple bought the house despite the price. | Cặp đôi đã mua ngôi nhà bất chấp giá cao.
+Ich habe während der Fahrt geschlafen. | I slept during the journey. | Tôi đã ngủ suốt chuyến đi.
+Sie ruft wegen der Rechnung noch einmal an. | She is calling again about the bill. | Cô ấy gọi lại lần nữa về chuyện hóa đơn.
+Wir haben trotz des Lärms gut geschlafen. | We slept well despite the noise. | Chúng tôi vẫn ngủ ngon dù ồn ào.
+Nimm doch statt des Zuckers etwas Honig. | Just use some honey instead of the sugar. | Bạn dùng một ít mật ong thay cho đường đi.
+
+## verb_accusative B1
+Ich erinnere mich gern an meine Schulzeit. | I like to think back to my school days. | Tôi thích nhớ lại thời đi học của mình.
+Kannst du dich noch an den Namen des Hotels erinnern? | Can you still remember the name of the hotel? | Bạn còn nhớ tên khách sạn không?
+Nach einem Monat hat er sich an das Klima gewöhnt. | After a month he got used to the climate. | Sau một tháng, anh ấy đã quen với khí hậu.
+Sie muss sich erst an ihre Brille gewöhnen. | She still has to get used to her glasses. | Cô ấy còn phải làm quen với cặp kính của mình.
+Achten Sie bitte auf die Stufe! | Please mind the step! | Xin chú ý bậc thềm!
+Beim Einkaufen achtet sie immer auf den Preis. | When shopping, she always pays attention to the price. | Khi mua sắm, cô ấy luôn để ý đến giá.
+Er hat noch nicht auf meine Nachricht geantwortet. | He hasn't replied to my message yet. | Anh ấy vẫn chưa trả lời tin nhắn của tôi.
+Warum antwortest du nicht auf meine Frage? | Why don't you answer my question? | Sao bạn không trả lời câu hỏi của tôi?
+Der Gast bittet um die Rechnung. | The guest asks for the bill. | Vị khách yêu cầu tính tiền.
+Darf ich Sie um einen Gefallen bitten? | May I ask you a favour? | Tôi có thể nhờ ông/bà một việc được không?
+Die Nachbarn haben sich über den Lärm beschwert. | The neighbours complained about the noise. | Hàng xóm đã phàn nàn về tiếng ồn.
+Ein Kunde beschwert sich über die Lieferung. | A customer is complaining about the delivery. | Một khách hàng phàn nàn về việc giao hàng.
+Mein Bruder hat sich um eine Stelle in Hamburg beworben. | My brother has applied for a job in Hamburg. | Anh trai tôi đã ứng tuyển một vị trí ở Hamburg.
+Sie bewirbt sich um ein Stipendium. | She is applying for a scholarship. | Cô ấy đang nộp đơn xin học bổng.
+Wir haben uns für das Haus am See entschieden. | We decided on the house by the lake. | Chúng tôi đã quyết định chọn ngôi nhà bên hồ.
+Er hat sich im Urlaub in eine Italienerin verliebt. | He fell in love with an Italian woman on holiday. | Anh ấy đã phải lòng một cô gái Ý trong kỳ nghỉ.
+Als Kind habe ich an den Weihnachtsmann geglaubt. | As a child I believed in Father Christmas. | Hồi nhỏ tôi tin vào ông già Noel.
+Ich kann mich bei der Musik nicht auf meine Arbeit konzentrieren. | I can't concentrate on my work with the music on. | Có tiếng nhạc thì tôi không tập trung làm việc được.
+Die Klasse bereitet sich auf die Prüfung vor. | The class is preparing for the exam. | Cả lớp đang chuẩn bị cho kỳ thi.
+Er hat sich zu Hause gut auf das Gespräch vorbereitet. | He prepared well for the interview at home. | Anh ấy đã chuẩn bị kỹ ở nhà cho buổi trao đổi.
+
+## verb_dative B1
+Viele Schüler nehmen an dem Ausflug teil. | Many pupils are taking part in the trip. | Nhiều học sinh tham gia chuyến dã ngoại.
+Möchten Sie an einem Sprachkurs teilnehmen? | Would you like to take part in a language course? | Ông/bà có muốn tham gia một khóa học tiếng không?
+Sie hat letztes Jahr an der Konferenz teilgenommen. | She took part in the conference last year. | Năm ngoái cô ấy đã tham dự hội nghị.
+Dieser Schlüssel gehört zu dem Auto meines Vaters. | This key belongs to my father's car. | Chiếc chìa khóa này là của xe ô tô bố tôi.
+Ein Ei gehört für mich zu einem Frühstück am Sonntag. | For me, an egg is part of a Sunday breakfast. | Với tôi, bữa sáng Chủ nhật phải có một quả trứng.
+Wir gratulieren dir herzlich zu der Hochzeit. | Warmest congratulations on your wedding! | Chúng tôi thân ái chúc mừng đám cưới của bạn.
+Alle haben ihm zu seinem Erfolg gratuliert. | Everyone congratulated him on his success. | Mọi người đã chúc mừng thành công của anh ấy.
+Er hat sich von seinen Kollegen verabschiedet. | He said goodbye to his colleagues. | Anh ấy đã chào tạm biệt các đồng nghiệp.
+Ich möchte mich noch von deiner Mutter verabschieden. | I'd still like to say goodbye to your mother. | Tôi còn muốn chào tạm biệt mẹ bạn.
+Sie beschäftigt sich in ihrer Freizeit mit der Geschichte ihrer Familie. | In her free time she looks into her family's history. | Lúc rảnh, cô ấy tìm hiểu về lịch sử gia đình mình.
+Der Artikel beschäftigt sich mit dem Problem der hohen Mieten. | The article deals with the problem of high rents. | Bài báo bàn về vấn đề giá thuê nhà cao.
+Unser Ausflug hängt von dem Wetter ab. | Our trip depends on the weather. | Chuyến đi chơi của chúng tôi phụ thuộc vào thời tiết.
+Die Kosten hängen von der Größe der Wohnung ab. | The costs depend on the size of the flat. | Chi phí phụ thuộc vào diện tích căn hộ.
+Die Prüfung besteht aus einem Gespräch und zwei Texten. | The exam consists of an interview and two texts. | Bài thi gồm một phần nói chuyện và hai bài viết.
+Das Frühstück besteht bei uns meistens aus einem Brot mit Käse. | At our house, breakfast usually consists of bread with cheese. | Bữa sáng nhà tôi thường gồm một lát bánh mì với phô mai.
+Mein kleiner Sohn fürchtet sich vor dem Gewitter. | My little son is afraid of the thunderstorm. | Con trai nhỏ của tôi sợ cơn giông.
+Viele Kinder fürchten sich vor einem Hund ohne Leine. | Many children are afraid of a dog without a lead. | Nhiều trẻ em sợ chó không có dây dắt.
+Sie leidet sehr unter dem Stress im Büro. | She suffers a lot from the stress at the office. | Cô ấy rất khổ sở vì căng thẳng ở văn phòng.
+Er leidet unter der Trennung von seiner Freundin. | He is suffering from the break-up with his girlfriend. | Anh ấy đang đau khổ vì chia tay bạn gái.
+Wir beschäftigen uns heute mit den Adjektiven. | Today we're dealing with adjectives. | Hôm nay chúng ta tìm hiểu về tính từ.
+
+## case_dative B2
+Die Zahl der Radfahrer ist laut einer Studie deutlich gestiegen. | According to a study, the number of cyclists has risen considerably. | Theo một nghiên cứu, số người đi xe đạp đã tăng rõ rệt.
+Der Zug soll laut dem Fahrplan um zehn Uhr abfahren. | According to the timetable, the train is due to leave at ten. | Theo lịch trình, tàu sẽ khởi hành lúc mười giờ.
+Es wird laut dem Wetterbericht am Abend schneien. | According to the weather forecast, it will snow in the evening. | Theo dự báo thời tiết, tối nay trời sẽ có tuyết.
+Die Firma zahlt außer dem Gehalt auch einen Bonus. | Besides the salary, the company also pays a bonus. | Ngoài lương, công ty còn trả thêm tiền thưởng.
+Er hat außer seiner Muttersprache noch vier weitere Sprachen gelernt. | Besides his mother tongue, he has learned four other languages. | Ngoài tiếng mẹ đẻ, anh ấy còn học thêm bốn ngôn ngữ khác.
+Sie verhält sich gegenüber ihren Kollegen immer sehr höflich. | She is always very polite towards her colleagues. | Cô ấy luôn cư xử rất lịch sự với đồng nghiệp.
+Die Firma ist gegenüber der Konkurrenz deutlich im Vorteil. | The company has a clear advantage over the competition. | Công ty có lợi thế rõ rệt so với đối thủ cạnh tranh.
+Das Unternehmen hat seit der Gründung mehr als tausend Mitarbeiter eingestellt. | The company has hired more than a thousand employees since it was founded. | Từ khi thành lập, công ty đã tuyển hơn một nghìn nhân viên.
+Die neue Regelung gilt ab dem Zeitpunkt der Veröffentlichung. | The new rule applies from the time of publication. | Quy định mới có hiệu lực kể từ thời điểm công bố.
+Der Roman wurde aus dem Französischen übersetzt. | The novel was translated from French. | Cuốn tiểu thuyết được dịch từ tiếng Pháp.
+Das Projekt wurde von der Stiftung finanziell unterstützt. | The project was supported financially by the foundation. | Dự án được quỹ này hỗ trợ về tài chính.
+Er hat den Vertrag erst nach einer Beratung mit seinem Anwalt unterschrieben. | He only signed the contract after a consultation with his lawyer. | Anh ấy chỉ ký hợp đồng sau khi tham khảo ý kiến luật sư của mình.
+Wir stehen mit dem Hersteller in regelmäßigem Kontakt. | We are in regular contact with the manufacturer. | Chúng tôi thường xuyên liên lạc với nhà sản xuất.
+Die Künstlerin hat bei einem Wettbewerb den ersten Preis gewonnen. | The artist won first prize in a competition. | Nữ nghệ sĩ đã giành giải nhất trong một cuộc thi.
+Sie ist zu der Überzeugung gelangt, dass sie kündigen muss. | She has become convinced that she has to hand in her notice. | Cô ấy đã đi đến kết luận rằng mình phải nghỉ việc.
+Die Daten stammen aus einer Umfrage unter Studierenden. | The data come from a survey of students. | Dữ liệu này lấy từ một cuộc khảo sát sinh viên.
+Das Museum ist seit der Renovierung wieder für Besucher geöffnet. | The museum has been open to visitors again since the renovation. | Từ sau đợt tu sửa, bảo tàng đã mở cửa đón khách trở lại.
+Die Ware wird ab einem Bestellwert von fünfzig Euro kostenlos geliefert. | Goods are delivered free of charge for orders of fifty euros or more. | Hàng được giao miễn phí cho đơn từ năm mươi euro trở lên.
+Er reagierte mit einem Lächeln auf die unfreundliche Bemerkung. | He reacted to the unfriendly remark with a smile. | Anh ấy đáp lại lời nhận xét thiếu thân thiện bằng một nụ cười.
+Das Gebäude wurde nach den Plänen einer jungen Architektin errichtet. | The building was constructed to the plans of a young architect. | Tòa nhà được xây theo bản thiết kế của một nữ kiến trúc sư trẻ.
+
+## case_accusative B2
+Die Anwohner protestieren gegen den Bau einer Autobahn. | The residents are protesting against the construction of a motorway. | Cư dân phản đối việc xây dựng một tuyến đường cao tốc.
+Die Firma konnte ihren Umsatz durch den Verkauf im Internet verdoppeln. | The company was able to double its turnover by selling online. | Nhờ bán hàng qua mạng, công ty đã tăng gấp đôi doanh thu.
+Der Umsatz ist im letzten Jahr um ein Drittel gestiegen. | Turnover rose by a third last year. | Doanh thu năm ngoái đã tăng một phần ba.
+Das Verfahren wurde ohne eine Begründung eingestellt. | The proceedings were dropped without any reason being given. | Vụ kiện bị đình chỉ mà không nêu lý do.
+Er hat gegen die Regeln der Hausordnung verstoßen. | He broke the house rules. | Anh ấy đã vi phạm nội quy tòa nhà.
+Die Ergebnisse sind für die Forschung von großer Bedeutung. | The results are of great importance for research. | Những kết quả này có ý nghĩa lớn đối với việc nghiên cứu.
+Das Medikament wurde durch einen Zufall entdeckt. | The medicine was discovered by chance. | Loại thuốc này được phát hiện một cách tình cờ.
+Sie hat sich durch ihre Erfahrung schnell in das Thema eingearbeitet. | Thanks to her experience, she quickly got to grips with the subject. | Nhờ kinh nghiệm của mình, cô ấy nắm bắt chủ đề rất nhanh.
+Wir tauschen die defekte Ware selbstverständlich gegen ein Neugerät um. | We will of course exchange the faulty item for a new one. | Tất nhiên chúng tôi sẽ đổi hàng lỗi lấy sản phẩm mới.
+Das Team kann die Frist ohne die Unterstützung der Kollegen nicht einhalten. | The team can't meet the deadline without their colleagues' support. | Nhóm không thể kịp thời hạn nếu không có sự hỗ trợ của đồng nghiệp.
+Die Versicherung zahlt nur für den Schaden am Fahrzeug. | The insurance only pays for the damage to the vehicle. | Bảo hiểm chỉ chi trả cho thiệt hại của xe.
+Der Prozess dreht sich um eine Erbschaft in Millionenhöhe. | The trial is about an inheritance worth millions. | Vụ kiện xoay quanh một khoản thừa kế trị giá hàng triệu.
+Der Vorschlag wurde gegen die Stimmen der Mieter angenommen. | The proposal was adopted against the votes of the tenants. | Đề xuất được thông qua dù những người thuê nhà bỏ phiếu chống.
+Das Licht fällt durch ein Fenster in der Decke. | The light comes in through a window in the ceiling. | Ánh sáng chiếu vào qua một ô cửa sổ trên trần.
+Er wurde für seine Verdienste um die Stadt geehrt. | He was honoured for his services to the city. | Ông ấy được vinh danh vì những đóng góp cho thành phố.
+Die Veranstaltung musste um einen Tag verschoben werden. | The event had to be postponed by one day. | Sự kiện phải lùi lại một ngày.
+Die Stadt hat durch das Hochwasser große Schäden erlitten. | The city suffered great damage from the flood. | Thành phố chịu thiệt hại lớn do lũ lụt.
+Man kann das Gerät auch ohne ein Passwort benutzen. | The device can also be used without a password. | Cũng có thể dùng thiết bị này mà không cần mật khẩu.
+Die Kritik richtet sich vor allem gegen die Leitung des Hauses. | The criticism is directed mainly at the management of the house. | Lời chỉ trích chủ yếu nhắm vào ban quản lý của cơ sở này.
+Es gibt seit Wochen Streit um das Grundstück am See. | For weeks there has been a dispute over the plot of land by the lake. | Đã nhiều tuần nay có tranh chấp về mảnh đất bên hồ.
+
+## case_two_way B2
+Der Konzern hat seinen Hauptsitz in die Schweiz verlegt. | The group has moved its headquarters to Switzerland. | Tập đoàn đã chuyển trụ sở chính sang Thụy Sĩ.
+Die Kosten liegen deutlich über dem Durchschnitt. | The costs are well above average. | Chi phí cao hơn hẳn mức trung bình.
+Der Autor beschreibt das Leben in einem Dorf an der Nordsee. | The author describes life in a village on the North Sea. | Tác giả miêu tả cuộc sống ở một ngôi làng bên bờ Biển Bắc.
+Die Temperatur ist in der Nacht unter den Gefrierpunkt gefallen. | The temperature fell below freezing during the night. | Nhiệt độ ban đêm đã xuống dưới điểm đóng băng.
+Der Fahrer hat das Taxi direkt vor den Eingang gestellt. | The driver parked the taxi right in front of the entrance. | Tài xế đã đỗ taxi ngay trước lối vào.
+Der Gärtner hat die Werkzeuge hinter den Schuppen geräumt. | The gardener put the tools away behind the shed. | Người làm vườn đã dọn dụng cụ ra sau nhà kho.
+Die Zeugin saß im Gerichtssaal neben ihrem Anwalt. | The witness sat next to her lawyer in the courtroom. | Nữ nhân chứng ngồi cạnh luật sư của mình trong phòng xử án.
+Der Dirigent trat vor das Publikum und verbeugte sich. | The conductor stepped in front of the audience and bowed. | Nhạc trưởng bước ra trước khán giả và cúi chào.
+Der Tunnel zwischen den Inseln wurde erst vor wenigen Jahren eröffnet. | The tunnel between the islands was only opened a few years ago. | Đường hầm giữa các hòn đảo mới được khánh thành cách đây vài năm.
+Das Schiff ist am Morgen in den Hafen gefahren. | The ship sailed into the harbour in the morning. | Con tàu đã vào cảng lúc buổi sáng.
+Der Wissenschaftler hat mehrere Jahre an einem Institut in Zürich geforscht. | The scientist did research at an institute in Zurich for several years. | Nhà khoa học đã nghiên cứu nhiều năm tại một viện ở Zürich.
+Die Skulptur wurde auf den Platz vor dem Rathaus gestellt. | The sculpture was placed on the square in front of the town hall. | Bức tượng được đặt ở quảng trường trước tòa thị chính.
+Die Kletterer übernachteten in einer Hütte auf dem Gipfel. | The climbers spent the night in a hut on the summit. | Những người leo núi đã ngủ lại qua đêm trong một căn lều gỗ trên đỉnh núi.
+Wir sollten das Thema vor der Sitzung noch einmal besprechen. | We should discuss the subject once more before the meeting. | Chúng ta nên bàn lại chủ đề này một lần nữa trước cuộc họp.
+Die Ausstellung wird in einem Jahr auch in Dresden gezeigt. | The exhibition will also be shown in Dresden in a year. | Một năm nữa triển lãm cũng sẽ được trưng bày ở Dresden.
+Er lehnte die Leiter vorsichtig an den Apfelbaum. | He carefully leaned the ladder against the apple tree. | Anh ấy cẩn thận dựa chiếc thang vào cây táo.
+Das Archiv befindet sich unter dem Museum. | The archive is located beneath the museum. | Kho lưu trữ nằm bên dưới bảo tàng.
+Die Wanderer stiegen langsam über den Zaun. | The hikers slowly climbed over the fence. | Những người đi bộ đường dài từ từ trèo qua hàng rào.
+Die Band trat auf einer Bühne mitten im Wald auf. | The band performed on a stage in the middle of the forest. | Ban nhạc biểu diễn trên một sân khấu giữa rừng.
+Sie hat an dem Abend der Preisverleihung kein Wort gesagt. | She didn't say a word on the evening of the award ceremony. | Cô ấy không nói một lời nào vào buổi tối trao giải.
+
+## case_genitive B2
+Die Veranstaltung wurde aufgrund des Wetters abgesagt. | The event was cancelled due to the weather. | Sự kiện bị hủy do thời tiết.
+Bitte bezahlen Sie die Rechnung innerhalb einer Woche. | Please pay the bill within a week. | Vui lòng thanh toán hóa đơn trong vòng một tuần.
+Das Hotel liegt etwas außerhalb der Stadt. | The hotel is a little outside the city. | Khách sạn nằm hơi xa ngoài thành phố.
+Der Lehrer erklärt die Regel anhand eines Beispiels. | The teacher explains the rule using an example. | Thầy giáo giải thích quy tắc bằng một ví dụ.
+Wir konnten das Rätsel mithilfe eines Computers lösen. | We were able to solve the puzzle with the help of a computer. | Chúng tôi đã giải được câu đố nhờ máy tính.
+Er hat die Stelle aufgrund seiner Erfahrung bekommen. | He got the job because of his experience. | Anh ấy được nhận vào vị trí này nhờ kinh nghiệm của mình.
+Die Praxis ist außerhalb der Sprechzeiten telefonisch erreichbar. | The practice can be reached by phone outside consulting hours. | Ngoài giờ khám, có thể liên hệ phòng khám qua điện thoại.
+Sie hat ihre Dissertation innerhalb eines Jahres geschrieben. | She wrote her dissertation within a year. | Cô ấy đã viết xong luận án tiến sĩ trong vòng một năm.
+Die Polizei hat den Täter anhand seiner Fingerabdrücke identifiziert. | The police identified the culprit by his fingerprints. | Cảnh sát đã nhận dạng thủ phạm nhờ dấu vân tay.
+Viele Wege sind aufgrund der Lawinengefahr geschlossen. | Many paths are closed because of the danger of avalanches. | Nhiều con đường bị đóng do nguy cơ lở tuyết.
+Man kann den Text mithilfe einer App übersetzen. | You can translate the text with the help of an app. | Có thể dịch văn bản này nhờ một ứng dụng.
+Der Antrag muss innerhalb der Frist eingereicht werden. | The application must be submitted within the deadline. | Đơn phải được nộp trong thời hạn.
+Das Unternehmen verlor aufgrund eines Fehlers viele Kunden. | The company lost many customers because of a mistake. | Công ty mất nhiều khách hàng vì một sai lầm.
+Die Forscher zeigen die Entwicklung anhand einer Grafik. | The researchers show the development using a chart. | Các nhà nghiên cứu trình bày sự phát triển bằng một biểu đồ.
+Er lebt mit seiner Familie außerhalb des Dorfes. | He lives with his family outside the village. | Anh ấy sống cùng gia đình ở ngoài làng.
+Die Mannschaft hat trotz der Niederlage gute Laune. | The team is in a good mood despite the defeat. | Cả đội vẫn vui vẻ dù thua trận.
+Sie hat den Schrank mithilfe der Anleitung in einer Stunde aufgebaut. | She put the wardrobe together in an hour with the help of the instructions. | Nhờ bản hướng dẫn, cô ấy đã lắp xong chiếc tủ trong một tiếng.
+Rauchen ist nur außerhalb des Gebäudes erlaubt. | Smoking is only allowed outside the building. | Chỉ được hút thuốc bên ngoài tòa nhà.
+Er hat statt eines Briefes nur eine kurze Nachricht geschickt. | Instead of a letter, he only sent a short message. | Thay vì một lá thư, anh ấy chỉ gửi một tin nhắn ngắn.
+Die Zahl der Anfragen hat sich während der Sommermonate verdoppelt. | The number of enquiries doubled during the summer months. | Số lượng yêu cầu đã tăng gấp đôi trong những tháng hè.
+
+## verb_accusative B2
+Sie verzichtet seit einem Jahr auf ihr Auto. | She has been doing without her car for a year. | Cô ấy không dùng ô tô đã một năm nay.
+Wir können leider nicht auf deine Hilfe verzichten. | Unfortunately, we can't do without your help. | Tiếc là chúng tôi không thể thiếu sự giúp đỡ của bạn.
+Du kannst dich immer auf deine Freunde verlassen. | You can always rely on your friends. | Bạn luôn có thể tin cậy vào bạn bè của mình.
+Ich habe mich auf den Wetterbericht verlassen und keinen Schirm mitgenommen. | I relied on the weather forecast and didn't take an umbrella. | Tôi đã tin vào dự báo thời tiết nên không mang ô.
+Die Firma hat bisher nicht auf unsere Beschwerde reagiert. | The company hasn't responded to our complaint so far. | Đến nay công ty vẫn chưa phản hồi khiếu nại của chúng tôi.
+Manche Menschen reagieren empfindlich auf die Sonne. | Some people are sensitive to the sun. | Một số người nhạy cảm với ánh nắng.
+Der Reiseleiter hat die Gäste auf die Gefahr hingewiesen. | The tour guide pointed out the danger to the guests. | Hướng dẫn viên đã lưu ý du khách về mối nguy hiểm.
+Ein Schild weist die Besucher auf den Notausgang hin. | A sign points visitors to the emergency exit. | Một tấm biển chỉ cho khách tham quan lối thoát hiểm.
+Der Autor bezieht sich auf eine Studie aus dem letzten Jahr. | The author refers to a study from last year. | Tác giả dẫn một nghiên cứu từ năm ngoái.
+Diese Kritik bezieht sich nur auf den Schluss des Films. | This criticism only refers to the end of the film. | Lời phê bình này chỉ nói đến đoạn kết của bộ phim.
+Zu wenig Schlaf wirkt sich negativ auf die Gesundheit aus. | Too little sleep has a negative effect on health. | Ngủ quá ít ảnh hưởng xấu đến sức khỏe.
+Der Lärm hat sich auf seine Konzentration ausgewirkt. | The noise affected his concentration. | Tiếng ồn đã ảnh hưởng đến sự tập trung của anh ấy.
+Das Hotel verfügt über einen Pool und eine Sauna. | The hotel has a pool and a sauna. | Khách sạn có hồ bơi và phòng xông hơi.
+Die Bewerberin verfügt über eine Ausbildung als Köchin. | The applicant is a trained cook. | Nữ ứng viên đã được đào tạo nghề đầu bếp.
+Der Verein setzt sich für die Rechte von Mietern ein. | The association campaigns for the rights of tenants. | Hiệp hội đấu tranh cho quyền lợi của người thuê nhà.
+Sie hat sich stark für den Erhalt des Parks eingesetzt. | She worked hard for the preservation of the park. | Cô ấy đã nỗ lực hết mình để công viên được giữ lại.
+Bei dem Bild handelt es sich um eine Fälschung. | The picture is a forgery. | Bức tranh này là đồ giả.
+Es handelt sich dabei um ein Missverständnis. | This is a misunderstanding. | Đây là một sự hiểu lầm.
+Die Kollegin hat sich für ihr Team eingesetzt. | My colleague stood up for her team. | Cô đồng nghiệp đã đứng ra bênh vực nhóm của mình.
+Das Unternehmen reagierte schnell auf die Kritik der Kunden. | The company reacted quickly to the customers' criticism. | Công ty đã phản ứng nhanh trước lời phê bình của khách hàng.
+
+## verb_dative B2
+Er zweifelt an der Echtheit der Unterschrift. | He doubts that the signature is genuine. | Anh ấy nghi ngờ tính xác thực của chữ ký.
+Viele Fans zweifeln inzwischen an dem Erfolg der Mannschaft. | Many fans now doubt the team's success. | Nhiều người hâm mộ giờ đây nghi ngờ khả năng thành công của đội.
+Die Polizei warnt vor einem Betrüger in der Innenstadt. | The police are warning of a fraudster in the city centre. | Cảnh sát cảnh báo về một kẻ lừa đảo ở trung tâm thành phố.
+Der Arzt hat ihn vor den Folgen gewarnt. | The doctor warned him of the consequences. | Bác sĩ đã cảnh báo anh ấy về hậu quả.
+Ich möchte mich nach den Öffnungszeiten erkundigen. | I'd like to ask about the opening hours. | Tôi muốn hỏi về giờ mở cửa.
+Sie hat sich am Telefon nach dem Zustand des Patienten erkundigt. | She asked on the phone about the patient's condition. | Cô ấy đã gọi điện hỏi thăm tình trạng của bệnh nhân.
+Jeder kann etwas zu dem Umweltschutz beitragen. | Everyone can contribute something to protecting the environment. | Ai cũng có thể góp phần bảo vệ môi trường.
+Ihre Ideen haben viel zu dem Gelingen des Projekts beigetragen. | Her ideas contributed a lot to the success of the project. | Những ý tưởng của cô ấy đã góp phần lớn vào thành công của dự án.
+Stress kann auf Dauer zu einer Krankheit führen. | In the long run, stress can lead to an illness. | Về lâu dài, căng thẳng có thể dẫn đến bệnh tật.
+Das Gespräch hat leider nicht zu einer Lösung geführt. | Unfortunately, the conversation didn't lead to a solution. | Tiếc là cuộc nói chuyện đã không dẫn đến giải pháp nào.
+Wir gehen von einem Irrtum aus. | We assume it was a mistake. | Chúng tôi cho rằng đây là một sự nhầm lẫn.
+Die Experten gehen von einer Erholung der Wirtschaft aus. | The experts expect the economy to recover. | Các chuyên gia cho rằng nền kinh tế sẽ phục hồi.
+Das neue Modell unterscheidet sich kaum von dem Vorgänger. | The new model hardly differs from its predecessor. | Mẫu mới hầu như không khác mẫu trước.
+Worin unterscheidet sich dein Vorschlag von meinem Plan? | How does your proposal differ from my plan? | Đề xuất của bạn khác kế hoạch của tôi ở điểm nào?
+Die Verkäuferin hat mich von der Qualität des Stoffes überzeugt. | The shop assistant convinced me of the quality of the fabric. | Cô bán hàng đã thuyết phục được tôi về chất lượng của vải.
+Er konnte seine Eltern von seiner Idee überzeugen. | He was able to convince his parents of his idea. | Anh ấy đã thuyết phục được bố mẹ về ý tưởng của mình.
+Der Fehler führte zu einem Stromausfall im ganzen Viertel. | The fault led to a power cut in the whole district. | Sự cố đã gây mất điện cả khu phố.
+Das Radio warnt vor dem Sturm. | The radio is warning of the storm. | Đài phát thanh cảnh báo về cơn bão.
+Ich zweifle manchmal an meinem Gedächtnis. | I sometimes doubt my memory. | Đôi khi tôi nghi ngờ trí nhớ của mình.
+Er erkundigte sich nach einem Zimmer mit Balkon. | He asked about a room with a balcony. | Anh ấy đã hỏi về một phòng có ban công.
+
+## verb_accusative A2
+Kannst du heute Abend auf die Kinder aufpassen? | Can you look after the children this evening? | Tối nay bạn trông bọn trẻ được không?
+Bitte pass gut auf deinen Koffer auf! | Please keep a close eye on your suitcase! | Bạn nhớ trông va li cẩn thận nhé!
+Er gibt viel Geld für seine Kleidung aus. | He spends a lot of money on his clothes. | Anh ấy chi nhiều tiền cho quần áo.
+Wie viel hast du für das Ticket ausgegeben? | How much did you spend on the ticket? | Bạn đã chi bao nhiêu tiền cho tấm vé?
+Ich möchte mich herzlich für deine Hilfe bedanken. | I'd like to thank you very much for your help. | Tôi muốn chân thành cảm ơn sự giúp đỡ của bạn.
+Wir bedanken uns für das Essen. | We say thank you for the meal. | Chúng tôi cảm ơn vì bữa ăn.
+Er hat sich gleich für den Fehler entschuldigt. | He apologised for the mistake straight away. | Anh ấy đã xin lỗi ngay về lỗi đó.
+Ich möchte mich für das Chaos in der Küche entschuldigen. | I'd like to apologise for the mess in the kitchen. | Tôi muốn xin lỗi vì sự bừa bộn trong bếp.
+Ich informiere mich im Internet über die Preise. | I'm looking up the prices on the internet. | Tôi tìm hiểu giá cả trên mạng.
+Hast du dich schon über den Sprachkurs informiert? | Have you found out about the language course yet? | Bạn đã tìm hiểu về khóa học tiếng chưa?
+Wir haben alle über den Witz gelacht. | We all laughed at the joke. | Tất cả chúng tôi đều cười vì câu chuyện cười đó.
+Die Kinder lachen laut über den Clown. | The children are laughing loudly at the clown. | Bọn trẻ cười to vì chú hề.
+Wir hoffen auf einen Sommer ohne Regen. | We're hoping for a summer without rain. | Chúng tôi hy vọng có một mùa hè không mưa.
+Ich hoffe noch auf eine Einladung zu der Feier. | I'm still hoping for an invitation to the party. | Tôi vẫn hy vọng được mời đến bữa tiệc.
+Wir haben lange über den Plan diskutiert. | We discussed the plan for a long time. | Chúng tôi đã thảo luận rất lâu về kế hoạch.
+Die Familie diskutiert über das Urlaubsziel. | The family is discussing where to go on holiday. | Cả nhà đang bàn xem đi nghỉ ở đâu.
+Wir müssen dringend über unser Problem reden. | We urgently need to talk about our problem. | Chúng ta cần nói gấp về vấn đề của mình.
+Meine Eltern reden nie über ihre Arbeit. | My parents never talk about their work. | Bố mẹ tôi không bao giờ nói về công việc của họ.
+Er erzählt gern über seine Reisen. | He likes to talk about his travels. | Anh ấy thích kể về những chuyến đi của mình.
+Meine Oma hat uns viel über das Leben auf dem Dorf erzählt. | My grandma told us a lot about life in the village. | Bà tôi đã kể cho chúng tôi nghe nhiều về cuộc sống ở làng quê.
+
+## verb_dative A2
+Ich rufe morgen bei der Bank an. | I'll phone the bank tomorrow. | Ngày mai tôi sẽ gọi điện cho ngân hàng.
+Hast du schon bei dem Zahnarzt angerufen? | Have you phoned the dentist yet? | Bạn đã gọi điện cho nha sĩ chưa?
+Mein Vater arbeitet bei einer Versicherung. | My father works for an insurance company. | Bố tôi làm việc ở một công ty bảo hiểm.
+Frau Kaya arbeitet seit März bei der Post. | Ms Kaya has been working for the post office since March. | Bà Kaya làm việc ở bưu điện từ tháng Ba.
+Er hat endlich mit dem Rauchen aufgehört. | He has finally stopped smoking. | Cuối cùng anh ấy cũng đã bỏ thuốc lá.
+Wann hörst du heute mit der Arbeit auf? | When do you finish work today? | Hôm nay mấy giờ bạn xong việc?
+Wir beginnen heute mit einem Spiel. | We're starting with a game today. | Hôm nay chúng ta bắt đầu bằng một trò chơi.
+Der Kurs beginnt immer mit einer Übung. | The class always starts with an exercise. | Buổi học luôn bắt đầu bằng một bài tập.
+Hast du dich bei deiner Tante für das Geschenk bedankt? | Have you thanked your aunt for the present? | Bạn đã cảm ơn dì về món quà chưa?
+Ich bedanke mich bei meinen Nachbarn für die Hilfe. | I thank my neighbours for the help. | Tôi cảm ơn hàng xóm vì đã giúp đỡ.
+Du musst dich bei deiner Schwester entschuldigen. | You have to apologise to your sister. | Bạn phải xin lỗi chị gái bạn.
+Er hat sich bei dem Lehrer entschuldigt. | He apologised to the teacher. | Anh ấy đã xin lỗi thầy giáo.
+Ich habe mich lange mit meiner Nachbarin unterhalten. | I had a long chat with my neighbour. | Tôi đã trò chuyện rất lâu với cô hàng xóm.
+Auf dem Fest hat sie sich mit einem Musiker unterhalten. | At the party she chatted with a musician. | Ở bữa tiệc, cô ấy đã trò chuyện với một nhạc sĩ.
+Ich habe mich heute mit einer Kollegin verabredet. | I've arranged to meet a colleague today. | Hôm nay tôi có hẹn với một cô đồng nghiệp.
+Er hat sich mit seinem Bruder zum Essen verabredet. | He has arranged to have a meal with his brother. | Anh ấy đã hẹn đi ăn với anh trai.
+Ich verstehe mich gut mit meinen Kollegen. | I get on well with my colleagues. | Tôi rất hợp với các đồng nghiệp của mình.
+Verstehst du dich gut mit deiner Chefin? | Do you get on well with your boss? | Bạn có hợp với sếp (nữ) của bạn không?
+Ich möchte mich nicht mit meinem Bruder streiten. | I don't want to argue with my brother. | Tôi không muốn cãi nhau với anh trai.
+Sie streitet sich oft mit ihrer Schwester. | She often argues with her sister. | Cô ấy hay cãi nhau với chị gái.
+Die Schuhe passen gut zu deinem Kleid. | The shoes go well with your dress. | Đôi giày rất hợp với váy của bạn.
+Der Tisch passt nicht zu unseren Stühlen. | The table doesn't go with our chairs. | Cái bàn không hợp với mấy chiếc ghế của chúng tôi.
+Ich habe lange nichts von meinem Cousin gehört. | I haven't heard from my cousin for a long time. | Lâu rồi tôi không có tin tức gì của anh họ tôi.
+Hast du schon von dem Unfall gehört? | Have you heard about the accident yet? | Bạn đã nghe về vụ tai nạn chưa?
+Ich bestelle das Buch bei einem Buchhändler. | I'm ordering the book from a bookseller. | Tôi đặt mua quyển sách ở một người bán sách.
+Wir haben die Pizza bei dem Italiener bestellt. | We ordered the pizza from the Italian place. | Chúng tôi đã đặt pizza ở quán Ý.
+Was wünschst du dir von deinen Eltern? | What would you like from your parents? | Bạn mong muốn điều gì từ bố mẹ?
+Ich wünsche mir von meinem Mann mehr Hilfe im Haushalt. | I'd like more help from my husband around the house. | Tôi mong chồng giúp việc nhà nhiều hơn.
+Er kommt gerade von der Arbeit zurück. | He is just coming back from work. | Anh ấy vừa mới đi làm về.
+Wann kommst du von deiner Reise zurück? | When are you coming back from your trip? | Khi nào bạn đi du lịch về?
+
+## verb_accusative B1
+Ich muss noch über dein Angebot nachdenken. | I still have to think about your offer. | Tôi còn phải suy nghĩ về lời đề nghị của bạn.
+Er hat lange über die Frage nachgedacht. | He thought about the question for a long time. | Anh ấy đã suy nghĩ rất lâu về câu hỏi đó.
+Die Zeitung berichtet heute über den Unfall. | The newspaper reports on the accident today. | Hôm nay báo đưa tin về vụ tai nạn.
+Der Reporter hat ausführlich über das Konzert berichtet. | The reporter gave a detailed report on the concert. | Phóng viên đã tường thuật chi tiết về buổi hòa nhạc.
+Die Geschwister streiten sich über das Fernsehprogramm. | The brothers and sisters are arguing about what to watch on TV. | Mấy anh chị em cãi nhau về chương trình tivi.
+Meine Eltern haben sich über die Farbe der Küche gestritten. | My parents argued about the colour of the kitchen. | Bố mẹ tôi đã cãi nhau về màu sơn của nhà bếp.
+Die Kinder streiten sich um das Spielzeug. | The children are fighting over the toy. | Bọn trẻ tranh giành nhau món đồ chơi.
+Die beiden Brüder streiten sich seit Jahren um das Erbe. | The two brothers have been fighting over the inheritance for years. | Hai anh em tranh chấp tài sản thừa kế đã nhiều năm nay.
+Wir haben uns lange über unsere Urlaubspläne unterhalten. | We talked about our holiday plans for a long time. | Chúng tôi đã trò chuyện rất lâu về kế hoạch đi nghỉ.
+Auf der Party haben sich alle über das Spiel unterhalten. | Everyone at the party talked about the match. | Ở bữa tiệc, mọi người đều nói chuyện về trận đấu.
+Nach dem Umzug musste sie sich an das Leben in der Großstadt anpassen. | After the move she had to adapt to life in the big city. | Sau khi chuyển nhà, cô ấy phải thích nghi với cuộc sống ở thành phố lớn.
+Viele Tiere passen sich an ihre Umgebung an. | Many animals adapt to their environment. | Nhiều loài động vật thích nghi với môi trường sống của chúng.
+Sie begeistert sich seit Jahren für die Astronomie. | She has been fascinated by astronomy for years. | Cô ấy say mê thiên văn học đã nhiều năm nay.
+Mein Sohn begeistert sich zurzeit für das Klettern. | My son is really into climbing at the moment. | Dạo này con trai tôi rất mê leo núi.
+Viele Gäste beklagen sich über das Frühstück im Hotel. | Many guests complain about the breakfast at the hotel. | Nhiều khách phàn nàn về bữa sáng ở khách sạn.
+Er beklagt sich nie über seine Arbeit. | He never complains about his work. | Anh ấy không bao giờ than phiền về công việc của mình.
+Nach langer Diskussion haben wir uns auf einen Preis geeinigt. | After a long discussion we agreed on a price. | Sau khi bàn bạc rất lâu, chúng tôi đã thống nhất được giá.
+Die Kollegen haben sich schnell auf einen Termin geeinigt. | The colleagues quickly agreed on a date. | Các đồng nghiệp đã nhanh chóng thống nhất được lịch hẹn.
+Wir ziehen nächste Woche in die Wohnung ein. | We're moving into the flat next week. | Tuần sau chúng tôi dọn vào căn hộ.
+Wann können Sie in das Zimmer einziehen? | When can you move into the room? | Khi nào ông/bà có thể dọn vào phòng?
+Er engagiert sich in seiner Freizeit für den Naturschutz. | He is involved in nature conservation in his free time. | Lúc rảnh, anh ấy tích cực hoạt động bảo vệ thiên nhiên.
+Viele Studierende engagieren sich für ihre Universität. | Many students are actively involved in their university. | Nhiều sinh viên tích cực đóng góp cho trường đại học của mình.
+Nach langem Überlegen hat er sich gegen den Job entschieden. | After much thought he decided against the job. | Sau khi suy nghĩ rất lâu, anh ấy đã quyết định không nhận công việc đó.
+Die Stelle war gut bezahlt, aber ich habe mich gegen das Angebot entschieden. | The job was well paid, but I decided against the offer. | Công việc đó lương cao, nhưng tôi đã quyết định từ chối lời mời.
+Ich halte ihn für einen Experten. | I consider him an expert. | Tôi coi anh ấy là một chuyên gia.
+Zuerst hielten alle die Idee für einen Scherz. | At first everyone took the idea for a joke. | Lúc đầu ai cũng tưởng ý tưởng đó là chuyện đùa.
+Bitte halten Sie sich an die Regeln! | Please stick to the rules! | Xin hãy tuân thủ các quy định!
+Leider haben sich nicht alle an unsere Abmachung gehalten. | Unfortunately, not everyone kept to our agreement. | Tiếc là không phải ai cũng giữ đúng thỏa thuận của chúng tôi.
+Die Firma investiert viel Geld in ihre Maschinen. | The company invests a lot of money in its machines. | Công ty đầu tư nhiều tiền vào máy móc.
+Er hat sein ganzes Geld in eine Wohnung investiert. | He has invested all his money in a flat. | Anh ấy đã đầu tư toàn bộ tiền của mình vào một căn hộ.
+Die Angestellten kämpfen für eine Lohnerhöhung. | The employees are fighting for a pay rise. | Các nhân viên đang đấu tranh đòi tăng lương.
+Viele Eltern kämpfen für die Rettung der kleinen Schule. | Many parents are fighting to save the small school. | Nhiều phụ huynh đang đấu tranh để cứu ngôi trường nhỏ.
+Die Ärzte kämpfen gegen die Krankheit. | The doctors are fighting the disease. | Các bác sĩ đang chiến đấu chống lại căn bệnh.
+Die Feuerwehr kämpfte die ganze Nacht gegen das Feuer. | The fire brigade fought the fire all night. | Lính cứu hỏa đã chữa cháy suốt đêm.
+Mein Opa schimpft ständig über das Wetter. | My grandpa is always grumbling about the weather. | Ông tôi lúc nào cũng cằn nhằn về thời tiết.
+Die Fahrgäste schimpfen laut über die Verspätung. | The passengers are grumbling loudly about the delay. | Hành khách lớn tiếng cằn nhằn về việc trễ giờ.
+Der Hausmeister sorgt für die Sicherheit im Gebäude. | The caretaker ensures the safety of the building. | Người quản lý tòa nhà lo việc bảo đảm an toàn trong tòa nhà.
+Ein Freund von mir sorgt auf der Party für die Musik. | A friend of mine is taking care of the music at the party. | Một người bạn của tôi lo phần âm nhạc cho bữa tiệc.
+Die Eltern sorgen sich um ihre Tochter. | The parents are worried about their daughter. | Bố mẹ lo lắng cho con gái.
+Viele junge Leute sorgen sich um ihre Zukunft. | Many young people worry about their future. | Nhiều người trẻ lo lắng về tương lai của mình.
+Bei Problemen wenden Sie sich bitte an den Kundenservice. | If you have any problems, please contact customer service. | Nếu có vấn đề, xin vui lòng liên hệ bộ phận chăm sóc khách hàng.
+Sie hat sich mit ihrer Frage an eine Anwältin gewandt. | She turned to a lawyer with her question. | Cô ấy đã đem câu hỏi của mình đến hỏi một nữ luật sư.
+Es kommt auf das Wetter an, ob wir grillen. | Whether we have a barbecue depends on the weather. | Chúng tôi có nướng thịt ngoài trời hay không còn tùy vào thời tiết.
+Bei diesem Rezept kommt es auf die Qualität der Tomaten an. | In this recipe, the quality of the tomatoes is what matters. | Với công thức này, điều quan trọng là chất lượng cà chua.
+Sie hat sich auf die Anzeige in der Zeitung beworben. | She applied in response to the advert in the newspaper. | Cô ấy đã ứng tuyển theo mẩu tin đăng trên báo.
+Ich bewerbe mich auf eine Stelle als Köchin. | I'm applying for a job as a cook. | Tôi đang ứng tuyển vị trí đầu bếp.
+
+## verb_dative B1
+Dieser Kuchen schmeckt nach meiner Kindheit. | This cake tastes of my childhood. | Chiếc bánh này có hương vị tuổi thơ của tôi.
+Das Wasser schmeckt nach dem Plastik der Flasche. | The water tastes of the plastic of the bottle. | Nước có vị nhựa của cái chai.
+Das klingt für mich nach einer Ausrede. | That sounds like an excuse to me. | Với tôi, nghe như một lời viện cớ.
+Dein Plan klingt nach einem Abenteuer. | Your plan sounds like an adventure. | Kế hoạch của bạn nghe như một cuộc phiêu lưu.
+Komm doch nach der Arbeit kurz bei unserem Büro vorbei! | Come and drop by our office after work! | Sau giờ làm bạn ghé qua văn phòng chúng tôi một lát đi!
+Gestern ist der Arzt noch einmal bei meiner Oma vorbeigekommen. | The doctor dropped by to see my grandma again yesterday. | Hôm qua bác sĩ lại ghé thăm bà tôi lần nữa.
+Mein Großvater spricht oft von seiner Kindheit. | My grandfather often talks about his childhood. | Ông tôi hay nói về tuổi thơ của mình.
+Die ganze Stadt spricht von dem Konzert. | The whole town is talking about the concert. | Cả thành phố đang nói về buổi hòa nhạc.
+Ich habe von der Universität eine Zusage erhalten. | I've been offered a place by the university. | Tôi đã được trường đại học nhận vào học.
+Sie hat von ihrem Arbeitgeber einen Brief erhalten. | She received a letter from her employer. | Cô ấy đã nhận được một lá thư từ chủ lao động.
+Bitte melden Sie sich nach der Ankunft bei der Rezeption. | Please report to reception on arrival. | Khi đến nơi, xin vui lòng báo với quầy lễ tân.
+Warum hast du dich so lange nicht bei deinen Eltern gemeldet? | Why haven't you been in touch with your parents for so long? | Sao lâu thế rồi bạn không liên lạc với bố mẹ?
+Sie hat sich nach fünf Jahren von ihrem Freund getrennt. | She split up with her boyfriend after five years. | Cô ấy đã chia tay bạn trai sau năm năm.
+Ich kann mich einfach nicht von meinen Büchern trennen. | I just can't part with my books. | Tôi đơn giản là không thể rời xa những quyển sách của mình.
+Vergleichen Sie Ihre Antwort mit der Lösung im Buch. | Compare your answer with the solution in the book. | Hãy so sánh câu trả lời của bạn với đáp án trong sách.
+Man kann eine Wohnung nicht mit einem Haus vergleichen. | You can't compare a flat with a house. | Không thể so sánh một căn hộ với một ngôi nhà.
+Ich muss mich leider von dem Deutschkurs abmelden. | Unfortunately, I have to withdraw from the German course. | Tiếc là tôi phải hủy đăng ký khóa học tiếng Đức.
+Er hat sich von dem Newsletter abgemeldet. | He has unsubscribed from the newsletter. | Anh ấy đã hủy đăng ký nhận bản tin.
+Der Arzt rät mir von dem Medikament ab. | The doctor advises me against the medicine. | Bác sĩ khuyên tôi không nên dùng thuốc đó.
+Meine Freunde haben mir von dem Kauf abgeraten. | My friends advised me against buying it. | Bạn bè đã khuyên tôi không nên mua.
+Wir müssen noch etwas an dem Plan ändern. | We still have to change something in the plan. | Chúng ta còn phải thay đổi vài điểm trong kế hoạch.
+Kannst du bitte etwas an der Lautstärke ändern? | Can you please do something about the volume? | Bạn chỉnh lại âm lượng một chút được không?
+Sie arbeitet seit Monaten an ihrer Doktorarbeit. | She has been working on her doctoral thesis for months. | Cô ấy làm luận án tiến sĩ đã nhiều tháng nay.
+Das Team arbeitet noch an einer Lösung. | The team is still working on a solution. | Nhóm vẫn đang tìm giải pháp.
+Er kennt sich gut mit dem Computer aus. | He knows a lot about the computer. | Anh ấy rất rành về máy tính.
+Kennst du dich mit der Technik aus? | Do you know your way around the technology? | Bạn có rành về kỹ thuật không?
+Ich tausche mich oft mit meinen Kollegen über die Arbeit aus. | I often exchange ideas about work with my colleagues. | Tôi thường trao đổi với đồng nghiệp về công việc.
+Auf der Messe konnten wir uns mit den Herstellern austauschen. | At the trade fair we were able to exchange ideas with the manufacturers. | Ở hội chợ, chúng tôi đã có dịp trao đổi với các nhà sản xuất.
+Die Reporterin berichtet von der Lage vor Ort. | The reporter is reporting on the situation on the ground. | Nữ phóng viên tường thuật về tình hình tại chỗ.
+Nach der Reise hat er von seinen Erlebnissen berichtet. | After the trip he talked about his experiences. | Sau chuyến đi, anh ấy đã kể về những trải nghiệm của mình.
+Sie hat sich bei ihrer Freundin über den Chef beklagt. | She complained to her friend about her boss. | Cô ấy đã than phiền với bạn gái về sếp.
+Der Mann beklagte sich bei dem Kellner über das Essen. | The man complained to the waiter about the food. | Người đàn ông đã phàn nàn với phục vụ về món ăn.
+Ich habe mich bei dem Vermieter über die Heizung beschwert. | I complained to the landlord about the heating. | Tôi đã phàn nàn với chủ nhà về hệ thống sưởi.
+Beschweren Sie sich doch bei der Leiterin! | Just complain to the manager! | Ông/bà cứ khiếu nại với bà quản lý đi!
+Ich habe mich bei einer Firma in Bremen beworben. | I've applied to a company in Bremen. | Tôi đã nộp đơn xin việc vào một công ty ở Bremen.
+Sie bewirbt sich bei einem Theater als Schauspielerin. | She is applying to a theatre as an actress. | Cô ấy đang ứng tuyển làm diễn viên ở một nhà hát.
+Ich erkundige mich bei dem Hausmeister nach dem Schlüssel. | I'll ask the caretaker about the key. | Tôi hỏi người quản lý tòa nhà về chiếc chìa khóa.
+Er hat sich bei einer Passantin nach dem Weg erkundigt. | He asked a passer-by for directions. | Anh ấy đã hỏi đường một người phụ nữ qua đường.
+Ich frage morgen noch einmal bei der Firma nach. | I'll check with the company again tomorrow. | Ngày mai tôi sẽ hỏi lại công ty lần nữa.
+Hast du schon bei dem Fundbüro nachgefragt? | Have you already asked at the lost property office? | Bạn đã hỏi ở phòng đồ thất lạc chưa?
+Ich diskutiere gern mit meinen Freunden. | I like discussing things with my friends. | Tôi thích thảo luận với bạn bè.
+Abends diskutiert er oft mit seiner Tochter über die Schule. | In the evening he often discusses school with his daughter. | Buổi tối anh ấy hay bàn luận với con gái về chuyện trường lớp.
+Er erholt sich noch von seiner Grippe. | He is still recovering from his flu. | Anh ấy vẫn đang hồi phục sau trận cúm.
+Wir mussten uns erst einmal von der Reise erholen. | We had to recover from the journey first. | Trước hết chúng tôi phải nghỉ ngơi lại sức sau chuyến đi.
+Ich habe dich sofort an deiner Stimme erkannt. | I recognised you by your voice straight away. | Tôi đã nhận ra bạn ngay nhờ giọng nói.
+Man erkennt den Vogel an seinem Schnabel. | You can recognise the bird by its beak. | Có thể nhận ra loài chim này nhờ cái mỏ.
+Der Chef erwartet viel von seinen Mitarbeitern. | The boss expects a lot from his employees. | Sếp kỳ vọng nhiều ở nhân viên của mình.
+Was erwartest du von deiner Zukunft? | What do you expect from your future? | Bạn kỳ vọng gì ở tương lai của mình?
+Der Film handelt von einer Familie auf dem Land. | The film is about a family in the countryside. | Bộ phim kể về một gia đình ở nông thôn.
+Das Märchen handelt von einem Prinzen. | The fairy tale is about a prince. | Câu chuyện cổ tích kể về một hoàng tử.
+Was hältst du von dem Vorschlag? | What do you think of the suggestion? | Bạn nghĩ gì về đề xuất này?
+Meine Eltern halten nicht viel von meiner Idee. | My parents don't think much of my idea. | Bố mẹ tôi không đánh giá cao ý tưởng của tôi.
+Kommst du mit der Maschine klar? | Are you managing with the machine? | Bạn có dùng được cái máy này không?
+Er kommt gut mit seinem Mitbewohner klar. | He gets on well with his flatmate. | Anh ấy rất hợp với bạn cùng nhà.
+Sie leidet seit Jahren an einer Allergie. | She has suffered from an allergy for years. | Cô ấy bị dị ứng đã nhiều năm nay.
+Mein Onkel leidet an einer Krankheit der Lunge. | My uncle suffers from a lung disease. | Chú tôi mắc bệnh phổi.
+Das Problem liegt wahrscheinlich an der Software. | The problem is probably due to the software. | Vấn đề có lẽ là do phần mềm.
+Es lag an dem Wetter, dass so wenige Gäste kamen. | It was because of the weather that so few guests came. | Khách đến ít như vậy là do thời tiết.
+Eine Freundin hat mich zu einem Marathon motiviert. | A friend motivated me to do a marathon. | Một cô bạn đã tạo động lực cho tôi chạy marathon.
+Ihr Beispiel hat viele Menschen zu einer Spende motiviert. | Her example motivated many people to make a donation. | Tấm gương của cô ấy đã thúc đẩy nhiều người quyên góp.
+Der Arzt rät ihr zu einer Operation. | The doctor advises her to have an operation. | Bác sĩ khuyên cô ấy nên phẫu thuật.
+Die Verkäuferin riet mir zu dem Modell aus Holz. | The shop assistant recommended the wooden model to me. | Cô bán hàng đã khuyên tôi chọn mẫu bằng gỗ.
+Der Vater schimpft mit seinem Sohn. | The father is telling off his son. | Người bố đang mắng con trai.
+Gestern hat der Nachbar mit den Kindern geschimpft. | The neighbour told the children off yesterday. | Hôm qua ông hàng xóm đã mắng bọn trẻ.
+Alle Fotos sind auf meinem Handy gespeichert. | All the photos are saved on my phone. | Tất cả ảnh được lưu trong điện thoại của tôi.
+Der Text ist noch auf der Festplatte gespeichert. | The text is still saved on the hard drive. | Văn bản vẫn còn được lưu trong ổ cứng.
+Das Büro befindet sich in dem Erdgeschoss. | The office is on the ground floor. | Văn phòng nằm ở tầng trệt.
+Das Rathaus befindet sich in der Altstadt. | The town hall is in the old town. | Tòa thị chính nằm trong khu phố cổ.
+Er hat mich zu einem Ausflug überredet. | He talked me into going on an outing. | Anh ấy đã thuyết phục được tôi đi chơi một chuyến.
+Wir konnten Opa zu einer Reise ans Meer überreden. | We were able to persuade Grandpa to take a trip to the seaside. | Chúng tôi đã thuyết phục được ông đi biển một chuyến.
+Sie kann gut mit ihrem Hund umgehen. | She is good at handling her dog. | Cô ấy rất biết cách chăm và dạy chú chó của mình.
+Geh bitte vorsichtig mit meiner Kamera um! | Please be careful with my camera! | Bạn dùng máy ảnh của tôi cẩn thận nhé!
+Entschuldigung, dass ich Sie bei der Arbeit unterbreche. | Excuse me for interrupting your work. | Xin lỗi vì đã làm gián đoạn công việc của ông/bà.
+Bitte unterbrich ihn nicht bei seinem Vortrag. | Please don't interrupt him during his talk. | Bạn đừng ngắt lời anh ấy khi anh ấy đang thuyết trình.
+Meine Kollegen unterstützen mich bei dem Projekt. | My colleagues support me with the project. | Các đồng nghiệp hỗ trợ tôi trong dự án.
+Die Stadt unterstützt Familien bei der Suche nach einer Wohnung. | The city supports families in their search for a flat. | Thành phố hỗ trợ các gia đình trong việc tìm nhà ở.
+Ich verbinde die Reise mit einem Besuch bei Freunden. | I'm combining the trip with a visit to friends. | Tôi kết hợp chuyến đi với việc ghé thăm bạn bè.
+Dieses Lied verbinde ich mit meiner Jugend. | I associate this song with my youth. | Bài hát này gợi cho tôi nhớ về thời trẻ.
+Die Trainerin verlangt viel von ihrem Team. | The coach demands a lot from her team. | Nữ huấn luyện viên đòi hỏi nhiều ở đội của mình.
+Du kannst nicht von deiner Freundin verlangen, dass sie immer Zeit hat. | You can't demand that your girlfriend always has time. | Bạn không thể đòi hỏi bạn gái lúc nào cũng có thời gian.
+Das Kind versteckt sich vor dem Hund. | The child is hiding from the dog. | Đứa bé trốn con chó.
+Der Schüler hat sich vor seiner Lehrerin versteckt. | The pupil hid from his teacher. | Cậu học sinh đã trốn cô giáo.
+Der Dieb ist vor der Polizei weggelaufen. | The thief ran away from the police. | Tên trộm đã chạy trốn cảnh sát.
+Die Katze läuft immer vor unserem Staubsauger weg. | The cat always runs away from our vacuum cleaner. | Con mèo lúc nào cũng chạy trốn máy hút bụi của chúng tôi.
+Die ganze Klasse beteiligt sich an dem Projekt. | The whole class is taking part in the project. | Cả lớp tham gia vào dự án.
+Möchtest du dich an dem Geschenk für Anna beteiligen? | Would you like to chip in for Anna's present? | Bạn có muốn góp tiền mua quà cho Anna không?
+Was hast du mit dem Geld vor? | What are you planning to do with the money? | Bạn định làm gì với số tiền đó?
+Wir haben noch viel mit unserem Garten vor. | We still have big plans for our garden. | Chúng tôi còn nhiều dự định cho khu vườn của mình.
+Die Feuerwehr rettete die Katze vor dem Feuer. | The fire brigade saved the cat from the fire. | Lính cứu hỏa đã cứu con mèo khỏi đám cháy.
+Eine kleine Hütte hat uns vor dem Unwetter gerettet. | A small hut saved us from the storm. | Một căn nhà gỗ nhỏ đã cứu chúng tôi khỏi cơn bão.
+
+## verb_accusative B2
+In ihrem Vortrag ging sie kurz auf die Geschichte der Stadt ein. | In her talk she briefly touched on the history of the city. | Trong bài thuyết trình, cô ấy đã nói sơ qua về lịch sử thành phố.
+Der Chef ist leider nicht auf meinen Vorschlag eingegangen. | Unfortunately, the boss didn't respond to my suggestion. | Tiếc là sếp đã không xem xét đề xuất của tôi.
+Die Trainerin versucht, positiv auf ihre Mannschaft einzuwirken. | The coach tries to have a positive influence on her team. | Nữ huấn luyện viên cố gắng tác động tích cực đến đội của mình.
+Der ständige Lärm wirkt negativ auf die Arbeiter ein. | The constant noise has a negative effect on the workers. | Tiếng ồn liên tục ảnh hưởng xấu đến công nhân.
+Die Ärztin hat sich auf die Behandlung von Allergien spezialisiert. | The doctor has specialised in the treatment of allergies. | Nữ bác sĩ chuyên về điều trị dị ứng.
+Die Werkstatt hat sich auf die Reparatur alter Uhren spezialisiert. | The workshop has specialised in repairing old clocks. | Xưởng này chuyên sửa đồng hồ cổ.
+Die Händler müssen sich auf eine Änderung der Regeln einstellen. | The traders have to prepare for a change in the rules. | Các nhà buôn phải chuẩn bị cho việc thay đổi quy định.
+Autofahrer sollten sich am Freitag auf einen Stau einstellen. | Drivers should expect a traffic jam on Friday. | Người lái xe nên chuẩn bị tinh thần bị kẹt xe vào thứ Sáu.
+Meine Schwiegermutter mischt sich ständig in unsere Erziehung ein. | My mother-in-law is always interfering in how we bring up our children. | Mẹ chồng tôi lúc nào cũng xen vào chuyện dạy con của chúng tôi.
+Bitte misch dich nicht in meinen Streit mit Paul ein! | Please don't interfere in my argument with Paul! | Bạn đừng xen vào chuyện cãi nhau giữa tôi và Paul!
+
+## verb_dative B2
+Der Regen hat uns von dem Ausflug abgehalten. | The rain kept us from going on the outing. | Cơn mưa đã khiến chúng tôi không đi chơi được.
+Das ständige Klingeln hält mich von der Arbeit ab. | The constant ringing keeps me from working. | Tiếng chuông reo liên tục khiến tôi không làm việc được.
+Die Studie befasst sich mit dem Klimawandel. | The study deals with climate change. | Nghiên cứu này đề cập đến biến đổi khí hậu.
+Der Ausschuss befasst sich morgen mit dem Antrag. | The committee will deal with the application tomorrow. | Ngày mai ủy ban sẽ xem xét đơn này.
+Seine Worte haben mich zu dem Nachdenken gebracht. | His words made me think. | Lời nói của anh ấy đã khiến tôi phải suy nghĩ.
+Erst dieses Gespräch hat mich zu einer Entscheidung gebracht. | Only this conversation brought me to a decision. | Phải đến cuộc nói chuyện này tôi mới đi đến quyết định.
+Mit vierzig hat er sich zu einem Neuanfang entschlossen. | At forty he decided to make a fresh start. | Ở tuổi bốn mươi, anh ấy đã quyết định làm lại từ đầu.
+Nach langem Zögern entschloss sie sich zu der Operation. | After much hesitation she decided to have the operation. | Sau nhiều do dự, cô ấy đã quyết định phẫu thuật.
+Die Eltern erziehen ihre Kinder zu der Selbstständigkeit. | The parents are bringing up their children to be independent. | Bố mẹ dạy các con sống tự lập.
+Man sollte Kinder früh zu der Rücksicht auf andere erziehen. | Children should be taught early to be considerate of others. | Nên dạy trẻ từ sớm biết quan tâm đến người khác.
+Die Köchin experimentiert gern mit den Kräutern aus ihrem Garten. | The cook likes to experiment with the herbs from her garden. | Nữ đầu bếp thích thử nghiệm với các loại rau thơm trong vườn nhà mình.
+Der Künstler experimentiert mit dem Licht und mit der Farbe. | The artist experiments with light and colour. | Người họa sĩ thử nghiệm với ánh sáng và màu sắc.
+Der Laden handelt nur mit den Weinen aus der Region. | The shop only deals in wines from the region. | Cửa hàng chỉ bán rượu vang của vùng này.
+Auf dem Markt handelt sie mit dem Gemüse aus ihrem Garten. | At the market she sells the vegetables from her garden. | Ở chợ, cô ấy bán rau trồng trong vườn nhà mình.
+Mein Bruder neigt zu der Übertreibung. | My brother tends to exaggerate. | Anh trai tôi hay nói quá.
+Viele neigen zu der Annahme, dass teure Produkte immer besser sind. | Many people tend to assume that expensive products are always better. | Nhiều người có xu hướng cho rằng sản phẩm đắt tiền luôn tốt hơn.
+Wir orientieren uns an den Preisen der Konkurrenz. | We base our prices on those of the competition. | Chúng tôi dựa theo giá của đối thủ cạnh tranh.
+Der Architekt hat sich an einem Vorbild aus Japan orientiert. | The architect took his inspiration from a model from Japan. | Kiến trúc sư đã lấy cảm hứng từ một hình mẫu của Nhật Bản.
+Bei der Planung richte ich mich ganz nach dem Fahrplan. | When planning, I go entirely by the timetable. | Khi lên kế hoạch, tôi hoàn toàn dựa theo lịch tàu xe.
+Der Preis richtet sich nach der Größe des Zimmers. | The price depends on the size of the room. | Giá tùy thuộc vào diện tích phòng.
+Im Roman stirbt der König an einem Fieber. | In the novel, the king dies of a fever. | Trong tiểu thuyết, nhà vua chết vì một cơn sốt.
+Viele Fische sind an dem Gift im Fluss gestorben. | Many fish have died from the poison in the river. | Nhiều cá đã chết vì chất độc trong sông.
+Er strebt nach einer Karriere im Ausland. | He is striving for a career abroad. | Anh ấy theo đuổi sự nghiệp ở nước ngoài.
+Viele Künstler streben ihr Leben lang nach der Anerkennung des Publikums. | Many artists strive all their lives for the recognition of the public. | Nhiều nghệ sĩ cả đời khao khát được công chúng công nhận.
+Solche Fehler kommen bei der Übersetzung von Texten oft vor. | Such mistakes often occur when translating texts. | Những lỗi như vậy hay xảy ra khi dịch văn bản.
+So etwas darf bei einer Prüfung nicht vorkommen. | Something like that must not happen in an exam. | Chuyện như vậy không được phép xảy ra trong kỳ thi.
+Sie trägt ihre Ergebnisse morgen vor der Klasse vor. | She is presenting her results to the class tomorrow. | Ngày mai cô ấy trình bày kết quả của mình trước lớp.
+Der Dichter hat sein Gedicht zum ersten Mal vor einem Publikum vorgetragen. | The poet recited his poem in front of an audience for the first time. | Nhà thơ lần đầu tiên đọc bài thơ của mình trước khán giả.
+Sie zählt zu den Favoritinnen des Turniers. | She is one of the favourites to win the tournament. | Cô ấy là một trong những ứng viên vô địch của giải đấu.
+Das Schloss zählt zu den Sehenswürdigkeiten der Region. | The castle is one of the sights of the region. | Tòa lâu đài là một trong những thắng cảnh của vùng.
+Seine schlechte Laune hängt mit dem Stress bei der Arbeit zusammen. | His bad mood is connected with the stress at work. | Tâm trạng xấu của anh ấy có liên quan đến căng thẳng trong công việc.
+Die Preise hängen eng mit der Nachfrage zusammen. | Prices are closely linked to demand. | Giá cả liên quan chặt chẽ đến nhu cầu.
+Ich zwinge mich jeden Morgen zu einem Spaziergang. | I force myself to go for a walk every morning. | Sáng nào tôi cũng ép mình đi dạo.
+Trotz der schlechten Nachricht zwang sie sich zu einem Lächeln. | Despite the bad news, she forced herself to smile. | Dù nhận tin xấu, cô ấy vẫn gượng cười.
+
+## noun_preposition B1
+Viele Kinder haben Angst vor dem Zahnarzt. | Many children are afraid of the dentist. | Nhiều trẻ em sợ nha sĩ.
+Mein Bruder hat keine Angst vor der Prüfung. | My brother isn't afraid of the exam. | Anh trai tôi không sợ kỳ thi.
+Ich habe Mitleid mit dem Hund. | I feel sorry for the dog. | Tôi thấy thương con chó.
+Sie hatte großes Mitleid mit ihrem Nachbarn. | She felt very sorry for her neighbour. | Cô ấy rất thương cảm cho người hàng xóm của mình.
+Bitte nimm Rücksicht auf deine Schwester! | Please be considerate of your sister! | Bạn hãy để ý đến chị gái bạn một chút!
+Autofahrer müssen Rücksicht auf die Kinder nehmen. | Drivers must show consideration for the children. | Người lái xe phải chú ý nhường nhịn trẻ em.
+Ich habe oft Schwierigkeiten mit der Grammatik. | I often have difficulties with the grammar. | Tôi thường gặp khó khăn với ngữ pháp.
+Er hat Schwierigkeiten mit seinem Computer. | He is having difficulties with his computer. | Anh ấy đang gặp trục trặc với máy tính.
+Sie macht große Fortschritte bei dem Deutschlernen. | She is making great progress in learning German. | Cô ấy đang tiến bộ rất nhiều trong việc học tiếng Đức.
+Die Ärzte machen Fortschritte bei der Behandlung der Krankheit. | The doctors are making progress in treating the disease. | Các bác sĩ đang đạt được tiến bộ trong việc điều trị căn bệnh.
+Meine Eltern machen sich Sorgen um meine Gesundheit. | My parents are worried about my health. | Bố mẹ tôi lo lắng cho sức khỏe của tôi.
+Sie macht sich oft Sorgen um ihren Sohn. | She often worries about her son. | Cô ấy hay lo lắng cho con trai mình.
+Sie empfand große Freude über die Nachricht. | She felt great joy at the news. | Cô ấy rất vui mừng trước tin này.
+Seine Freude über den Erfolg war groß. | His joy at the success was great. | Anh ấy vui mừng khôn xiết vì thành công đó.
+Wir haben gestern einen Vertrag mit der Firma abgeschlossen. | We signed a contract with the company yesterday. | Hôm qua chúng tôi đã ký hợp đồng với công ty.
+Der Vertrag mit dem Vermieter endet im Mai. | The contract with the landlord ends in May. | Hợp đồng với chủ nhà kết thúc vào tháng Năm.
+Ich habe morgen einen Termin bei dem Zahnarzt. | I have an appointment with the dentist tomorrow. | Ngày mai tôi có lịch hẹn với nha sĩ.
+Sie hat einen Termin bei ihrer Anwältin vereinbart. | She has made an appointment with her lawyer. | Cô ấy đã đặt lịch hẹn với luật sư của mình.
+Die Eltern tragen die Verantwortung für ihre Kinder. | Parents are responsible for their children. | Bố mẹ chịu trách nhiệm về con cái của mình.
+Er übernimmt die Verantwortung für den Fehler. | He takes responsibility for the mistake. | Anh ấy nhận trách nhiệm về lỗi đó.
+Der Professor hält einen Vortrag über das Klima. | The professor is giving a talk on the climate. | Giáo sư đang thuyết trình về khí hậu.
+Sie hat in der Schule einen Vortrag über ihre Reise gehalten. | She gave a talk about her trip at school. | Cô ấy đã thuyết trình ở trường về chuyến đi của mình.
+Ich habe immer noch Kontakt zu meiner Lehrerin. | I'm still in contact with my teacher. | Tôi vẫn còn liên lạc với cô giáo của tôi.
+Er hat an der Universität schnell Kontakt zu seinen Mitstudenten gefunden. | He quickly got to know his fellow students at university. | Ở trường đại học, anh ấy đã nhanh chóng làm quen với các bạn cùng học.
+Ihre Entscheidung für den Beruf war richtig. | Her decision to go into the profession was right. | Quyết định chọn nghề này của cô ấy là đúng.
+Unsere Entscheidung gegen das Auto war nicht leicht. | Our decision against the car wasn't easy. | Quyết định không mua chiếc ô tô của chúng tôi không hề dễ dàng.
+Ich habe meine Entscheidung für das Studium nie bereut. | I've never regretted my decision to do the degree. | Tôi chưa bao giờ hối hận về quyết định học đại học của mình.
+Seine Entscheidung gegen die Stelle hat alle überrascht. | His decision against the job surprised everyone. | Quyết định không nhận công việc của anh ấy đã làm mọi người bất ngờ.
+
+## noun_preposition B2
+Der Bedarf an den Medikamenten ist stark gestiegen. | The need for the medicines has risen sharply. | Nhu cầu về các loại thuốc này đã tăng mạnh.
+In unserer Stadt gibt es großen Bedarf an einem Schwimmbad. | There is a great need for a swimming pool in our town. | Thành phố chúng tôi rất cần một bể bơi.
+Er hat überhaupt keine Scheu vor dem Publikum. | He isn't at all shy in front of the audience. | Anh ấy hoàn toàn không e ngại trước khán giả.
+Das Kind verlor schnell seine Scheu vor den Tieren. | The child quickly lost its fear of the animals. | Đứa bé nhanh chóng hết e sợ các con vật.
+Der Chef stellt hohe Ansprüche an seine Mitarbeiter. | The boss makes high demands on his employees. | Sếp đặt yêu cầu cao đối với nhân viên của mình.
+Viele Kunden stellen hohe Ansprüche an die Qualität der Produkte. | Many customers make high demands on the quality of the products. | Nhiều khách hàng đòi hỏi cao về chất lượng sản phẩm.
+Ich hatte gestern eine Auseinandersetzung mit meinem Nachbarn. | I had an argument with my neighbour yesterday. | Hôm qua tôi đã có cuộc cãi vã với người hàng xóm.
+Der Roman beschreibt die Auseinandersetzung eines Sohnes mit seinem Vater. | The novel describes a son's conflict with his father. | Cuốn tiểu thuyết miêu tả sự xung đột của một người con trai với cha mình.
+Der Hafen hat eine große Bedeutung für die Region. | The harbour is of great importance to the region. | Bến cảng có ý nghĩa lớn đối với vùng này.
+Die Bedeutung des Schlafs für die Gesundheit wird oft unterschätzt. | The importance of sleep for health is often underestimated. | Tầm quan trọng của giấc ngủ đối với sức khỏe thường bị đánh giá thấp.
+Der Trainer übt zu viel Druck auf sein Team aus. | The coach puts too much pressure on his team. | Huấn luyện viên gây quá nhiều áp lực lên đội của mình.
+Die Presse erhöhte den Druck auf den Verein. | The press increased the pressure on the club. | Báo chí đã gia tăng áp lực lên câu lạc bộ.
+In der Familie gab es lange Streitigkeiten um das Erbe. | There were long disputes over the inheritance in the family. | Trong gia đình đã có những tranh chấp kéo dài về tài sản thừa kế.
+Die Streitigkeiten um das Grundstück dauern schon Jahre. | The disputes over the plot of land have been going on for years. | Những tranh chấp về mảnh đất đã kéo dài nhiều năm.
+Die Polizei fand keine Spur von dem Täter. | The police found no trace of the culprit. | Cảnh sát không tìm thấy dấu vết nào của thủ phạm.
+Bis heute fehlt jede Spur von dem Schmuck. | To this day there is no trace of the jewellery. | Đến nay vẫn không có dấu vết nào của số trang sức.
+Dieses Foto ist der Beweis für seine Unschuld. | This photo is the proof of his innocence. | Tấm ảnh này là bằng chứng cho sự vô tội của anh ấy.
+Bisher hat sie keinen Beweis für ihre Behauptung. | So far she has no proof of her claim. | Đến nay cô ấy vẫn chưa có bằng chứng cho khẳng định của mình.
+Die hohe Miete ist eine große Belastung für die Familie. | The high rent is a great burden on the family. | Tiền thuê nhà cao là một gánh nặng lớn đối với gia đình.
+Der ständige Lärm ist eine Belastung für die Anwohner. | The constant noise is a strain on the residents. | Tiếng ồn liên tục gây khổ sở cho người dân xung quanh.
+Mein Chef legt großen Wert auf die Kleidung seiner Mitarbeiter. | My boss attaches great importance to how his employees dress. | Sếp tôi rất coi trọng cách ăn mặc của nhân viên.
+Sie legt viel Wert auf ihre Unabhängigkeit. | Her independence is very important to her. | Cô ấy rất coi trọng sự độc lập của mình.
+Die Forscherin bekam einen Preis für ihre Arbeit. | The researcher received an award for her work. | Nữ nhà nghiên cứu đã nhận được một giải thưởng cho công trình của mình.
+Der Autor hat schon mehrere Preise für das Drehbuch gewonnen. | The author has already won several awards for the screenplay. | Tác giả đã giành được nhiều giải thưởng cho kịch bản phim này.

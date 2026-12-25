@@ -1,4 +1,4 @@
--- Randnotiz: tests for the Practice tab (migrations 0006 to 0013).
+-- Randnotiz: tests for the Practice tab (migrations 0006 to 0016).
 --
 -- Run like rls_test.sql. It passes when the script finishes without an error, and fails with
 -- an error that starts with "Practice test failed:". Everything is rolled back.
@@ -229,6 +229,10 @@ begin
   if exists (select 1 from public.practice_questions
               where source = 'curated' and (verb_phrase is null) <> (phrase is not null)) then
     raise exception 'Practice test failed: a question has no meaning';
+  end if;
+  if exists (select 1 from public.practice_questions
+              where source = 'curated' and (sentence_en is null or sentence_vi is null)) then
+    raise exception 'Practice test failed: a sentence has no translation';
   end if;
   raise notice 'All practice tests passed.';
 end $$;

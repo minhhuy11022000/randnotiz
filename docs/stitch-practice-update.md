@@ -188,6 +188,17 @@ explanation: "warten auf: to wait for", in the primary text colour, with
 "warten auf:" in semibold. Keep everything else exactly as it is.
 ```
 
+## Step 8. "Show sentence meaning", light and dark
+
+P3c and P3d (`15-question-correct`, `16-…`) get a button at the bottom of the card. Send this to the light and the dark version of both.
+
+```
+Change only the card under the sentence. Add one text button as its last line,
+left aligned: a small eye icon and "Show sentence meaning", 14 pt medium, in the
+accent blue of the design system, no background, no border. Do not show a
+translation. Keep everything else exactly as it is.
+```
+
 The other screens stay as they are.
 
 ## If Stitch goes back to the old look

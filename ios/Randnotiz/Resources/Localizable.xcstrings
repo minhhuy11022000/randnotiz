@@ -1379,6 +1379,22 @@
         }
       }
     },
+    "Hide sentence meaning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedeutung des Satzes ausblenden"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ẩn nghĩa của câu"
+          }
+        }
+      }
+    },
     "I understand" : {
       "localizations" : {
         "de" : {
@@ -2256,6 +2272,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cài đặt"
+          }
+        }
+      }
+    },
+    "Show sentence meaning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedeutung des Satzes anzeigen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem nghĩa của câu"
           }
         }
       }

@@ -137,3 +137,5 @@ deno run --allow-read --allow-write backend/scripts/build_practice_bank.ts
 ```
 
 Once a migration has run on a shared environment, do not rebuild it: add a new file and migration to `BANKS` in that script, or change single questions with a new migration.
+
+Every question also has its whole sentence in English and Vietnamese, in `backend/practice/translations-v1.txt` (migration `0016`, built by `backend/scripts/build_practice_translations.ts`). A new question needs a line there too, in a new file and migration once `0016` has run.
