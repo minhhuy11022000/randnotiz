@@ -6,7 +6,9 @@ Companion to: [Practice tab spec](plans/2-practice-tab-spec.md) (behaviour and d
 
 Part 1 is for running Stitch. Part 2 is the detail for checking the output and building the screens.
 
-**Changed after the designs (Dylan, 2026-12-24):** a wrong preposition is no longer corrected before the article step, and wrong words are struck through in red (`mistake` in `Theme.swift`), in the sentence and in the card. The cards of the round result show the corrected sentence only, without the line below it. Section 10 describes what is built. The prompts below keep the first version.
+**The screens exist in Stitch already?** Run [stitch-practice-update.md](stitch-practice-update.md) to bring them in line with the app.
+
+**Changed after the first designs (Dylan, 2026-12-24 and 2026-12-25):** a wrong preposition is no longer corrected before the article step, wrong words are struck through in red, only the corrected word is yellow, and a word the learner got right is semibold blue. The prompts below include this. The PNG files for P3b, P3c, P3d and P5 in `docs/design/` show the old look until they are exported again.
 
 # Part 1: Stitch
 
@@ -134,8 +136,9 @@ No filled primary button in this state. No timer, no hearts, no score, no red.
 
 ```
 Show step 2. Keep the layout exactly as it is. The first gap now contains "auf"
-in dusty blue #3F6F9C with a small check icon. The second gap is active: 2 pt
-dusty blue underline and a light tint. The label above the buttons says "Choose
+in semibold primary text #2F3A46 with a thin grey underline, no icon and no
+blue, because the app does not show yet whether it is right. The second gap is
+active: 2 pt dusty blue underline and a light tint. The label above the buttons says "Choose
 the article". The four buttons become three equal buttons in one row: "den",
 "dem", "der".
 ```
@@ -146,8 +149,9 @@ the article". The four buttons become three equal buttons in one row: "den",
 Show the finished question, answered correctly. The sentence is complete: "Ich
 warte schon lange auf den Bus." with "auf den" in dusty blue and semibold.
 Replace the label and answer buttons with a surface card #F0EDE5, radius 16:
-a check icon and the title "Richtig!", then the text "“warten” goes with “auf” +
-accusative. der Bus → den Bus". Under the card, a small secondary text link
+a check icon and the title "Richtig!", then the line "warten auf: to wait for"
+with "warten auf:" in semibold, then in secondary text "“warten” goes with
+“auf” + accusative. der Bus → den Bus". Under the card, a small secondary text link
 with a flag icon: "Report a problem". At the bottom, a full-width primary
 button "Next".
 ```
@@ -155,12 +159,18 @@ button "Next".
 **P3d, answered with a mistake** (select P3c):
 
 ```
-Show the same finished question after a mistake. Keep the layout. In the
-sentence, "auf den" has a soft yellow #FCE7A1 highlight and an underline. In the
-card, the title is "Not quite" with a pencil icon. Below it, a line with
-"für den" struck through in secondary text, an arrow, and "auf den" in
-semibold. Then the same explanation text. Keep the link and the "Next" button.
-Friendly and calm. No red and no X icon.
+Show the same finished question after a mistake: the learner chose "für"
+instead of "auf", and "den" was right. Keep the layout. The sentence reads
+"Ich warte schon lange für auf den Bus." with three different styles:
+- "für": struck through in red #B3261E, regular weight, no background.
+- "auf": semibold and underlined on a soft yellow #FCE7A1 background.
+- "den": semibold in dusty blue #3F6F9C, no background, no underline.
+The yellow covers "auf" only, not "auf den".
+In the card, the title is "Not quite" with a pencil icon. Below it, one line:
+"für den → auf den". Only the first "für" is struck through in red #B3261E, the
+first "den" is regular secondary text, and "auf den" at the end is semibold in
+primary text. Then the same meaning line and explanation. Keep the link and the
+"Next" button. Friendly and calm. No other red and no X icon.
 ```
 
 ## 5. P4: Report sheet
@@ -197,15 +207,20 @@ Top to bottom:
 - Large serif headline "8 of 10 correct".
 - Secondary text "The ones you missed will come back in your next rounds."
 - Section title "Worth another look".
-- Two surface cards, radius 16. Each has a full German sentence with the answer
-  highlighted in soft yellow #FCE7A1, and a smaller line with the learner's
-  answer struck through, an arrow and the right answer:
-  1. "Er denkt oft an den Sommer." / "für den → an den"
-  2. "Wir sprechen über das Wetter." / "über dem → über das"
+- Two surface cards, radius 16. Each has one German sentence and nothing below
+  it:
+  1. "Er denkt oft für an den Sommer." Here "für" is the wrong word, "an" the
+     corrected word and "den" the word the learner got right.
+  2. "Wir sprechen über dem das Wetter." Here "dem" is the wrong word, "das" the
+     corrected word and "über" the word the learner got right.
+  Wrong word: struck through in red #B3261E, regular weight, no background.
+  Corrected word: semibold and underlined on soft yellow #FCE7A1. The yellow
+  covers this one word only. Word the learner got right: semibold in dusty blue
+  #3F6F9C, no background, no underline.
 - Fixed at the bottom: a full-width primary button "Practise missed questions",
   and below it a secondary button "Done" with surface fill.
 
-No confetti, stars, trophies, percentages, rings or red.
+No confetti, stars, trophies, percentages or rings. No other red.
 ```
 
 **P5b, everything correct** (select P5):
@@ -226,8 +241,9 @@ For each finished screen, with the design system **Randnotiz Dark**:
 Show this screen in dark mode with the Randnotiz Dark design system. Do not
 change the layout or text. Background #1E2630, cards #2A3441, borders #3A4552,
 primary text #E8E4DA, secondary text #A9B2BC, accent #7FA7CC with dark text
-#1E2630 on filled buttons. Highlight #4A4126 with #F3E6B3 text. Desaturated, no
-pure black, no red.
+#1E2630 on filled buttons. Highlight #4A4126 with #F3E6B3 text. Words struck
+through in red become #F28B82, blue words #7FA7CC. Desaturated, no pure black,
+no other red.
 ```
 
 ## 8. Checklist for each Stitch output
@@ -237,7 +253,7 @@ The general checklist in section 5 of [randnotiz-screens.md](randnotiz-screens.m
 - [ ] German text is exactly as written in the prompt, with umlauts and ß.
 - [ ] The sentence and "der Bus" stay in the same place in P3, P3b, P3c and P3d.
 - [ ] Right and wrong differ by icon and words, not only by colour.
-- [ ] The right words after a mistake are soft yellow. Red is only for the learner's wrong words, always struck through.
+- [ ] After a mistake, only the corrected word is soft yellow. A word the learner got right is semibold blue. Red is only for the learner's wrong words, always struck through.
 - [ ] At most one filled button per screen. None while a question is open.
 - [ ] No game elements: points, hearts, stars, confetti, timers.
 - [ ] The tab bar shows five items on P1, and is hidden during a round.

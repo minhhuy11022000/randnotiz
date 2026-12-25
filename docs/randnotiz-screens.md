@@ -58,7 +58,8 @@ diary. Palette: soft pastel and low saturation. Background warm cream
 #3F6F9C for main actions only. Correction highlight soft yellow #FCE7A1.
 Primary text slate #2F3A46, secondary text #5B6670, never pure black.
 Nothing bright, loud, or glaring. Corrections must look helpful, not
-punishing: avoid alarm red. Corner radius moderate: buttons about 10 to 12
+punishing: avoid alarm red. One exception: in Practice, a wrong word the learner
+chose is struck through in #B3261E (dark mode #F28B82). Corner radius moderate: buttons about 10 to 12
 points, cards about 14 to 16 points, not pill-shaped. Very soft or no
 shadows. Generous spacing, one main action per screen. Readable humanist
 sans-serif, comfortable line height. Dark mode: background #1E2630, accent
