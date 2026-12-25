@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Stand-in for B2 (Dictation). Speech recognition arrives in Phase 5.
+/// Stand-in for B2 (Dictation). Speech recognition arrives in Phase 5;
+/// until then nothing in the app opens this screen.
 struct DictationPlaceholderView: View {
     @Environment(\.dismiss) private var dismiss
 

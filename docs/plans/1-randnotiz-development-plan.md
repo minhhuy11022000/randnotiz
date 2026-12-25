@@ -274,6 +274,7 @@ Verify:
 
 ## 8. Phase 5: Voice input
 
+- [ ] Put back the Dictate button in `TodayView` and the Dictation section in `SettingsView`. Both were removed before the first TestFlight build because dictation did not work yet.
 - [ ] Request microphone and speech recognition permission only when the user taps the microphone button. Add `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription` to Info.plist with clear text.
 - [ ] Use `SFSpeechRecognizer` with `locale` set to `de-DE`. Set `requiresOnDeviceRecognition = true` where supported, and check the result.
 - [ ] Do not store audio. Keep only the transcript.

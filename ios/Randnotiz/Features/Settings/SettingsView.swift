@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// F1. Settings. Reminder, dictation and plan values are local placeholders until
+/// F1. Settings. Reminder and plan values are local placeholders until
 /// Supabase profiles are wired up.
 struct SettingsView: View {
     @Environment(\.services) private var services
@@ -8,7 +8,6 @@ struct SettingsView: View {
 
     @State private var remindersOn = false
     @State private var reminderTime = Calendar.current.date(from: DateComponents(hour: 20)) ?? .now
-    @State private var dictationOn = true
     @State private var confirmsDelete = false
     @State private var mockOptions = MockBackend.Options()
     @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .system
@@ -51,11 +50,6 @@ struct SettingsView: View {
                     Text("Reminders")
                 } footer: {
                     Text("A gentle nudge to write. Notifications are set up in a later update.")
-                }
-
-                Section("Dictation") {
-                    Toggle("Dictation", isOn: $dictationOn)
-                    LabeledContent("Language") { Text("German") }
                 }
 
                 Section("Account") {

@@ -24,7 +24,6 @@ struct TodayView: View {
 private struct TodayContent: View {
     @Bindable var model: TodayViewModel
     @FocusState private var isEditorFocused: Bool
-    @State private var showsDictation = false
     @State private var reviewedEntry: Entry?
 
     var body: some View {
@@ -58,9 +57,6 @@ private struct TodayContent: View {
         }
         .sheet(item: $reviewedEntry) { entry in
             CorrectionResultView(entry: entry, mode: .showStored)
-        }
-        .sheet(isPresented: $showsDictation) {
-            DictationPlaceholderView()
         }
     }
 
@@ -156,12 +152,6 @@ private struct TodayContent: View {
                     }
                     .buttonStyle(.randnotizSecondary)
                     .disabled(model.phase == .saving)
-                } else {
-                    Button("Dictate", systemImage: "mic") {
-                        showsDictation = true
-                    }
-                    .buttonStyle(.randnotizSecondary)
-                    .disabled(model.phase != .editing)
                 }
                 saveButton
             }
