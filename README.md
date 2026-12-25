@@ -56,9 +56,15 @@ In the Supabase dashboard:
 2. Authentication → Sign In / Providers: enable Email.
 3. Authentication → URL Configuration: add `randnotiz://auth-callback` to Redirect URLs.
 
-After every new migration, run the RLS tests in `backend/supabase/tests/rls_test.sql` (paste into the SQL Editor, or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/supabase/tests/rls_test.sql`), and `practice_test.sql` and `correction_limit_test.sql` the same way. They run in a transaction that rolls back, so nothing is saved. A failure stops with an error starting with "RLS test failed:".
+After every new migration, run the RLS tests in `backend/supabase/tests/rls_test.sql` (paste into the SQL Editor, or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/supabase/tests/rls_test.sql`), and `practice_test.sql`, `correction_limit_test.sql` and `delete_account_test.sql` the same way. They run in a transaction that rolls back, so nothing is saved. A failure stops with an error starting with "RLS test failed:".
 
 To sign in on the simulator, open the magic link email on your Mac, copy the link, and run `xcrun simctl openurl booted "<link>"`.
+
+## Deleting an account
+
+Settings → Delete account calls `delete_account()` (migration `0014`). It deletes the caller's row in `auth.users`, and the foreign keys delete the rest: entries, error events, profile, practice answers, reports and correction turns. AI call logs stay without the user id; they never contain entry text. Until the migration has run, the app shows an error and deletes nothing.
+
+Every new table with user data needs `references auth.users(id) on delete cascade`.
 
 ## AI corrections
 

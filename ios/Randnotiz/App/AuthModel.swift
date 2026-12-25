@@ -74,6 +74,20 @@ final class AuthModel {
         }
     }
 
+    /// Deletes the account and everything stored with it on the server (`delete_account()`),
+    /// then clears this device and signs out. Throws when the server didn't confirm it.
+    func deleteAccount() async throws {
+        do {
+            try await client.rpc("delete_account").execute()
+        } catch {
+            Logger.supabase.error("Deleting the account failed: \(String(reflecting: type(of: error)), privacy: .public)")
+            throw error
+        }
+        DraftStore().clear()
+        // Ends in `.signedOut`, where `observe()` also clears waiting practice answers.
+        await signOut()
+    }
+
     /// Error code and server message for the log. Auth errors carry no entry text,
     /// and the email address is not part of these messages.
     nonisolated static func describe(_ error: any Error) -> String {

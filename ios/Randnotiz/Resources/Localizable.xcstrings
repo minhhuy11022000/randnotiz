@@ -514,6 +514,22 @@
         }
       }
     },
+    "Check your connection and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe deine Verbindung und versuch es noch einmal."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn kiểm tra kết nối rồi thử lại nhé."
+          }
+        }
+      }
+    },
     "Check your inbox" : {
       "localizations" : {
         "de" : {
@@ -702,6 +718,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hiện chưa sửa bài được. Bài của bạn đã được lưu."
+          }
+        }
+      }
+    },
+    "Couldn't delete your account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Konto konnte nicht gelöscht werden"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không xóa được tài khoản"
           }
         }
       }

@@ -1,14 +1,14 @@
 import SwiftUI
 
-/// F1. Settings. Reminder and plan values are local placeholders until
-/// Supabase profiles are wired up.
+/// F1. Settings. The plan value is a placeholder until subscriptions exist.
+/// Reminders come with Phase 4 and dictation with Phase 5.
 struct SettingsView: View {
     @Environment(\.services) private var services
     @Environment(\.auth) private var auth
 
-    @State private var remindersOn = false
-    @State private var reminderTime = Calendar.current.date(from: DateComponents(hour: 20)) ?? .now
     @State private var confirmsDelete = false
+    @State private var isDeleting = false
+    @State private var showsDeleteError = false
     @State private var mockOptions = MockBackend.Options()
     @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .system
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
@@ -41,29 +41,31 @@ struct SettingsView: View {
                     Text("System follows your device's light or dark setting.")
                 }
 
-                Section {
-                    Toggle("Daily reminder", isOn: $remindersOn)
-                    if remindersOn {
-                        DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
-                    }
-                } header: {
-                    Text("Reminders")
-                } footer: {
-                    Text("A gentle nudge to write. Notifications are set up in a later update.")
-                }
-
                 Section("Account") {
                     if let auth {
                         LabeledContent("Email", value: auth.email ?? "—")
                         Button("Sign out") {
                             Task { await auth.signOut() }
                         }
+                        .disabled(isDeleting)
                     } else {
                         LabeledContent("Email", value: MockData.email)
                         Button("Sign out") {}
                             .disabled(true)
                     }
-                    Button("Delete account", role: .destructive) { confirmsDelete = true }
+                    Button(role: .destructive) {
+                        confirmsDelete = true
+                    } label: {
+                        HStack {
+                            Text("Delete account")
+                            if isDeleting {
+                                Spacer()
+                                ProgressView()
+                            }
+                        }
+                    }
+                    // Mock data has no account to delete.
+                    .disabled(auth == nil || isDeleting)
                 }
 
                 Section("Privacy") {
@@ -90,10 +92,15 @@ struct SettingsView: View {
                 isPresented: $confirmsDelete,
                 titleVisibility: .visible
             ) {
-                Button("Delete account", role: .destructive) {}
+                Button("Delete account", role: .destructive) { deleteAccount() }
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("This deletes all entries, corrections and your profile. It can't be undone.")
+            }
+            .alert("Couldn't delete your account", isPresented: $showsDeleteError) {
+                Button("Close", role: .cancel) {}
+            } message: {
+                Text("Check your connection and try again.")
             }
         }
         .task {
@@ -118,6 +125,20 @@ struct SettingsView: View {
             Text("Developer (mock data)")
         } footer: {
             Text("Data is in memory and resets when the app restarts.")
+        }
+    }
+
+    /// On success the app goes back to the sign-in screen by itself.
+    private func deleteAccount() {
+        guard let auth, !isDeleting else { return }
+        isDeleting = true
+        Task {
+            do {
+                try await auth.deleteAccount()
+            } catch {
+                showsDeleteError = true
+            }
+            isDeleting = false
         }
     }
 

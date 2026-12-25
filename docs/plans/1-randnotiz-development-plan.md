@@ -252,6 +252,7 @@ Verify:
 
 ### 7.1 Reminders
 
+- [ ] Put back the Reminders section in `SettingsView` (toggle and time). It was removed before the first TestFlight build because it did nothing yet.
 - [ ] Request notification permission at the first reminder setup, not at launch.
 - [ ] Schedule a daily local notification at the user's chosen time (`UNUserNotificationCenter`).
 - [ ] Use local notifications only for MVP. No push server needed.
