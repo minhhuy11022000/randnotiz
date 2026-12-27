@@ -34,6 +34,19 @@ struct PracticeRound: Sendable {
             return PracticeQuestion.joined(chosenPreposition, chosenDeterminer)
         }
 
+        fileprivate init(question: PracticeQuestion) {
+            self.question = question
+            prepositionOptions = question.prepositionOptions.shuffled()
+            determinerOptions = question.determinerOptions.shuffled()
+        }
+
+        /// A question answered earlier, to look at again.
+        init(question: PracticeQuestion, chosenPreposition: String, chosenDeterminer: String) {
+            self.init(question: question)
+            self.chosenPreposition = chosenPreposition
+            self.chosenDeterminer = chosenDeterminer
+        }
+
         /// Right only when both steps were right on the first try.
         var isCorrect: Bool { prepositionCorrect == true && determinerCorrect == true }
 
@@ -73,13 +86,7 @@ struct PracticeRound: Sendable {
         self.id = id
         self.choice = choice
         self.isRetry = isRetry
-        items = questions.map {
-            Item(
-                question: $0,
-                prepositionOptions: $0.prepositionOptions.shuffled(),
-                determinerOptions: $0.determinerOptions.shuffled()
-            )
-        }
+        items = questions.map { Item(question: $0) }
     }
 
     /// `nil` when the round is over.

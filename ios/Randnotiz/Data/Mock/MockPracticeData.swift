@@ -187,12 +187,13 @@ enum MockPracticeData {
         (0..<8).flatMap { week in
             questions.enumerated().map { index, question in
                 let isWrong = question.topic != .caseDative && (index * 5 + week * 3) % 10 < 2 + week / 2
+                let wrong = question.determinerOptions.first { $0 != question.determiner } ?? ""
                 return PracticeAnswer(
                     id: UUID(),
                     questionID: question.id,
                     roundID: UUID(),
                     chosenPreposition: question.preposition,
-                    chosenDeterminer: isWrong ? "" : question.determiner,
+                    chosenDeterminer: isWrong ? wrong : question.determiner,
                     prepositionCorrect: true,
                     determinerCorrect: !isWrong,
                     isRetry: false,

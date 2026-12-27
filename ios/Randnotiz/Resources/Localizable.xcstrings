@@ -1299,18 +1299,18 @@
         }
       }
     },
-    "From the last %lld days. Tap one to practise it now." : {
+    "From the last %lld days. Tap one to see your mistakes." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aus den letzten %lld Tagen. Tippe auf einen Eintrag, um ihn gleich zu üben."
+            "value" : "Aus den letzten %lld Tagen. Tippe auf einen Eintrag, um deine Fehler zu sehen."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trong %lld ngày qua. Chạm vào một mục để luyện ngay."
+            "value" : "Trong %lld ngày qua. Chạm vào một mục để xem câu bạn đã sai."
           }
         }
       }
@@ -2420,22 +2420,6 @@
         }
       }
     },
-    "Starts a round" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Startet eine Runde"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bắt đầu một lượt luyện tập"
-          }
-        }
-      }
-    },
     "Streak: %lld days" : {
       "localizations" : {
         "de" : {
@@ -3300,6 +3284,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trình độ tiếng Đức của bạn"
+          }
+        }
+      }
+    },
+    "Your mistakes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Fehler"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câu bạn đã sai"
           }
         }
       }

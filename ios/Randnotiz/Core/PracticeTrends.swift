@@ -5,10 +5,11 @@ struct PracticeResult: Identifiable, Hashable, Sendable {
     let id: UUID
     let questionID: UUID
     let topic: PracticeTopic
-    let level: PracticeLevel
     let preposition: String
     /// For example "warten auf". `nil` in case topics.
     let verbPhrase: String?
+    let chosenPreposition: String
+    let chosenDeterminer: String
     /// Both steps were right.
     let isCorrect: Bool
     let isRetry: Bool
@@ -20,31 +21,8 @@ struct PracticePair: Hashable, Sendable {
     let topic: PracticeTopic
     let preposition: String
     let verbPhrase: String?
-    /// The highest level of its missed questions, so a round can ask them again.
-    let level: PracticeLevel
-    let missedQuestionIDs: Set<UUID>
-
-    static let roundLength = 10
-    /// A round with only one preposition would give the answers away.
-    static let questionsPerRound = 5
 
     var name: String { verbPhrase ?? preposition }
-
-    func matches(_ question: PracticeQuestion) -> Bool {
-        question.topic == topic && question.preposition == preposition && question.verbPhrase == verbPhrase
-    }
-
-    /// Up to 10 questions: this pair, missed ones first, mixed with others from its topic.
-    /// Empty when the pair has no questions.
-    func round(from own: [PracticeQuestion], others: [PracticeQuestion]) -> [PracticeQuestion] {
-        guard !own.isEmpty else { return [] }
-        let missed = own.filter { missedQuestionIDs.contains($0.id) }
-        let rest = own.filter { !missedQuestionIDs.contains($0.id) }
-        let others = others.filter { !matches($0) }
-        let ownCount = max(Self.questionsPerRound, Self.roundLength - others.count)
-        let chosen = (missed.shuffled() + rest.shuffled()).prefix(ownCount)
-        return (chosen + others.prefix(Self.roundLength - chosen.count)).shuffled()
-    }
 }
 
 struct WeeklyAccuracy: Identifiable, Hashable, Sendable {
@@ -61,7 +39,10 @@ struct MissedPair: Identifiable, Hashable, Sendable {
     let pair: PracticePair
     let missed: Int
     let answered: Int
-    let lastMissed: Date
+    /// The latest wrong answer to each missed question, newest first. Never empty.
+    let mistakes: [PracticeResult]
+
+    var lastMissed: Date { mistakes.first?.answeredAt ?? .distantPast }
 }
 
 /// How one kind of preposition goes in Practice and in the journal.
@@ -107,29 +88,20 @@ enum PracticeTrends {
 
     /// Pairs with a mistake in the last 30 days, most mistakes first.
     static func missedPairs(_ results: [PracticeResult], now: Date = .now) -> [MissedPair] {
-        struct Key: Hashable {
-            let topic: PracticeTopic
-            let preposition: String
-            let verbPhrase: String?
-        }
         let groups = Dictionary(grouping: recent(results, now: now)) {
-            Key(topic: $0.topic, preposition: $0.preposition, verbPhrase: $0.verbPhrase)
+            PracticePair(topic: $0.topic, preposition: $0.preposition, verbPhrase: $0.verbPhrase)
         }
         return groups
-            .compactMap { key, results -> MissedPair? in
+            .compactMap { pair, results -> MissedPair? in
                 let latest = results.sorted { $0.answeredAt > $1.answeredAt }.prefix(rightAnswersToClear)
                 if latest.count == rightAnswersToClear, latest.allSatisfy(\.isCorrect) { return nil }
                 let counted = results.filter { !$0.isRetry }
                 let missed = counted.filter { !$0.isCorrect }
-                guard let level = missed.map(\.level).max(), let lastMissed = missed.map(\.answeredAt).max() else { return nil }
-                let pair = PracticePair(
-                    topic: key.topic,
-                    preposition: key.preposition,
-                    verbPhrase: key.verbPhrase,
-                    level: level,
-                    missedQuestionIDs: Set(missed.map(\.questionID))
-                )
-                return MissedPair(pair: pair, missed: missed.count, answered: counted.count, lastMissed: lastMissed)
+                guard !missed.isEmpty else { return nil }
+                let mistakes = Dictionary(grouping: missed, by: \.questionID)
+                    .compactMap { $1.max { $0.answeredAt < $1.answeredAt } }
+                    .sorted { $0.answeredAt > $1.answeredAt }
+                return MissedPair(pair: pair, missed: missed.count, answered: counted.count, mistakes: mistakes)
             }
             .sorted {
                 if $0.missed != $1.missed { return $0.missed > $1.missed }

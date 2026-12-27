@@ -201,9 +201,10 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
                         id: answer.id,
                         questionID: question.id,
                         topic: question.topic,
-                        level: question.level,
                         preposition: question.preposition,
                         verbPhrase: question.verbPhrase,
+                        chosenPreposition: answer.chosenPreposition,
+                        chosenDeterminer: answer.chosenDeterminer,
                         isCorrect: answer.prepositionCorrect && answer.determinerCorrect,
                         isRetry: answer.isRetry,
                         answeredAt: answer.answeredAt
@@ -212,17 +213,16 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
             }
     }
 
+    func practiceQuestions(ids: [UUID]) async throws -> [PracticeQuestion] {
+        try await simulatePracticeNetwork()
+        return MockPracticeData.questions.filter { ids.contains($0.id) }
+    }
+
     /// Simpler than `get_practice_round`: missed questions first, then the rest at random.
     func loadRound(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion] {
         try await simulatePracticeNetwork()
         if options.simulateNoPracticeQuestions { return [] }
         let reported = Set(practiceReports.map(\.questionID))
-        if case .pair(let pair) = choice {
-            let own = MockPracticeData.questions.filter {
-                pair.matches($0) && $0.level <= max(level, pair.level) && !reported.contains($0.id)
-            }
-            return pair.round(from: own, others: try await loadRound(.topic(pair.topic), level: level))
-        }
         let lastAnswers = Dictionary(practiceAnswers.map { ($0.questionID, $0) }, uniquingKeysWith: { _, last in last })
         func isMissed(_ question: PracticeQuestion) -> Bool {
             lastAnswers[question.id].map { !($0.prepositionCorrect && $0.determinerCorrect) } ?? false

@@ -20,23 +20,6 @@ struct TrendsView: View {
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
 
     var body: some View {
-        // The rounds are attached to a stack that is always there, so no refresh can close one.
-        ZStack {
-            Theme.Colors.background.ignoresSafeArea()
-            if let practice {
-                content.modifier(PracticeTrendsRounds(model: practice))
-            }
-        }
-        .task {
-            let practice = practice ?? PracticeTrendsModel(repository: services.practice, answers: services.practiceAnswers)
-            self.practice = practice
-            async let journal: Void = load()
-            async let rounds: Void = practice.load()
-            _ = await (journal, rounds)
-        }
-    }
-
-    private var content: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
@@ -76,6 +59,13 @@ struct TrendsView: View {
                     filterMenu
                 }
             }
+        }
+        .task {
+            let practice = practice ?? PracticeTrendsModel(repository: services.practice, answers: services.practiceAnswers)
+            self.practice = practice
+            async let journal: Void = load()
+            async let rounds: Void = practice.load()
+            _ = await (journal, rounds)
         }
     }
 

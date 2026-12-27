@@ -17,14 +17,14 @@ private func result(
     topic: PracticeTopic = .caseDative,
     preposition: String = "mit",
     phrase: String? = nil,
-    level: PracticeLevel = .a1,
     question: UUID = UUID(),
     daysAgo: Double = 1,
+    chosen: String = "für",
     retry: Bool = false
 ) -> PracticeResult {
     PracticeResult(
-        id: UUID(), questionID: question, topic: topic, level: level, preposition: preposition,
-        verbPhrase: phrase, isCorrect: correct, isRetry: retry,
+        id: UUID(), questionID: question, topic: topic, preposition: preposition,
+        verbPhrase: phrase, chosenPreposition: correct ? preposition : chosen, chosenDeterminer: "dem", isCorrect: correct, isRetry: retry,
         answeredAt: now.addingTimeInterval(-daysAgo * 86_400)
     )
 }
@@ -98,15 +98,17 @@ struct MissedPairTests {
         #expect(pairs([result(false, daysAgo: 31), result(false, retry: true)]).isEmpty)
     }
 
-    @Test func thePairRemembersItsMissedQuestionsAndTheirHighestLevel() throws {
-        let missedQuestion = UUID()
-        let pair = try #require(pairs([
-            result(false, level: .b1, question: missedQuestion),
-            result(false, level: .a2, question: missedQuestion),
-            result(true, level: .b2),
-        ]).first?.pair)
-        #expect(pair.level == .b1)
-        #expect(pair.missedQuestionIDs == [missedQuestion])
+    @Test func eachMissedQuestionIsKeptOnceWithItsLatestWrongAnswer() throws {
+        let often = UUID(), once = UUID()
+        let missed = try #require(pairs([
+            result(false, question: often, daysAgo: 5, chosen: "aus"),
+            result(false, question: once, daysAgo: 3, chosen: "bei"),
+            result(false, question: often, daysAgo: 1, chosen: "seit"),
+            result(true, daysAgo: 0.5),
+        ]).first)
+        #expect(missed.missed == 3)
+        #expect(missed.mistakes.map(\.questionID) == [often, once])
+        #expect(missed.mistakes.map(\.chosenPreposition) == ["seit", "bei"])
     }
 }
 
@@ -179,41 +181,13 @@ struct PracticeComparisonTests {
     }
 }
 
-struct PracticePairRoundTests {
-    private func question(_ number: Int, preposition: String = "mit") -> PracticeQuestion {
-        PracticeQuestion(
-            id: UUID(), topic: .caseDative, level: .a1, sentence: "Satz \(number) {prep} {det} Bus.",
-            preposition: preposition, prepositionOptions: [preposition, "a", "b", "c"],
-            determiner: "dem", determinerOptions: ["dem", "den", "der"], article: "der", nounBase: "der Bus",
-            gender: .masculine, plural: false, grammaticalCase: .dative, twoWayUse: nil, verbPhrase: nil
-        )
-    }
-
-    private func pair(missed: Set<UUID> = []) -> PracticePair {
-        PracticePair(topic: .caseDative, preposition: "mit", verbPhrase: nil, level: .a1, missedQuestionIDs: missed)
-    }
-
-    /// If every answer were "mit", nobody would have to think.
-    @Test func halfTheRoundIsThePairAndMissedQuestionsAreIn() {
-        let own = (0..<20).map { question($0) }
-        let others = (0..<10).map { question($0, preposition: "bei") }
-        let missed = Set(own.suffix(3).map(\.id))
-        let round = pair(missed: missed).round(from: own, others: others)
-        #expect(round.count == 10)
-        #expect(round.count { $0.preposition == "mit" } == 5)
-        #expect(missed.isSubset(of: round.map(\.id)))
-    }
-
-    @Test func fewOthersLeaveRoomForMoreOfThePair() {
-        let own = (0..<20).map { question($0) }
-        let round = pair().round(from: own, others: [question(1, preposition: "bei"), own[0]])
-        #expect(round.count == 10)
-        #expect(Set(round.map(\.id)).count == 10)
-        #expect(round.count { $0.preposition == "mit" } == 9)
-    }
-
-    @Test func withoutQuestionsOfThePairThereIsNoRound() {
-        #expect(pair().round(from: [], others: [question(1, preposition: "bei")]).isEmpty)
+struct FinishedItemTests {
+    /// Trends shows a saved answer as the round did.
+    @Test func aSavedAnswerShowsItsMistake() throws {
+        let question = try #require(MockPracticeData.questions.first { $0.verbPhrase == "warten auf" })
+        let item = PracticeRound.Item(question: question, chosenPreposition: "für", chosenDeterminer: "den")
+        #expect(item.step == .finished)
+        #expect(item.mistake == .init(before: nil, wrong: "für", right: "auf", after: "den"))
     }
 }
 
@@ -239,37 +213,30 @@ struct MockPracticeResultsTests {
         #expect(results.map(\.isCorrect) == [false])
     }
 
-    @Test func aPairRoundStartsWithThePair() async throws {
+    @Test func questionsAreFoundByID() async throws {
         let backend = MockBackend(options: .init(latency: .zero), seeded: false)
-        let pair = PracticePair(
-            topic: .verbAccusative, preposition: "auf", verbPhrase: "warten auf", level: .a2, missedQuestionIDs: []
-        )
-        let round = try await backend.loadRound(.pair(pair), level: .a1)
-        #expect(round.map(\.verbPhrase) == ["warten auf"])
-        #expect(try await backend.loadRound(.pair(pair), level: .b1).count == 2)
+        let wanted = MockPracticeData.questions[3]
+        #expect(try await backend.practiceQuestions(ids: [wanted.id, UUID()]) == [wanted])
     }
 }
 
 @MainActor
 struct PracticeTrendsModelTests {
-    @Test func aRoundFromTrendsUpdatesTheResults() async throws {
-        let backend = MockBackend(options: .init(latency: .zero), seeded: false)
+    @Test func answersThatWaitedOnTheDeviceAreShown() async throws {
+        let backend = MockBackend(options: .init(latency: .zero, simulatePracticeOffline: true), seeded: false)
         let file = URL.temporaryDirectory.appending(path: "practice-trends-test-\(UUID().uuidString).json")
         let answers = PracticeAnswerSync(repository: backend, store: PendingAnswerStore(file: file))
+        let question = MockPracticeData.questions[8]
+        await answers.submit(PracticeAnswer(
+            id: UUID(), questionID: question.id, roundID: UUID(), chosenPreposition: "für",
+            chosenDeterminer: question.determiner, prepositionCorrect: false, determinerCorrect: true,
+            isRetry: false, answeredAt: .now
+        ))
+        await backend.setOptions(.init(latency: .zero))
         let model = PracticeTrendsModel(repository: backend, answers: answers)
         await model.load()
-        #expect(model.phase == .loaded)
-        #expect(model.results.isEmpty)
-
-        await model.home.start(.topic(.caseDative))
-        let session = try #require(model.home.session)
-        let question = try #require(session.round.current?.question)
-        session.choosePreposition("wrong")
-        try await Task.sleep(for: .milliseconds(500))
-        session.chooseDeterminer(question.determiner)
-        model.home.session = nil
-        await model.roundClosed()
-        #expect(model.missedPairs.map(\.pair.preposition) == [question.preposition])
+        #expect(model.missedPairs.map(\.pair.name) == ["warten auf"])
+        #expect(model.missedPairs.first?.mistakes.first?.chosenPreposition == "für")
     }
 
     @Test func offlineKeepsWhatWasLoaded() async {
@@ -293,21 +260,22 @@ struct PracticeResultRowTests {
     @Test func decodesAnswersWithTheirQuestion() throws {
         let json = """
         [{"id":"a0000001-0000-4000-8000-000000000001","question_id":"c0000000-0000-4000-8000-000000000009",
-          "preposition_correct":true,"determiner_correct":false,"is_retry":false,
+          "chosen_preposition":"auf","chosen_determiner":"dem","preposition_correct":true,"determiner_correct":false,"is_retry":false,
           "answered_at":"2026-12-20T10:00:00.5+00:00",
-          "question":{"topic":"verb_accusative","level":"A2","preposition":"auf","verb_phrase":"warten auf"}},
+          "question":{"topic":"verb_accusative","preposition":"auf","verb_phrase":"warten auf"}},
          {"id":"a0000001-0000-4000-8000-000000000002","question_id":"c0000000-0000-4000-8000-000000000001",
-          "preposition_correct":true,"determiner_correct":true,"is_retry":true,
+          "chosen_preposition":"auf","chosen_determiner":"dem","preposition_correct":true,"determiner_correct":true,"is_retry":true,
           "answered_at":"2026-12-20T10:00:00+00:00","question":null},
          {"id":"a0000001-0000-4000-8000-000000000003","question_id":"c0000000-0000-4000-8000-000000000002",
-          "preposition_correct":true,"determiner_correct":true,"is_retry":false,
+          "chosen_preposition":"auf","chosen_determiner":"dem","preposition_correct":true,"determiner_correct":true,"is_retry":false,
           "answered_at":"2026-12-20T10:00:00+00:00",
-          "question":{"topic":"from_the_future","level":"C1","preposition":"auf","verb_phrase":null}}]
+          "question":{"topic":"from_the_future","preposition":"auf","verb_phrase":null}}]
         """
         // A retired question arrives as null, and an unknown topic is skipped.
         let results = try JSONDecoder().decode([PracticeResultRow].self, from: Data(json.utf8)).compactMap { try $0.result() }
         #expect(results.count == 1)
         #expect(results.first?.verbPhrase == "warten auf")
         #expect(results.first?.isCorrect == false)
+        #expect(results.first?.chosenDeterminer == "dem")
     }
 }

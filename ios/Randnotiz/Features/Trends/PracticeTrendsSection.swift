@@ -97,7 +97,7 @@ struct PracticeTrendsSection: View {
             if pairs.isEmpty {
                 note("Nothing to repeat right now. Nice work.")
             } else {
-                note("From the last \(PracticeTrends.windowDays) days. Tap one to practise it now.")
+                note("From the last \(PracticeTrends.windowDays) days. Tap one to see your mistakes.")
                 VStack(spacing: 0) {
                     ForEach(pairs.prefix(Self.maxPairs)) { missed in
                         if missed.id != pairs.first?.id {
@@ -105,17 +105,16 @@ struct PracticeTrendsSection: View {
                                 .fill(Theme.Colors.border)
                                 .frame(height: 1)
                         }
-                        pairButton(missed)
+                        pairLink(missed)
                     }
                 }
             }
         }
     }
 
-    private func pairButton(_ missed: MissedPair) -> some View {
-        let choice = PracticeChoice.pair(missed.pair)
-        return Button {
-            Task { await model.home.start(choice) }
+    private func pairLink(_ missed: MissedPair) -> some View {
+        NavigationLink {
+            MissedPairView(missed: missed)
         } label: {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -129,21 +128,15 @@ struct PracticeTrendsSection: View {
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
-                if model.home.starting == choice {
-                    ProgressView()
-                } else {
-                    Image(systemName: "play.circle")
-                        .font(.title3)
-                        .foregroundStyle(Theme.Colors.accent)
-                        .accessibilityHidden(true)
-                }
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.Colors.secondaryText)
+                    .accessibilityHidden(true)
             }
             .padding(.vertical, 12)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .allowsHitTesting(model.home.starting == nil)
-        .accessibilityHint(Text("Starts a round"))
     }
 
     // MARK: Comparison
@@ -209,29 +202,5 @@ struct PracticeTrendsSection: View {
         Text(text)
             .font(Theme.Fonts.meta)
             .foregroundStyle(Theme.Colors.secondaryText)
-    }
-}
-
-/// Shows the rounds started from the section. Attached to the whole screen, so a refresh of the
-/// content below cannot close a running round.
-struct PracticeTrendsRounds: ViewModifier {
-    let model: PracticeTrendsModel
-    @Bindable private var home: PracticeHomeModel
-
-    init(model: PracticeTrendsModel) {
-        self.model = model
-        _home = Bindable(model.home)
-    }
-
-    func body(content: Content) -> some View {
-        content
-            .fullScreenCover(item: $home.session) {
-                Task { await model.roundClosed() }
-            } content: { session in
-                PracticeRoundView(session: session)
-            }
-            .practiceNotice($home.notice) {
-                if let choice = home.lastChoice { await home.start(choice) }
-            }
     }
 }

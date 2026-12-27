@@ -11,33 +11,23 @@ final class PracticeTrendsModel {
 
     private(set) var phase: Phase = .loading
     private(set) var results: [PracticeResult] = []
-    /// Starts and closes rounds as the Practice tab does.
-    let home: PracticeHomeModel
 
     private let repository: any PracticeRepository
+    private let answers: PracticeAnswerSync
 
     init(repository: any PracticeRepository, answers: PracticeAnswerSync) {
         self.repository = repository
-        home = PracticeHomeModel(repository: repository, answers: answers)
+        self.answers = answers
     }
 
     var weeks: [WeeklyAccuracy] { PracticeTrends.weeklyAccuracy(results) }
     var missedPairs: [MissedPair] { PracticeTrends.missedPairs(results) }
 
-    func load() async {
-        // Also sends answers that waited for a connection.
-        await home.load()
-        await loadResults()
-    }
-
-    func roundClosed() async {
-        await home.roundClosed()
-        await loadResults()
-    }
-
     /// Results from an earlier visit stay on screen while they refresh.
-    private func loadResults() async {
+    func load() async {
         if phase == .failed { phase = .loading }
+        // Answers that waited for a connection should count too.
+        if await answers.hasPending { await answers.sendPending() }
         do {
             results = try await repository.practiceResults(since: TrendService.windowStart(weeks: TrendService.weeksShown))
             phase = .loaded

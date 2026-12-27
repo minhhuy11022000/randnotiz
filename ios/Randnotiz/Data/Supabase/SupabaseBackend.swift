@@ -160,12 +160,9 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository
 
     func loadRound(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion] {
         try await run("loadRound") {
-            guard case .pair(let pair) = choice else { return try await round(choice, level: level) }
-            async let own = questions(of: pair, upTo: max(level, pair.level))
-            async let others = round(choice, level: level)
-            async let reported = reportedQuestionIDs()
-            let (ownQuestions, otherQuestions, reportedIDs) = try await (own, others, reported)
-            return pair.round(from: ownQuestions.filter { !reportedIDs.contains($0.id) }, others: otherQuestions)
+            try await client.rpc("get_practice_round", params: PracticeRoundRequest(topic: choice.serverID, level: level))
+                .execute()
+                .value
         }
     }
 
@@ -188,6 +185,17 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository
                 if page.count < pageSize { break }
             }
             return try rows.filter { !reported.contains($0.questionID) }.compactMap { try $0.result() }
+        }
+    }
+
+    func practiceQuestions(ids: [UUID]) async throws -> [PracticeQuestion] {
+        guard !ids.isEmpty else { return [] }
+        return try await run("practiceQuestions") {
+            try await client.from("practice_questions")
+                .select()
+                .in("id", values: ids)
+                .execute()
+                .value
         }
     }
 
@@ -218,24 +226,6 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository
     }
 
     // MARK: Private
-
-    private func round(_ choice: PracticeChoice, level: PracticeLevel) async throws -> [PracticeQuestion] {
-        try await client.rpc("get_practice_round", params: PracticeRoundRequest(topic: choice.serverID, level: level))
-            .execute()
-            .value
-    }
-
-    private func questions(of pair: PracticePair, upTo level: PracticeLevel) async throws -> [PracticeQuestion] {
-        let levels = PracticeLevel.allCases.filter { $0 <= level }.map(\.rawValue)
-        let questions: [PracticeQuestion] = try await client.from("practice_questions")
-            .select()
-            .eq("topic", value: pair.topic.rawValue)
-            .eq("preposition", value: pair.preposition)
-            .in("level", values: levels)
-            .execute()
-            .value
-        return questions.filter(pair.matches)
-    }
 
     /// Questions the user reported, unless the report was settled by fixing them.
     private func reportedQuestionIDs() async throws -> Set<UUID> {

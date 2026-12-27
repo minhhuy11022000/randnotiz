@@ -172,23 +172,7 @@ private struct PracticeQuestionView: View {
                 if !item.isCorrect {
                     PracticeAnswerChange(item: item)
                 }
-                if let meaning = PracticeExplanation.meaning(of: item.question, in: language) {
-                    // The meaning can be German too, so only the weight sets the phrase apart.
-                    (Text(verbatim: meaning.phrase + ": ").font(Theme.Fonts.sans(16, .semibold, relativeTo: .body))
-                        + Text(verbatim: meaning.meaning).font(Theme.Fonts.body))
-                        .foregroundStyle(Theme.Colors.primaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                ForEach(PracticeExplanation.lines(for: item.question, in: language), id: \.self) { line in
-                    Text(verbatim: line)
-                        .font(Theme.Fonts.body)
-                        .foregroundStyle(Theme.Colors.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                if let translation = PracticeExplanation.translation(of: item.question, in: language) {
-                    // The id hides the translation again for every new question.
-                    PracticeTranslation(text: translation).id(item.question.id)
-                }
+                PracticeExplanationText(question: item.question)
             }
         }
     }
@@ -244,6 +228,33 @@ private struct PracticeQuestionView: View {
         var result = AttributedString(text)
         result.languageIdentifier = "de"
         return result
+    }
+}
+
+/// What the phrase means, the rule behind the answer and, on request, the whole sentence.
+/// Needs a stack around it.
+struct PracticeExplanationText: View {
+    let question: PracticeQuestion
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
+
+    var body: some View {
+        if let meaning = PracticeExplanation.meaning(of: question, in: language) {
+            // The meaning can be German too, so only the weight sets the phrase apart.
+            (Text(verbatim: meaning.phrase + ": ").font(Theme.Fonts.sans(16, .semibold, relativeTo: .body))
+                + Text(verbatim: meaning.meaning).font(Theme.Fonts.body))
+                .foregroundStyle(Theme.Colors.primaryText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        ForEach(PracticeExplanation.lines(for: question, in: language), id: \.self) { line in
+            Text(verbatim: line)
+                .font(Theme.Fonts.body)
+                .foregroundStyle(Theme.Colors.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        if let translation = PracticeExplanation.translation(of: question, in: language) {
+            // The id hides the translation again for every new question.
+            PracticeTranslation(text: translation).id(question.id)
+        }
     }
 }
 

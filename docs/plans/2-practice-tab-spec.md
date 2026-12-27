@@ -241,11 +241,11 @@ Asked for by Dylan on 2026-12-24. The Trends tab has a Practice section below th
 | Card | Shows |
 |---|---|
 | Correct answers per week | Share of right answers for the last 8 weeks. A week without answers has no point. |
-| Most missed in Practice | Up to 5 pairs from the last 30 days, such as *sich freuen über* or *mit*, with the most mistakes first. A tap starts a round. Three right answers in a row take a pair off the list. |
+| Most missed in Practice | Up to 5 pairs from the last 30 days, such as *sich freuen über* or *mit*, with the most mistakes first. A tap opens the questions that were missed. Three right answers in a row take a pair off the list. |
 | Practice and journal | Share right in Practice next to the number of journal entries with such a mistake, both for 30 days. |
 
 - Retries do not count as right or wrong, as in the topic score. They do count towards the three in a row. Reported and retired questions are left out.
-- **A round for one pair** has 5 questions of the pair, missed ones first, and 5 others from its topic. With only one preposition in the round, nobody would have to think. A verb or noun pair has 1 to 3 questions in the bank, so its round is mostly other pairs until the bank grows.
+- **Your mistakes**, the screen behind a pair, is only for reading. Each missed question appears once, newest first, with the latest wrong answer struck through, the right one and the explanation. At first a tap started a round of 10 questions; Dylan asked for this instead on 2026-12-27.
 - **The comparison** needs 10 answers and at least one corrected entry. The note "You know it in Practice, but it still slips when you write" appears from 80 % right with at least one journal mistake. Both verb topics share one row, because the journal rules do not name the case. Genitive is left out, because its rule also covers possession, and nouns, because they have no rule.
 - No migration: the app reads `practice_answers` with their questions and does the maths (`PracticeTrends`).
 
