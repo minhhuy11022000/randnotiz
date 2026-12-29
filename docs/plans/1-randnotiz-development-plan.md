@@ -252,19 +252,20 @@ Verify:
 
 ### 7.1 Reminders
 
-- [ ] Put back the Reminders section in `SettingsView` (toggle and time). It was removed before the first TestFlight build because it did nothing yet.
-- [ ] Request notification permission at the first reminder setup, not at launch.
-- [ ] Schedule a daily local notification at the user's chosen time (`UNUserNotificationCenter`).
-- [ ] Use local notifications only for MVP. No push server needed.
-- [ ] Store the chosen time in `profiles.reminder_time`.
+- [x] Put back the Reminders section in `SettingsView` (toggle and time). It was removed before the first TestFlight build because it did nothing yet.
+- [x] Request notification permission at the first reminder setup, not at launch.
+- [x] Schedule a daily local notification at the user's chosen time (`UNUserNotificationCenter`).
+- [x] Use local notifications only for MVP. No push server needed.
+- [x] Store the chosen time in `profiles.reminder_time`.
+- [x] Remind only on days without an entry, and offer the reminder once in Today after the first saved entry.
 - [ ] Verify: the notification fires on a real device at the chosen time, and is cancelled when the user turns reminders off.
 
 ### 7.2 Streak and calendar
 
-- [ ] Define streak as consecutive calendar days with a saved entry, computed in the user's timezone from `profiles.timezone`.
-- [ ] Missing a day resets the streak to zero.
-- [ ] Build D1 (Calendar): a month grid with a soft marker on days with entries. Tapping a day opens D2 (read-only entry view).
-- [ ] Unit test the streak function with these cases: no entries, one entry today, gap of one day, entries across a month boundary, timezone change.
+- [x] Define streak as consecutive calendar days with a saved entry, computed in the phone's time zone, the same one `entry_date` is saved with. `profiles.timezone` is not used.
+- [x] Missing a day resets the streak to zero.
+- [x] Build D1 (Calendar): a month grid with a soft marker on days with entries. Tapping a day opens D2 (read-only entry view).
+- [x] Unit test the streak function with these cases: no entries, one entry today, gap of one day, entries across a month boundary, timezone change.
 
 ### 7.3 Quizlet export
 

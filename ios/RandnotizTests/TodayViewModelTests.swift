@@ -92,6 +92,53 @@ struct TodayViewModelTests {
         }
     }
 
+    @Test func streakCountsPastSixtyDays() async throws {
+        let calendar = Calendar.current
+        let clock = TestClock(try #require(calendar.date(from: DateComponents(year: 2026, month: 8, day: 1, hour: 12))))
+        let backend = MockBackend(options: .init(latency: .zero), seeded: false, now: { clock.now })
+        for _ in 0..<75 {
+            _ = try await backend.save(text: "Heute war gut.", inputMethod: .typed)
+            clock.now = try #require(calendar.date(byAdding: .day, value: 1, to: clock.now))
+        }
+        let model = TodayViewModel(entries: backend, draftStore: makeDraftStore(), now: { clock.now })
+        await model.load()
+        #expect(model.streak == 75)
+    }
+
+    @Test func newDayStartsANewPage() async throws {
+        let calendar = Calendar.current
+        let clock = TestClock(try #require(calendar.date(from: DateComponents(year: 2026, month: 8, day: 1, hour: 22))))
+        let backend = MockBackend(options: .init(latency: .zero), seeded: false, now: { clock.now })
+        let model = TodayViewModel(entries: backend, draftStore: makeDraftStore(), now: { clock.now })
+        await model.load()
+        model.text = "Heute war gut."
+        await model.save()
+
+        await model.refreshForNewDay()
+        #expect(model.text == "Heute war gut.")
+
+        clock.now = try #require(calendar.date(byAdding: .hour, value: 10, to: clock.now))
+        await model.refreshForNewDay()
+        #expect(model.phase == .editing)
+        #expect(model.isEmpty)
+        #expect(!model.isEditingSavedEntry)
+        #expect(model.streak == 1)
+    }
+
+    @Test func newDayKeepsUnsavedText() async throws {
+        let calendar = Calendar.current
+        let clock = TestClock(try #require(calendar.date(from: DateComponents(year: 2026, month: 8, day: 1, hour: 22))))
+        let backend = MockBackend(options: .init(latency: .zero), seeded: false, now: { clock.now })
+        let model = TodayViewModel(entries: backend, draftStore: makeDraftStore(), now: { clock.now })
+        await model.load()
+        model.text = "Noch nicht fertig"
+
+        clock.now = try #require(calendar.date(byAdding: .day, value: 1, to: clock.now))
+        await model.refreshForNewDay()
+        #expect(model.text == "Noch nicht fertig")
+        #expect(model.canSave)
+    }
+
     @Test func correctionUnavailableStillKeepsEntry() async throws {
         var options = MockBackend.Options()
         options.simulateCorrectionUnavailable = true

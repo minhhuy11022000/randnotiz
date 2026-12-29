@@ -28,11 +28,25 @@ final class TodayViewModel {
     private var editingEntry: Entry?
     /// Days with a saved entry, for the streak.
     private var entryDates: [Date] = []
+    /// The day on screen. iOS can keep the app alive overnight.
+    private var loadedDay: Date?
+    private let calendar: Calendar
+    private let now: () -> Date
 
-    init(entries: any EntryRepository, draftStore: DraftStore = DraftStore()) {
+    init(
+        entries: any EntryRepository,
+        draftStore: DraftStore = DraftStore(),
+        calendar: Calendar = .autoupdatingCurrent,
+        now: @escaping () -> Date = { .now }
+    ) {
+        self.calendar = calendar
+        self.now = now
         self.entries = entries
         self.draftStore = draftStore
     }
+
+    /// The latest day with an entry, for the reminder.
+    var lastEntryDay: Date? { entryDates.max() }
 
     var wordCount: Int { WordCounter.count(text) }
 
@@ -42,7 +56,20 @@ final class TodayViewModel {
 
     var isEditingSavedEntry: Bool { editingEntry != nil }
 
+    /// Call when the app becomes active. On a new day it starts a new page; unsaved text stays.
+    func refreshForNewDay() async {
+        guard let loadedDay, phase != .loading, phase != .saving,
+              !calendar.isDate(loadedDay, inSameDayAs: now()) else { return }
+        phase = .loading
+        editingEntry = nil
+        errorMessage = nil
+        text = ""
+        inputMethod = .typed
+        await load()
+    }
+
     func load() async {
+        loadedDay = now()
         // Restore the draft first so the text is visible while the network call runs.
         let draft = draftStore.load()
         if let draft {
@@ -51,10 +78,10 @@ final class TodayViewModel {
         }
         do {
             async let today = entries.fetchToday()
-            async let recent = entries.fetchRecent(limit: 60)
-            let (todayEntry, recentEntries) = try await (today, recent)
-            entryDates = recentEntries.map(\.entryDate)
-            streak = StreakCalculator.currentStreak(entryDates: entryDates)
+            async let days = entries.fetchEntryDays()
+            let (todayEntry, entryDays) = try await (today, days)
+            entryDates = entryDays
+            streak = StreakCalculator.currentStreak(entryDates: entryDates, now: now(), calendar: calendar)
             if let todayEntry, draft == nil {
                 show(saved: todayEntry)
             } else {
@@ -75,7 +102,7 @@ final class TodayViewModel {
             let entry = try await entries.save(text: text, inputMethod: inputMethod)
             draftStore.clear()
             entryDates.append(entry.entryDate)
-            streak = StreakCalculator.currentStreak(entryDates: entryDates)
+            streak = StreakCalculator.currentStreak(entryDates: entryDates, now: now(), calendar: calendar)
             show(saved: entry)
             entryToReview = entry
         } catch {

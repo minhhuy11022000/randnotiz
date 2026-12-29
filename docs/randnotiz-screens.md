@@ -115,7 +115,7 @@ Screens are grouped by flow. Each screen lists its purpose, components, and stat
   - Typing.
   - Ready to save (text present, Save enabled).
   - Saving (button shows a gentle progress indicator).
-  - Entry already saved today (show it, with option to edit).
+  - Entry already saved today (show it, with option to edit). The first time, also a small card offering the daily reminder: "Remind me at 20:00" or "Not now".
   - Offline (if offline writing is supported).
 
 **B2. Dictation**
@@ -227,7 +227,7 @@ The Practice tab sits between Calendar and Trends. Its screens and Stitch prompt
 
 **F2. Reminder**
 
-- Purpose: set the daily reminder time.
+- Purpose: set the daily reminder time. The reminder comes only on days without an entry.
 - Components: time picker, toggle, short explanation.
 - States: notifications permission denied (show how to enable).
 

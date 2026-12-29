@@ -84,6 +84,15 @@ struct EntryRow: Decodable, Sendable {
     }
 }
 
+/// Only the day of an entry, for the streak.
+struct EntryDayRow: Decodable, Sendable {
+    let entryDate: String
+
+    enum CodingKeys: String, CodingKey {
+        case entryDate = "entry_date"
+    }
+}
+
 /// The body of the upsert that creates or replaces today's entry. It leaves the stored
 /// correction out, so an edit keeps it until a new one replaces it: corrections are limited per day.
 struct EntryUpsert: Encodable, Sendable {
@@ -192,6 +201,31 @@ struct ProfilePrivacyUpsert: Encodable, Sendable {
     enum CodingKeys: String, CodingKey {
         case userID = "user_id"
         case privacyAcceptedAt = "privacy_accepted_at"
+    }
+}
+
+struct ProfileReminderRow: Decodable, Sendable {
+    let reminderTime: String?
+
+    enum CodingKeys: String, CodingKey {
+        case reminderTime = "reminder_time"
+    }
+}
+
+struct ProfileReminderUpsert: Encodable, Sendable {
+    let userID: UUID
+    let reminderTime: String?
+
+    enum CodingKeys: String, CodingKey {
+        case userID = "user_id"
+        case reminderTime = "reminder_time"
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(userID, forKey: .userID)
+        // `encode`, not `encodeIfPresent`: turning the reminder off has to send null.
+        try container.encode(reminderTime, forKey: .reminderTime)
     }
 }
 

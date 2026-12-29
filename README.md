@@ -60,6 +60,12 @@ After every new migration, run the RLS tests in `backend/supabase/tests/rls_test
 
 To sign in on the simulator, open the magic link email on your Mac, copy the link, and run `xcrun simctl openurl booted "<link>"`.
 
+## Streak and daily reminder
+
+The streak counts days in a row with a saved entry, in the phone's time zone (`StreakCalculator`). It stays until the end of the next day; missing a whole day resets it to zero.
+
+The reminder uses local notifications, so it needs no push server or certificate (`ios/Randnotiz/Reminders/`). Every day gets its own notification, because a repeating one can't skip a day that already has an entry. The app renews the next 30 days whenever it opens or an entry is saved, so the reminders stop 30 days after the last visit. The time is also kept in `profiles.reminder_time` (`null` when off) and comes back after signing in again.
+
 ## Deleting an account
 
 Settings → Delete account calls `delete_account()` (migration `0014`). It deletes the caller's row in `auth.users`, and the foreign keys delete the rest: entries, error events, profile, practice answers, reports and correction turns. AI call logs stay without the user id; they never contain entry text. Until the migration has run, the app shows an error and deletes nothing.

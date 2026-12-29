@@ -27,6 +27,7 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
     private var correctionsMade: [Date: Int] = [:]
     private var privacyAccepted: Date?
     private var level: PracticeLevel?
+    private var reminder: ReminderTime?
     private(set) var practiceAnswers: [PracticeAnswer]
     private(set) var practiceReports: [PracticeReport] = []
 
@@ -100,6 +101,11 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
         return Array(entries.values.sorted { $0.entryDate > $1.entryDate }.prefix(limit))
     }
 
+    func fetchEntryDays() async throws -> [Date] {
+        try await simulateNetwork(fast: true)
+        return entries.values.map(\.entryDate).sorted(by: >)
+    }
+
     func fetchEntries(in interval: DateInterval) async throws -> [Entry] {
         try await simulateNetwork(fast: true)
         return entries.values
@@ -151,6 +157,16 @@ actor MockBackend: EntryRepository, ErrorEventRepository, CorrectionService, Pro
     func acceptPrivacyNotice() async throws {
         try await simulateNetwork(fast: true)
         privacyAccepted = now()
+    }
+
+    func reminderTime() async throws -> ReminderTime? {
+        try await simulateNetwork(fast: true)
+        return reminder
+    }
+
+    func setReminderTime(_ time: ReminderTime?) async throws {
+        try await simulateNetwork(fast: true)
+        reminder = time
     }
 
     // MARK: PracticeRepository

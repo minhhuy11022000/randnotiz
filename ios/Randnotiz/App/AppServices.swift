@@ -53,4 +53,6 @@ struct AppServices: Sendable {
 
 extension EnvironmentValues {
     @Entry var services: AppServices = .preview
+    /// `nil` in previews.
+    @Entry var reminders: ReminderModel? = nil
 }

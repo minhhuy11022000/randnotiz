@@ -61,6 +61,19 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository
         }
     }
 
+    func fetchEntryDays() async throws -> [Date] {
+        try await run("fetchEntryDays") {
+            // Supabase returns at most 1000 rows, so a streak is counted up to 1000 days.
+            let rows: [EntryDayRow] = try await client.from("entries")
+                .select("entry_date")
+                .order("entry_date", ascending: false)
+                .limit(1000)
+                .execute()
+                .value
+            return rows.compactMap { PostgresDates.day(from: $0.entryDate, calendar: calendar) }
+        }
+    }
+
     func fetchEntries(in interval: DateInterval) async throws -> [Entry] {
         try await run("fetchEntries") {
             let rows: [EntryRow] = try await client.from("entries")
@@ -119,6 +132,28 @@ struct SupabaseBackend: EntryRepository, ErrorEventRepository, ProfileRepository
                 userID: try await client.auth.session.user.id,
                 privacyAcceptedAt: PostgresDates.timestampString(from: now())
             )
+            try await client.from("profiles")
+                .upsert(row, onConflict: "user_id")
+                .execute()
+        }
+    }
+
+    func reminderTime() async throws -> ReminderTime? {
+        try await run("reminderTime") {
+            let userID = try await client.auth.session.user.id
+            let rows: [ProfileReminderRow] = try await client.from("profiles")
+                .select("reminder_time")
+                .eq("user_id", value: userID)
+                .limit(1)
+                .execute()
+                .value
+            return rows.first?.reminderTime.flatMap(ReminderTime.init(string:))
+        }
+    }
+
+    func setReminderTime(_ time: ReminderTime?) async throws {
+        try await run("setReminderTime") {
+            let row = ProfileReminderUpsert(userID: try await client.auth.session.user.id, reminderTime: time?.string)
             try await client.from("profiles")
                 .upsert(row, onConflict: "user_id")
                 .execute()

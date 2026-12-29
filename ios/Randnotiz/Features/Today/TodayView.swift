@@ -3,6 +3,8 @@ import SwiftUI
 /// B1. Today: write today's German entry.
 struct TodayView: View {
     @Environment(\.services) private var services
+    @Environment(\.reminders) private var reminders
+    @Environment(\.scenePhase) private var scenePhase
     @State private var model: TodayViewModel?
 
     var body: some View {
@@ -18,11 +20,20 @@ struct TodayView: View {
             self.model = model
             await model.load()
         }
+        .onChange(of: scenePhase) {
+            guard scenePhase == .active, let model else { return }
+            Task { await model.refreshForNewDay() }
+        }
+        .onChange(of: model?.lastEntryDay) { _, day in
+            guard let day else { return }
+            Task { await reminders?.entryWritten(on: day) }
+        }
     }
 }
 
 private struct TodayContent: View {
     @Bindable var model: TodayViewModel
+    @Environment(\.reminders) private var reminders
     @FocusState private var isEditorFocused: Bool
     @State private var reviewedEntry: Entry?
 
@@ -46,6 +57,10 @@ private struct TodayContent: View {
                 )
                 .padding(.horizontal, 4)
                 .padding(.bottom, 12)
+            }
+            if case .saved = model.phase, let reminders, reminders.offersReminder {
+                ReminderOffer(model: reminders)
+                    .padding(.bottom, 12)
             }
             actions
                 .padding(.bottom, 12)

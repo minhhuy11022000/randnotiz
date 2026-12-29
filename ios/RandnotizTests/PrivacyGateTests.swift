@@ -28,6 +28,9 @@ private actor FakeProfiles: ProfileRepository {
         if failsWrite { throw RandnotizError.network }
         acceptedAt = .now
     }
+
+    func reminderTime() async throws -> ReminderTime? { nil }
+    func setReminderTime(_ time: ReminderTime?) async throws {}
 }
 
 @MainActor

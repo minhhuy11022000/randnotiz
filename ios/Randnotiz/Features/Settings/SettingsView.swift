@@ -1,10 +1,11 @@
 import SwiftUI
 
 /// F1. Settings. The plan value is a placeholder until subscriptions exist.
-/// Reminders come with Phase 4 and dictation with Phase 5.
+/// Dictation comes with Phase 5.
 struct SettingsView: View {
     @Environment(\.services) private var services
     @Environment(\.auth) private var auth
+    @Environment(\.reminders) private var reminders
 
     @State private var confirmsDelete = false
     @State private var isDeleting = false
@@ -39,6 +40,10 @@ struct SettingsView: View {
                     Text("Appearance")
                 } footer: {
                     Text("System follows your device's light or dark setting.")
+                }
+
+                if let reminders {
+                    ReminderSection(model: reminders)
                 }
 
                 Section("Account") {

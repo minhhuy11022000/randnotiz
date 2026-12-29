@@ -87,10 +87,10 @@ struct CalendarView: View {
         guard let interval = calendar.dateInterval(of: .month, for: month) else { return }
         do {
             async let monthEntries = services.entries.fetchEntries(in: interval)
-            async let recent = services.entries.fetchRecent(limit: 60)
-            let (entries, recentEntries) = try await (monthEntries, recent)
+            async let entryDays = services.entries.fetchEntryDays()
+            let (entries, days) = try await (monthEntries, entryDays)
             entriesByDay = Dictionary(entries.map { (calendar.startOfDay(for: $0.entryDate), $0) }) { _, latest in latest }
-            streak = StreakCalculator.currentStreak(entryDates: recentEntries.map(\.entryDate), calendar: calendar)
+            streak = StreakCalculator.currentStreak(entryDates: days, calendar: calendar)
         } catch {
             entriesByDay = [:]
         }

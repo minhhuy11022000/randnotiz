@@ -274,18 +274,34 @@
         }
       }
     },
-    "A gentle nudge to write. Notifications are set up in a later update." : {
+    "A few sentences in German are enough." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine sanfte Erinnerung zum Schreiben. Benachrichtigungen kommen in einem späteren Update."
+            "value" : "Ein paar Sätze auf Deutsch reichen."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Một lời nhắc nhẹ để bạn viết bài. Thông báo sẽ có trong bản cập nhật sau."
+            "value" : "Chỉ cần vài câu tiếng Đức là đủ."
+          }
+        }
+      }
+    },
+    "A gentle nudge to write, only on days without an entry." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine sanfte Erinnerung zum Schreiben, nur an Tagen ohne Eintrag."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một lời nhắc nhẹ để bạn viết bài, chỉ vào những ngày chưa có bài."
           }
         }
       }
@@ -1459,6 +1475,22 @@
         }
       }
     },
+    "It comes only on days without an entry. You can change the time in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie kommt nur an Tagen ohne Eintrag. Die Uhrzeit kannst du in den Einstellungen ändern."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ nhắc vào ngày chưa có bài. Bạn có thể đổi giờ trong Cài đặt."
+          }
+        }
+      }
+    },
     "Journal: mistakes in %lld of %lld entries" : {
       "localizations" : {
         "de" : {
@@ -1763,6 +1795,22 @@
         }
       }
     },
+    "Not now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht jetzt"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để sau"
+          }
+        }
+      }
+    },
     "Not quite" : {
       "localizations" : {
         "de" : {
@@ -1807,6 +1855,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hiện không có câu nào cần luyện lại. Làm tốt lắm."
+          }
+        }
+      }
+    },
+    "Notifications are turned off for Randnotiz, so no reminder can arrive." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen sind für Randnotiz ausgeschaltet, deshalb kann keine Erinnerung ankommen."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thông báo của Randnotiz đang tắt nên lời nhắc không gửi được."
+          }
+        }
+      }
+    },
+    "Open iPhone settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone-Einstellungen öffnen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở Cài đặt iPhone"
           }
         }
       }
@@ -2032,6 +2112,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lặp lại trong tháng này"
+          }
+        }
+      }
+    },
+    "Remind me at %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um %@ erinnern"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhắc tôi lúc %@"
           }
         }
       }
@@ -2898,6 +2994,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giọng nói"
+          }
+        }
+      }
+    },
+    "Want a daily reminder to write?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Möchtest du täglich ans Schreiben erinnert werden?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn có muốn được nhắc viết mỗi ngày không?"
           }
         }
       }

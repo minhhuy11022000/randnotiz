@@ -7,6 +7,8 @@ protocol EntryRepository: Sendable {
     /// Creates or replaces today's entry. There is one entry per day.
     func save(text: String, inputMethod: InputMethod) async throws -> Entry
     func fetchRecent(limit: Int) async throws -> [Entry]
+    /// The days with an entry, newest first, without the texts. For the streak.
+    func fetchEntryDays() async throws -> [Date]
     /// Entries whose `entryDate` falls in `interval`, oldest first.
     func fetchEntries(in interval: DateInterval) async throws -> [Entry]
 }
@@ -22,6 +24,9 @@ protocol ProfileRepository: Sendable {
     func privacyAcceptedAt() async throws -> Date?
     /// Records that the user accepted the privacy notice, with the current time.
     func acceptPrivacyNotice() async throws
+    /// The time of the daily reminder, or `nil` when it is off.
+    func reminderTime() async throws -> ReminderTime?
+    func setReminderTime(_ time: ReminderTime?) async throws
 }
 
 /// The Practice tab (docs/plans/2-practice-tab-spec.md).
