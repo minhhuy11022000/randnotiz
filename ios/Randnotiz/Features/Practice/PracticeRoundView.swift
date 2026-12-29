@@ -258,34 +258,52 @@ struct PracticeExplanationText: View {
     }
 }
 
-/// What the whole sentence means, hidden until the learner asks for it.
+/// What the whole sentence means, hidden until the learner asks for it. The meaning takes the
+/// place of the button's text, and its space is kept from the start, so the card never moves.
 private struct PracticeTranslation: View {
     let text: String
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .footnote) private var iconWidth: CGFloat = 22
     @State private var isShown = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Button {
-                isShown.toggle()
-            } label: {
-                Label(
-                    isShown ? "Hide sentence meaning" : "Show sentence meaning",
-                    systemImage: isShown ? "eye.slash" : "eye"
-                )
-                .font(Theme.Fonts.sans(14, .medium, relativeTo: .footnote))
-                .foregroundStyle(Theme.Colors.accent)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
+        Button {
+            isShown.toggle()
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Image(systemName: isShown ? "eye.slash" : "eye")
+                    .font(Theme.Fonts.sans(14, .medium, relativeTo: .footnote))
+                    .foregroundStyle(Theme.Colors.accent)
+                    // The two icons are not equally wide.
+                    .frame(width: iconWidth)
+                    .animation(nil, value: isShown)
+                ZStack(alignment: .leadingFirstTextBaseline) {
+                    Text("Show sentence meaning")
+                        .font(Theme.Fonts.sans(14, .medium, relativeTo: .footnote))
+                        .foregroundStyle(Theme.Colors.accent)
+                        .opacity(isShown ? 0 : 1)
+                        .animation(fade(in: !isShown), value: isShown)
+                    Text(verbatim: text)
+                        .font(Theme.Fonts.body)
+                        .foregroundStyle(Theme.Colors.primaryText)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .opacity(isShown ? 1 : 0)
+                        .animation(fade(in: isShown), value: isShown)
+                }
             }
-            .buttonStyle(.plain)
-            if isShown {
-                Text(verbatim: text)
-                    .font(Theme.Fonts.body)
-                    .foregroundStyle(Theme.Colors.primaryText)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isShown ? Text(verbatim: text) : Text("Show sentence meaning"))
+        .accessibilityHint(isShown ? Text("Hide sentence meaning") : Text(verbatim: ""))
+    }
+
+    /// Only the text that appears fades. The other one goes at once, so they never overlap.
+    private func fade(in appears: Bool) -> Animation? {
+        appears && !reduceMotion ? .easeOut(duration: 0.2) : nil
     }
 }
 
