@@ -60,6 +60,13 @@ After every new migration, run the RLS tests in `backend/supabase/tests/rls_test
 
 To sign in on the simulator, open the magic link email on your Mac, copy the link, and run `xcrun simctl openurl booted "<link>"`.
 
+## Interface texts
+
+All three languages are in `ios/Randnotiz/Resources/Localizable.xcstrings`. Xcode rewrites that file on every build, so a version that isn't exactly as Xcode writes it shows up as a local change and conflicts with the next pull. After editing the file outside Xcode:
+
+1. Run `python3 scripts/format-xcstrings.py`. It sets the spacing and order and adds the English value Xcode adds to texts with several placeholders.
+2. Give a key `"extractionState" : "manual"` when the code only uses it as a plain `String` (`language.localized("…")`, `WritingPrompt`, `PracticeReminderText`, error messages) or doesn't use it yet. Xcode can't find such keys in the code and would mark them as `stale`.
+
 ## Streak and daily reminders
 
 The streak counts days in a row with a saved entry, in the phone's time zone (`StreakCalculator`). It stays until the end of the next day; missing a whole day resets it to zero.

@@ -17,7 +17,9 @@
         }
       }
     },
-    "%lld" : {},
+    "%lld" : {
+
+    },
     "%lld checks left today" : {
       "localizations" : {
         "de" : {
@@ -106,6 +108,12 @@
             "value" : "%1$lld von %2$lld"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -120,6 +128,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld von %2$lld richtig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld correct"
           }
         },
         "vi" : {
@@ -138,6 +152,12 @@
             "value" : "%lld von %lld Sätzen sind so schon gut"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld sentences are good as they are"
+          }
+        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -152,6 +172,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld der letzten %2$lld richtig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of the last %2$lld correct"
           }
         },
         "vi" : {
@@ -531,6 +557,7 @@
       }
     },
     "blank" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -563,6 +590,7 @@
       }
     },
     "Can you tell your day in three sentences? Try it." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1188,6 +1216,7 @@
       }
     },
     "Dative, accusative or genitive? You missed this one lately." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1252,6 +1281,7 @@
       }
     },
     "Dictate" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1268,6 +1298,7 @@
       }
     },
     "Dictation" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1300,6 +1331,7 @@
       }
     },
     "Did you buy anything today? A shopping list is a start too." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1316,6 +1348,7 @@
       }
     },
     "Did you do something for the first time today? If not, make something up." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1348,6 +1381,7 @@
       }
     },
     "Do you know the case now? Check it in a short round." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1556,6 +1590,7 @@
       }
     },
     "Find out in a short round." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1588,6 +1623,7 @@
       }
     },
     "fits here" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1732,6 +1768,7 @@
       }
     },
     "German" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1796,6 +1833,7 @@
       }
     },
     "How do you feel right now? Start with “Ich bin …”." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1812,6 +1850,7 @@
       }
     },
     "How was your day? A few sentences are enough." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1881,6 +1920,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In %1$lld Einträgen in den letzten %2$lld Tagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "In %1$lld entries in the last %2$lld days"
           }
         },
         "vi" : {
@@ -1977,6 +2022,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tagebuch: Fehler in %1$lld von %2$lld Einträgen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Journal: mistakes in %1$lld of %2$lld entries"
           }
         },
         "vi" : {
@@ -2105,6 +2156,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld von %2$lld falsch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Missed %1$lld of %2$lld"
           }
         },
         "vi" : {
@@ -2436,6 +2493,7 @@
       }
     },
     "Not yet? One round is enough for today." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2613,6 +2671,7 @@
       }
     },
     "Practice makes perfect. Start with one round." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2693,6 +2752,7 @@
       }
     },
     "Prepositions are easier with a little practice every day." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2741,6 +2801,7 @@
       }
     },
     "Prove it in ten questions." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3317,6 +3378,7 @@
       }
     },
     "Still remember it? A short round brings it back." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3429,6 +3491,7 @@
       }
     },
     "Ten questions, a few minutes. Ready when you are." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3573,6 +3636,7 @@
       }
     },
     "They are waiting for you. With “auf” and accusative, of course." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3676,6 +3740,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Woche: %1$lld von %2$lld richtig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This week: %1$lld of %2$lld correct"
           }
         },
         "vi" : {
@@ -3991,6 +4061,7 @@
       }
     },
     "What are you looking forward to? Tell your notebook." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4007,6 +4078,7 @@
       }
     },
     "What are you thankful for today? One small thing is enough." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4023,6 +4095,7 @@
       }
     },
     "What are your plans for tomorrow? Good practice for the future tense." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4039,6 +4112,7 @@
       }
     },
     "What did you eat today? Even a plain lunch makes a good entry." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4055,6 +4129,7 @@
       }
     },
     "What did you learn today? Write it down before you forget it." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4071,6 +4146,7 @@
       }
     },
     "What did you listen to or read today? Say if you liked it." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4087,6 +4163,7 @@
       }
     },
     "What else would you like to do today? Writing counts too." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4119,6 +4196,7 @@
       }
     },
     "What made you laugh today? Tell it in German." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4135,6 +4213,7 @@
       }
     },
     "What surprised you today? Your notebook is curious." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4151,6 +4230,7 @@
       }
     },
     "What was hard today? Writing it down can help." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4167,6 +4247,7 @@
       }
     },
     "What was your best moment today? Keep it in two or three sentences." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4183,6 +4264,7 @@
       }
     },
     "What would you do differently today? A good chance to use “würde”." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4199,6 +4281,7 @@
       }
     },
     "What's the weather like today? An easy way to start." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4247,6 +4330,7 @@
       }
     },
     "Where were you today? Describe one place." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4263,6 +4347,7 @@
       }
     },
     "Which new word did you meet today? Use it in a sentence." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4279,6 +4364,7 @@
       }
     },
     "Which preposition was it? You missed this one lately." : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4295,6 +4381,7 @@
       }
     },
     "Who did you talk to today, and what about?" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4637,6 +4724,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Antwort: %1$@. Richtig ist: %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your answer: %1$@. Right answer: %2$@."
           }
         },
         "vi" : {
