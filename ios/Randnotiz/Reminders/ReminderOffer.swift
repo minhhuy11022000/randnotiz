@@ -1,16 +1,18 @@
 import SwiftUI
 
-/// Offers the daily reminder once, after the first saved entry.
+/// Offers a daily reminder once: in Today after a saved entry, in Practice after a round.
 struct ReminderOffer: View {
     let model: ReminderModel
 
     var body: some View {
         SurfaceCard {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Want a daily reminder to write?")
+                Text(model.kind == .writing ? "Want a daily reminder to write?" : "Want a daily reminder to practise?")
                     .font(Theme.Fonts.sans(16, .semibold, relativeTo: .body))
                     .foregroundStyle(Theme.Colors.primaryText)
-                Text("It comes only on days without an entry. You can change the time in Settings.")
+                Text(model.kind == .writing
+                    ? "It comes only on days without an entry. You can change the time in Settings."
+                    : "It asks for words you missed, only on days without practice. You can change the time in Settings.")
                     .font(Theme.Fonts.meta)
                     .foregroundStyle(Theme.Colors.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)

@@ -22,8 +22,8 @@ protocol ReminderCenter: Sendable {
     func permission() async -> ReminderPermission
     /// Shows the system prompt the first time. Later calls return the earlier answer.
     func requestPermission() async -> Bool
-    /// Replaces every waiting reminder with `notifications`.
-    func replaceAll(with notifications: [ReminderNotification]) async
+    /// Replaces every waiting reminder of this kind with `notifications`.
+    func replaceAll(_ kind: ReminderKind, with notifications: [ReminderNotification]) async
 }
 
 struct SystemReminderCenter: ReminderCenter {
@@ -39,10 +39,12 @@ struct SystemReminderCenter: ReminderCenter {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    func replaceAll(with notifications: [ReminderNotification]) async {
+    func replaceAll(_ kind: ReminderKind, with notifications: [ReminderNotification]) async {
         let center = UNUserNotificationCenter.current()
-        // The reminder is the app's only notification.
-        center.removeAllPendingNotificationRequests()
+        let old = await center.pendingNotificationRequests()
+            .map(\.identifier)
+            .filter { $0.hasPrefix(kind.idPrefix) }
+        center.removePendingNotificationRequests(withIdentifiers: old)
         for notification in notifications {
             let content = UNMutableNotificationContent()
             content.title = notification.title
@@ -61,9 +63,9 @@ struct SystemReminderCenter: ReminderCenter {
 /// Tells the app when a reminder was tapped. `UNUserNotificationCenter` holds its delegate weakly,
 /// so the owner has to keep this alive.
 final class ReminderTapHandler: NSObject, UNUserNotificationCenterDelegate {
-    private let onTap: @MainActor @Sendable () -> Void
+    private let onTap: @MainActor @Sendable (ReminderKind) -> Void
 
-    init(onTap: @escaping @MainActor @Sendable () -> Void) {
+    init(onTap: @escaping @MainActor @Sendable (ReminderKind) -> Void) {
         self.onTap = onTap
     }
 
@@ -72,8 +74,10 @@ final class ReminderTapHandler: NSObject, UNUserNotificationCenterDelegate {
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
-        let onTap = onTap
-        Task { @MainActor in onTap() }
+        if let kind = ReminderKind(notificationID: response.notification.request.identifier) {
+            let onTap = onTap
+            Task { @MainActor in onTap(kind) }
+        }
         completionHandler()
     }
 }

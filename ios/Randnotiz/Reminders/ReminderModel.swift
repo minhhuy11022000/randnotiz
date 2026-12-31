@@ -1,33 +1,53 @@
 import Foundation
 import Observation
 
-/// The daily writing reminder (plan section 7.1).
+/// One daily reminder: to write (plan section 7.1) or to practise.
 ///
 /// The choice lives in `UserDefaults` on this phone, which schedules local notifications
-/// from it. A copy of the time goes to `profiles.reminder_time`, so it comes back after
-/// signing in again.
+/// from it. A copy of the writing time goes to `profiles.reminder_time`, so it comes back
+/// after signing in again. The practice reminder is only on this phone.
 @MainActor
 @Observable
 final class ReminderModel {
+    /// What the reminder is for, with the data it needs.
+    enum Purpose {
+        case writing(any ProfileRepository)
+        case practice(any PracticeRepository)
+    }
+
+    let kind: ReminderKind
     private(set) var isOn: Bool
     private(set) var time: ReminderTime
     /// iOS doesn't let the app send notifications. The reminder starts working by
     /// itself once the user allows them in the system settings.
     private(set) var isBlocked = false
-    /// The user hasn't decided about reminders yet, so Today may offer one.
+    /// The user hasn't decided about this reminder yet, so the app may offer it.
     private(set) var offersReminder: Bool
+    /// The latest day with an entry, or with a practice answer.
+    private var lastDoneDay: String?
 
-    private enum Key {
-        static let isOn = "reminder.isOn"
-        static let time = "reminder.time"
-        static let answered = "reminder.answered"
-        static let lastEntryDay = "reminder.lastEntryDay"
-        static let needsSync = "reminder.needsSync"
-        static let all = [isOn, time, answered, lastEntryDay, needsSync]
+    private struct Keys {
+        let isOn, time, answered, lastDoneDay, needsSync, missedWords: String
+
+        init(_ kind: ReminderKind) {
+            let prefix = switch kind {
+            case .writing: "reminder."
+            case .practice: "reminder.practice."
+            }
+            isOn = prefix + "isOn"
+            time = prefix + "time"
+            answered = prefix + "answered"
+            lastDoneDay = prefix + "lastEntryDay"
+            needsSync = prefix + "needsSync"
+            missedWords = prefix + "missedWords"
+        }
+
+        var all: [String] { [isOn, time, answered, lastDoneDay, needsSync, missedWords] }
     }
 
+    private let purpose: Purpose
+    private let keys: Keys
     private let center: any ReminderCenter
-    private let profiles: any ProfileRepository
     private let defaults: UserDefaults
     private let calendar: Calendar
     private let now: @Sendable () -> Date
@@ -37,26 +57,37 @@ final class ReminderModel {
     private var update: Task<Void, Never>?
 
     init(
+        _ purpose: Purpose,
         center: any ReminderCenter = SystemReminderCenter(),
-        profiles: any ProfileRepository,
         defaults: UserDefaults = .standard,
         calendar: Calendar = .autoupdatingCurrent,
         now: @escaping @Sendable () -> Date = { .now }
     ) {
+        let kind: ReminderKind = switch purpose {
+        case .writing: .writing
+        case .practice: .practice
+        }
+        let keys = Keys(kind)
+        self.purpose = purpose
+        self.kind = kind
+        self.keys = keys
         self.center = center
-        self.profiles = profiles
         self.defaults = defaults
         self.calendar = calendar
         self.now = now
-        isOn = defaults.bool(forKey: Key.isOn)
-        time = defaults.string(forKey: Key.time).flatMap(ReminderTime.init(string:)) ?? .evening
-        offersReminder = !defaults.bool(forKey: Key.answered)
+        isOn = defaults.bool(forKey: keys.isOn)
+        time = defaults.string(forKey: keys.time).flatMap(ReminderTime.init(string:)) ?? kind.defaultTime
+        offersReminder = !defaults.bool(forKey: keys.answered)
+        lastDoneDay = defaults.string(forKey: keys.lastDoneDay)
     }
+
+    var isDoneToday: Bool { lastDoneDay == dayString(now()) }
 
     /// Call when the signed-in app appears and each time it becomes active.
     func refresh() async {
-        if !defaults.bool(forKey: Key.answered) { await restore() }
+        if !defaults.bool(forKey: keys.answered) { await restore() }
         await apply()
+        await updateMissedWords()
     }
 
     func setOn(_ on: Bool) async {
@@ -70,6 +101,7 @@ final class ReminderModel {
             isAsking = false
         }
         await apply()
+        await updateMissedWords()
     }
 
     func setTime(_ time: ReminderTime) async {
@@ -81,50 +113,54 @@ final class ReminderModel {
 
     func declineOffer() {
         offersReminder = false
-        defaults.set(true, forKey: Key.answered)
+        defaults.set(true, forKey: keys.answered)
     }
 
-    /// Today needs no reminder any more once it has an entry.
-    func entryWritten(on day: Date) async {
-        let string = PostgresDates.dayString(from: day, calendar: calendar)
-        guard defaults.string(forKey: Key.lastEntryDay) != string else { return }
-        defaults.set(string, forKey: Key.lastEntryDay)
+    /// The user wrote or practised on `day`, so that day needs no reminder any more.
+    func markDone(on day: Date) async {
+        let string = dayString(day)
+        guard lastDoneDay != string else { return }
+        lastDoneDay = string
+        defaults.set(string, forKey: keys.lastDoneDay)
         await apply()
     }
 
     /// Forgets the choice on this phone, so the next account doesn't get it.
-    /// The profile keeps the time for when the user comes back.
+    /// The profile keeps the writing time for when the user comes back.
     func signedOut() async {
-        Key.all.forEach(defaults.removeObject(forKey:))
+        keys.all.forEach(defaults.removeObject(forKey:))
         isOn = false
-        time = .evening
+        time = kind.defaultTime
         isBlocked = false
         offersReminder = true
+        lastDoneDay = nil
         await apply()
     }
 
     // MARK: Private
 
+    private func dayString(_ date: Date) -> String { PostgresDates.dayString(from: date, calendar: calendar) }
+
     private func store() {
         offersReminder = false
-        defaults.set(true, forKey: Key.answered)
-        defaults.set(isOn, forKey: Key.isOn)
-        defaults.set(time.string, forKey: Key.time)
-        defaults.set(true, forKey: Key.needsSync)
+        defaults.set(true, forKey: keys.answered)
+        defaults.set(isOn, forKey: keys.isOn)
+        defaults.set(time.string, forKey: keys.time)
+        defaults.set(true, forKey: keys.needsSync)
     }
 
     /// Takes over the time from the profile, after signing in or on a new phone.
     /// Without permission on this phone only the time is filled in.
     private func restore() async {
-        guard let saved = try? await profiles.reminderTime() else { return }
+        guard case .writing(let profiles) = purpose, let saved = try? await profiles.reminderTime() else { return }
         let allowed = await center.permission() == .allowed
         // The user may have decided, or signed out, in the meantime.
-        guard !defaults.bool(forKey: Key.answered) else { return }
+        guard !defaults.bool(forKey: keys.answered) else { return }
         time = saved
         guard allowed else { return }
         isOn = true
         store()
-        defaults.set(false, forKey: Key.needsSync)
+        defaults.set(false, forKey: keys.needsSync)
     }
 
     private func apply() async {
@@ -143,38 +179,68 @@ final class ReminderModel {
         // A backup restored on a new phone brings the switch but not the permission.
         if isOn, permission == .notAsked, !isAsking {
             isOn = false
-            defaults.set(false, forKey: Key.isOn)
+            defaults.set(false, forKey: keys.isOn)
         }
         isBlocked = isOn && permission == .denied
-        await center.replaceAll(with: isOn && permission == .allowed ? notifications() : [])
+        await center.replaceAll(kind, with: isOn && permission == .allowed ? notifications() : [])
     }
 
     private func notifications() -> [ReminderNotification] {
-        let today = PostgresDates.dayString(from: now(), calendar: calendar)
         let language = AppLanguage.current(in: defaults)
-        return ReminderPlan.fireDates(
-            at: time,
-            wroteToday: defaults.string(forKey: Key.lastEntryDay) == today,
-            now: now(),
-            calendar: calendar
-        ).map { date in
-            ReminderNotification(
-                id: "reminder-\(PostgresDates.dayString(from: date, calendar: calendar))",
+        let missed = missedWords
+        return ReminderPlan.fireDates(at: time, doneToday: isDoneToday, now: now(), calendar: calendar).map { date in
+            let title, body: String
+            switch kind {
+            case .writing:
+                let prompt = WritingPrompt.of(date, calendar: calendar)
+                (title, body) = (prompt.question, prompt.invitation)
+            case .practice:
+                let text = PracticeReminderText.of(date, missed: missed, calendar: calendar)
+                (title, body) = (text.title, text.body)
+            }
+            return ReminderNotification(
+                id: kind.idPrefix + dayString(date),
                 components: calendar.dateComponents([.era, .year, .month, .day, .hour, .minute], from: date),
-                // German in every interface language, like the placeholder in Today.
-                title: "Wie war dein Tag?",
-                body: language.localized("A few sentences in German are enough.")
+                title: title,
+                body: language.localized(body)
             )
         }
     }
 
     /// A failed call is repeated the next time the app becomes active.
     private func sync() async {
-        guard defaults.bool(forKey: Key.needsSync) else { return }
+        guard case .writing(let profiles) = purpose, defaults.bool(forKey: keys.needsSync) else { return }
         let value = isOn ? time : nil
         do {
             try await profiles.setReminderTime(value)
-            if value == (isOn ? time : nil) { defaults.set(false, forKey: Key.needsSync) }
+            if value == (isOn ? time : nil) { defaults.set(false, forKey: keys.needsSync) }
         } catch {}
+    }
+
+    // MARK: Missed words
+
+    private var missedWords: [MissedWord] {
+        defaults.data(forKey: keys.missedWords)
+            .flatMap { try? JSONDecoder().decode([MissedWord].self, from: $0) } ?? []
+    }
+
+    /// Reads the recent practice answers, also those from another phone. Without a
+    /// connection the words from last time stay.
+    private func updateMissedWords() async {
+        guard case .practice(let practice) = purpose, isOn else { return }
+        let start = now().addingTimeInterval(-Double(PracticeTrends.windowDays) * 86_400)
+        guard let results = try? await practice.practiceResults(since: start) else { return }
+        // Turned off or signed out in the meantime.
+        guard isOn else { return }
+        let words = PracticeTrends.missedPairs(results, now: now())
+            .prefix(PracticeReminderText.maxWords)
+            .map { MissedWord($0.pair) }
+        let changed = words != missedWords
+        if changed { defaults.set(try? JSONEncoder().encode(words), forKey: keys.missedWords) }
+        if !isDoneToday, let last = results.map(\.answeredAt).max(), dayString(last) == dayString(now()) {
+            await markDone(on: last)
+        } else if changed {
+            await apply()
+        }
     }
 }

@@ -258,6 +258,7 @@ Verify:
 - [x] Use local notifications only for MVP. No push server needed.
 - [x] Store the chosen time in `profiles.reminder_time`.
 - [x] Remind only on days without an entry, and offer the reminder once in Today after the first saved entry.
+- [x] Change the question every day, and add a second reminder to practise that asks for missed words.
 - [ ] Verify: the notification fires on a real device at the chosen time, and is cancelled when the user turns reminders off.
 
 ### 7.2 Streak and calendar

@@ -22,6 +22,7 @@ struct PracticeView: View {
 
 private struct PracticeHomeContent: View {
     @Bindable var model: PracticeHomeModel
+    @Environment(\.practiceReminder) private var reminder
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
 
     var body: some View {
@@ -41,6 +42,9 @@ private struct PracticeHomeContent: View {
                     Button("Try again") { Task { await model.load() } }
                         .buttonStyle(.randnotizSecondary)
                 case .loaded:
+                    if let reminder, reminder.offersReminder, reminder.isDoneToday {
+                        ReminderOffer(model: reminder)
+                    }
                     if let suggestion = model.suggestion {
                         suggestedCard(suggestion)
                     }
@@ -60,7 +64,12 @@ private struct PracticeHomeContent: View {
             PracticeLevelSheet(current: model.level) { await model.saveLevel($0) }
         }
         .fullScreenCover(item: $model.session) {
-            Task { await model.roundClosed() }
+            Task {
+                guard await model.roundClosed(), let reminder else { return }
+                await reminder.markDone(on: .now)
+                // Takes over what was missed in this round.
+                await reminder.refresh()
+            }
         } content: { session in
             PracticeRoundView(session: session)
         }

@@ -274,38 +274,6 @@
         }
       }
     },
-    "A few sentences in German are enough." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein paar Sätze auf Deutsch reichen."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chỉ cần vài câu tiếng Đức là đủ."
-          }
-        }
-      }
-    },
-    "A gentle nudge to write, only on days without an entry." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine sanfte Erinnerung zum Schreiben, nur an Tagen ohne Eintrag."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Một lời nhắc nhẹ để bạn viết bài, chỉ vào những ngày chưa có bài."
-          }
-        }
-      }
-    },
     "A good place to start" : {
       "localizations" : {
         "de" : {
@@ -478,6 +446,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lịch"
+          }
+        }
+      }
+    },
+    "Can you tell your day in three sentences? Try it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probier es aus."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn kể được ngày hôm nay trong ba câu không? Thử xem."
           }
         }
       }
@@ -899,22 +883,6 @@
         }
       }
     },
-    "Daily reminder" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tägliche Erinnerung"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nhắc hằng ngày"
-          }
-        }
-      }
-    },
     "Dark" : {
       "localizations" : {
         "de" : {
@@ -943,6 +911,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dữ liệu chỉ nằm trong bộ nhớ và sẽ được đặt lại khi mở lại ứng dụng."
+          }
+        }
+      }
+    },
+    "Dative, accusative or genitive? You missed this one lately." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dativ, Akkusativ oder Genitiv? Das hattest du neulich falsch."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dativ, Akkusativ hay Genitiv? Gần đây bạn sai câu này."
           }
         }
       }
@@ -1039,6 +1023,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sắp có tính năng đọc chính tả"
+          }
+        }
+      }
+    },
+    "Did you buy anything today? A shopping list is a start too." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch eine Einkaufsliste ist ein Anfang."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn có mua gì không? Danh sách đi chợ cũng là khởi đầu."
+          }
+        }
+      }
+    },
+    "Did you do something for the first time today? If not, make something up." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn nichts, dann erfinde etwas."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn có làm gì lần đầu không? Không có thì bịa một chuyện."
+          }
+        }
+      }
+    },
+    "Do you know the case now? Check it in a short round." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kennst du den Fall jetzt? Prüf es in einer kurzen Runde."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giờ bạn đã nhớ cách nào chưa? Thử lại trong một lượt ngắn nhé."
           }
         }
       }
@@ -1215,6 +1247,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lọc"
+          }
+        }
+      }
+    },
+    "Find out in a short round." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finde es in einer kurzen Runde heraus."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luyện một lượt ngắn là biết ngay."
           }
         }
       }
@@ -1411,6 +1459,38 @@
         }
       }
     },
+    "How do you feel right now? Start with “Ich bin …”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fang mit „Ich bin …“ an."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bây giờ bạn thấy thế nào? Bắt đầu bằng “Ich bin …” nhé."
+          }
+        }
+      }
+    },
+    "How was your day? A few sentences are enough." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein paar Sätze reichen."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay của bạn thế nào? Chỉ cần viết vài câu là đủ."
+          }
+        }
+      }
+    },
     "I understand" : {
       "localizations" : {
         "de" : {
@@ -1471,6 +1551,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ngôn ngữ giao diện"
+          }
+        }
+      }
+    },
+    "It asks for words you missed, only on days without practice. You can change the time in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie fragt nach Wörtern, die du falsch hattest, und kommt nur an Tagen ohne Übung. Die Uhrzeit kannst du in den Einstellungen ändern."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lời nhắc sẽ hỏi lại những từ bạn hay sai, chỉ vào ngày chưa luyện. Bạn có thể đổi giờ trong Cài đặt."
           }
         }
       }
@@ -1827,6 +1923,22 @@
         }
       }
     },
+    "Not yet? One round is enough for today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht? Eine Runde reicht für heute."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn luyện chưa? Một lượt là đủ rồi."
+          }
+        }
+      }
+    },
     "Nothing new here" : {
       "localizations" : {
         "de" : {
@@ -1988,6 +2100,22 @@
         }
       }
     },
+    "Practice makes perfect. Start with one round." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fang mit einer Runde an."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có công mài sắt, có ngày nên kim. Bắt đầu bằng một lượt nhé."
+          }
+        }
+      }
+    },
     "Practice: %@ correct" : {
       "localizations" : {
         "de" : {
@@ -2020,6 +2148,22 @@
         }
       }
     },
+    "Prepositions are easier with a little practice every day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit etwas Übung jeden Tag werden Präpositionen leichter."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi ngày luyện một chút, giới từ sẽ dễ hơn nhiều."
+          }
+        }
+      }
+    },
     "Previous month" : {
       "localizations" : {
         "de" : {
@@ -2048,6 +2192,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quyền riêng tư"
+          }
+        }
+      }
+    },
+    "Prove it in ten questions." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beweis es in zehn Fragen."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còn vững giới từ không? Chứng minh bằng mười câu nào."
           }
         }
       }
@@ -2128,6 +2288,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nhắc tôi lúc %@"
+          }
+        }
+      }
+    },
+    "Reminder to practise" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ans Üben erinnern"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhắc luyện tập"
+          }
+        }
+      }
+    },
+    "Reminder to write" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ans Schreiben erinnern"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhắc viết bài"
           }
         }
       }
@@ -2516,6 +2708,22 @@
         }
       }
     },
+    "Still remember it? A short round brings it back." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weißt du es noch? Eine kurze Runde hilft."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còn nhớ không? Luyện một lượt ngắn là nhớ lại ngay."
+          }
+        }
+      }
+    },
     "Streak: %lld days" : {
       "localizations" : {
         "de" : {
@@ -2608,6 +2816,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nói về trải nghiệm và kế hoạch"
+          }
+        }
+      }
+    },
+    "Ten questions, a few minutes. Ready when you are." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zehn Fragen, ein paar Minuten. Bereit, wenn du es bist."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mười câu, vài phút thôi. Luyện một lượt nhé?"
           }
         }
       }
@@ -2720,6 +2944,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chế độ màu"
+          }
+        }
+      }
+    },
+    "They are waiting for you. With “auf” and accusative, of course." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit „auf“ und Akkusativ, natürlich."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các giới từ đang chờ bạn. Tất nhiên là “auf” + Akkusativ."
+          }
+        }
+      }
+    },
+    "They come only on days when you haven't written or practised yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie kommen nur an Tagen, an denen du noch nicht geschrieben oder geübt hast."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ nhắc vào ngày bạn chưa viết hoặc chưa luyện."
           }
         }
       }
@@ -2998,6 +3254,22 @@
         }
       }
     },
+    "Want a daily reminder to practise?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Möchtest du täglich ans Üben erinnert werden?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn có muốn được nhắc luyện tập mỗi ngày không?"
+          }
+        }
+      }
+    },
     "Want a daily reminder to write?" : {
       "localizations" : {
         "de" : {
@@ -3062,6 +3334,118 @@
         }
       }
     },
+    "What are you looking forward to? Tell your notebook." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erzähl es deinem Notizbuch."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đang mong chờ điều gì? Kể cho cuốn sổ nghe đi."
+          }
+        }
+      }
+    },
+    "What are you thankful for today? One small thing is enough." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Kleinigkeit reicht."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn biết ơn điều gì? Một điều nhỏ thôi cũng được."
+          }
+        }
+      }
+    },
+    "What are your plans for tomorrow? Good practice for the future tense." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine gute Übung für das Futur."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngày mai bạn định làm gì? Tiện thể luyện thì tương lai."
+          }
+        }
+      }
+    },
+    "What did you eat today? Even a plain lunch makes a good entry." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch ein einfaches Mittagessen ist einen Eintrag wert."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn ăn gì? Bữa trưa bình thường cũng thành một bài hay."
+          }
+        }
+      }
+    },
+    "What did you learn today? Write it down before you forget it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib es auf, bevor du es vergisst."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn học được gì rồi? Viết lại kẻo quên nhé."
+          }
+        }
+      }
+    },
+    "What did you listen to or read today? Say if you liked it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib auch, ob es dir gefallen hat."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn nghe hay đọc gì? Viết xem bạn có thích không."
+          }
+        }
+      }
+    },
+    "What else would you like to do today? Writing counts too." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreiben zählt auch."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn còn muốn làm gì nữa? Viết bài cũng tính nhé."
+          }
+        }
+      }
+    },
     "What is stored" : {
       "localizations" : {
         "de" : {
@@ -3074,6 +3458,102 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dữ liệu được lưu"
+          }
+        }
+      }
+    },
+    "What made you laugh today? Tell it in German." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erzähl es auf Deutsch."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay điều gì làm bạn cười? Kể lại bằng tiếng Đức nhé."
+          }
+        }
+      }
+    },
+    "What surprised you today? Your notebook is curious." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Notizbuch ist neugierig."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay có gì làm bạn bất ngờ? Cuốn sổ đang tò mò đấy."
+          }
+        }
+      }
+    },
+    "What was hard today? Writing it down can help." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufschreiben kann helfen."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay có gì khó không? Viết ra có khi nhẹ lòng hơn."
+          }
+        }
+      }
+    },
+    "What was your best moment today? Keep it in two or three sentences." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte ihn in zwei, drei Sätzen fest."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khoảnh khắc vui nhất hôm nay là gì? Giữ lại bằng hai ba câu nhé."
+          }
+        }
+      }
+    },
+    "What would you do differently today? A good chance to use “würde”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine gute Gelegenheit für „würde“."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu làm lại hôm nay, bạn sẽ đổi gì? Dịp tốt để dùng “würde”."
+          }
+        }
+      }
+    },
+    "What's the weather like today? An easy way to start." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein leichter Anfang für deinen Eintrag."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thời tiết hôm nay thế nào? Mở bài kiểu này là dễ nhất."
           }
         }
       }
@@ -3110,7 +3590,70 @@
         }
       }
     },
-    "Wie war dein Tag?" : {},
+    "Where were you today? Describe one place." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreib einen Ort."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn đã đi đâu? Tả thử một nơi nhé."
+          }
+        }
+      }
+    },
+    "Which new word did you meet today? Use it in a sentence." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutz es gleich in einem Satz."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn gặp từ mới nào? Dùng thử trong một câu đi."
+          }
+        }
+      }
+    },
+    "Which preposition was it? You missed this one lately." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welche Präposition war das? Die hattest du neulich falsch."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đi với giới từ nào nhỉ? Gần đây bạn sai câu này."
+          }
+        }
+      }
+    },
+    "Who did you talk to today, and what about?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Und worüber habt ihr geredet?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay bạn đã nói chuyện với ai, về chuyện gì?"
+          }
+        }
+      }
+    },
     "Worth another look" : {
       "localizations" : {
         "de" : {

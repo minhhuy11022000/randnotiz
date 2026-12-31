@@ -104,7 +104,7 @@ Screens are grouped by flow. Each screen lists its purpose, components, and stat
 - Purpose: the main screen. Write or dictate today's German entry.
 - Components:
   - Header: today's date, streak count (small, not loud).
-  - Large text area with placeholder "Wie war dein Tag?".
+  - Large text area with a German question as placeholder, such as "Wie war dein Tag?". It changes every day (`WritingPrompt`) and is the same one the reminder asks.
   - Input method label: "Typed" or "Voice" (small, subtle).
   - Microphone button for dictation (secondary visual weight).
   - Primary button "Save" (main accent).
@@ -217,7 +217,7 @@ The Practice tab sits between Calendar and Trends. Its screens and Stitch prompt
 
 - Purpose: reminders, dictation, account, and privacy.
 - Components: grouped list.
-  - Reminders: time picker, on/off.
+  - Reminders: to write and to practise, each with on/off and a time picker.
   - Dictation: on/off, language (German, fixed for MVP).
   - Account: email, sign out, delete account (with confirmation).
   - Privacy: link to policy, what is stored, data export (later).
@@ -227,7 +227,7 @@ The Practice tab sits between Calendar and Trends. Its screens and Stitch prompt
 
 **F2. Reminder**
 
-- Purpose: set the daily reminder time. The reminder comes only on days without an entry.
+- Purpose: set the daily reminder time. The reminder comes only on days without an entry. A second one, to practise, comes only on days without practice and asks for words the user missed. Practice offers it once after a round.
 - Components: time picker, toggle, short explanation.
 - States: notifications permission denied (show how to enable).
 

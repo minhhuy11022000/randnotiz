@@ -1,5 +1,32 @@
 import Foundation
 
+/// The app's reminders. Each has its own switch and time.
+enum ReminderKind: CaseIterable, Sendable {
+    case writing
+    case practice
+
+    /// Starts the id of every notification of this kind.
+    var idPrefix: String {
+        switch self {
+        case .writing: "reminder-"
+        case .practice: "practice-"
+        }
+    }
+
+    /// Practice comes in the lunch break, well apart from writing in the evening.
+    var defaultTime: ReminderTime {
+        switch self {
+        case .writing: .evening
+        case .practice: ReminderTime(hour: 12, minute: 30)
+        }
+    }
+
+    init?(notificationID: String) {
+        guard let kind = Self.allCases.first(where: { notificationID.hasPrefix($0.idPrefix) }) else { return nil }
+        self = kind
+    }
+}
+
 /// The time of day of the reminder, in whatever time zone the phone is in.
 struct ReminderTime: Equatable, Sendable {
     let hour: Int
@@ -35,16 +62,16 @@ struct ReminderTime: Equatable, Sendable {
 /// Which days get a reminder.
 ///
 /// A repeating notification can't skip a single day, so each day gets its own. The
-/// list is renewed whenever the app opens or an entry is saved. After `dayCount`
+/// list is renewed whenever the app opens and after an entry or a practice round. After `dayCount`
 /// days without opening the app the reminders stop, rather than nag forever.
 enum ReminderPlan {
-    /// iOS keeps at most 64 waiting notifications per app.
+    /// iOS keeps at most 64 waiting notifications per app, and there are two reminders.
     static let dayCount = 30
 
-    /// The fire dates from now on. Today is left out once it has an entry or the time has passed.
+    /// The fire dates from now on. Today is left out once the user has written or practised, or the time has passed.
     static func fireDates(
         at time: ReminderTime,
-        wroteToday: Bool,
+        doneToday: Bool,
         now: Date,
         calendar: Calendar
     ) -> [Date] {
@@ -52,7 +79,7 @@ enum ReminderPlan {
         return (0..<dayCount).compactMap { offset in
             guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
             let date = time.date(on: day, calendar: calendar)
-            if offset == 0, wroteToday || date <= now { return nil }
+            if offset == 0, doneToday || date <= now { return nil }
             return date
         }
     }

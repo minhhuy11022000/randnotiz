@@ -3,7 +3,7 @@ import SwiftUI
 /// B1. Today: write today's German entry.
 struct TodayView: View {
     @Environment(\.services) private var services
-    @Environment(\.reminders) private var reminders
+    @Environment(\.writingReminder) private var reminder
     @Environment(\.scenePhase) private var scenePhase
     @State private var model: TodayViewModel?
 
@@ -26,14 +26,14 @@ struct TodayView: View {
         }
         .onChange(of: model?.lastEntryDay) { _, day in
             guard let day else { return }
-            Task { await reminders?.entryWritten(on: day) }
+            Task { await reminder?.markDone(on: day) }
         }
     }
 }
 
 private struct TodayContent: View {
     @Bindable var model: TodayViewModel
-    @Environment(\.reminders) private var reminders
+    @Environment(\.writingReminder) private var reminder
     @FocusState private var isEditorFocused: Bool
     @State private var reviewedEntry: Entry?
 
@@ -58,8 +58,8 @@ private struct TodayContent: View {
                 .padding(.horizontal, 4)
                 .padding(.bottom, 12)
             }
-            if case .saved = model.phase, let reminders, reminders.offersReminder {
-                ReminderOffer(model: reminders)
+            if case .saved = model.phase, let reminder, reminder.offersReminder {
+                ReminderOffer(model: reminder)
                     .padding(.bottom, 12)
             }
             actions
@@ -104,7 +104,7 @@ private struct TodayContent: View {
             } else {
                 if model.text.isEmpty {
                     // Pass the colour in: a foregroundStyle applied outside diaryText would lose to the one inside.
-                    diaryText(Text("Wie war dein Tag?"), color: Theme.Colors.secondaryText)
+                    diaryText(Text(verbatim: WritingPrompt.of(.now, calendar: .current).question), color: Theme.Colors.secondaryText)
                         .padding(Theme.Spacing.card)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)

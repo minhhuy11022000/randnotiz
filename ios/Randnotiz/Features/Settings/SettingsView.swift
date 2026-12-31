@@ -5,7 +5,8 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(\.services) private var services
     @Environment(\.auth) private var auth
-    @Environment(\.reminders) private var reminders
+    @Environment(\.writingReminder) private var writingReminder
+    @Environment(\.practiceReminder) private var practiceReminder
 
     @State private var confirmsDelete = false
     @State private var isDeleting = false
@@ -42,8 +43,8 @@ struct SettingsView: View {
                     Text("System follows your device's light or dark setting.")
                 }
 
-                if let reminders {
-                    ReminderSection(model: reminders)
+                if let writingReminder, let practiceReminder {
+                    ReminderSection(writing: writingReminder, practice: practiceReminder)
                 }
 
                 Section("Account") {

@@ -1,16 +1,23 @@
 import SwiftUI
 
+/// A tapped reminder. The id tells two taps on the same kind apart.
+struct ReminderTap: Equatable {
+    let id = UUID()
+    let kind: ReminderKind
+}
+
 struct RootTabView: View {
     enum Tab: Hashable {
         case today, calendar, practice, trends, settings
     }
 
-    @Environment(\.reminders) private var reminders
+    @Environment(\.writingReminder) private var writingReminder
+    @Environment(\.practiceReminder) private var practiceReminder
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
     @State private var tab = Tab.today
-    /// Goes up with every tapped reminder, which opens Today.
-    var reminderTaps = 0
+    /// Opens the tab it is about.
+    var reminderTap: ReminderTap?
 
     var body: some View {
         TabView(selection: $tab) {
@@ -31,14 +38,26 @@ struct RootTabView: View {
                 .tag(Tab.settings)
         }
         .tint(Theme.Colors.accent)
-        .onChange(of: reminderTaps) { tab = .today }
+        // Initial, because a tap can also start the app.
+        .onChange(of: reminderTap, initial: true) {
+            switch reminderTap?.kind {
+            case .writing: tab = .today
+            case .practice: tab = .practice
+            case nil: break
+            }
+        }
         .task(id: scenePhase) {
-            if scenePhase == .active { await reminders?.refresh() }
+            if scenePhase == .active { await refreshReminders() }
         }
         // Waiting reminders carry their text, so write them again in the new language.
         .onChange(of: language) {
-            Task { await reminders?.refresh() }
+            Task { await refreshReminders() }
         }
+    }
+
+    private func refreshReminders() async {
+        await writingReminder?.refresh()
+        await practiceReminder?.refresh()
     }
 }
 

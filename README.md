@@ -60,11 +60,13 @@ After every new migration, run the RLS tests in `backend/supabase/tests/rls_test
 
 To sign in on the simulator, open the magic link email on your Mac, copy the link, and run `xcrun simctl openurl booted "<link>"`.
 
-## Streak and daily reminder
+## Streak and daily reminders
 
 The streak counts days in a row with a saved entry, in the phone's time zone (`StreakCalculator`). It stays until the end of the next day; missing a whole day resets it to zero.
 
-The reminder uses local notifications, so it needs no push server or certificate (`ios/Randnotiz/Reminders/`). Every day gets its own notification, because a repeating one can't skip a day that already has an entry. The app renews the next 30 days whenever it opens or an entry is saved, so the reminders stop 30 days after the last visit. The time is also kept in `profiles.reminder_time` (`null` when off) and comes back after signing in again.
+There are two reminders, each with its own switch and time in Settings: to write (20:00) and to practise (12:30). Both use local notifications, so they need no push server or certificate (`ios/Randnotiz/Reminders/`). Every day gets its own notification, because a repeating one can't skip a day on which the user already wrote or practised. The app renews the next 30 days of each whenever it opens and after an entry or a round (iOS keeps at most 64), so the reminders stop 30 days after the last visit. The writing reminder asks another question each day (`WritingPrompt`), which is also the placeholder in Today. A new question needs its invitation in all three languages in `Localizable.xcstrings`. The writing time is also kept in `profiles.reminder_time` (`null` when off) and comes back after signing in again.
+
+The practice reminder asks for the most missed words of the last 30 days, without giving the answer (`PracticeReminderText`), with a general line every third day. Its switch and time are only on the phone, so they are gone after signing out.
 
 ## Deleting an account
 

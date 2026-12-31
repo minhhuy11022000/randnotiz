@@ -10,6 +10,8 @@ final class PracticeSession: Identifiable {
     /// Some answers of this visit are still only on the device.
     private(set) var hasUnsentAnswers = false
     private(set) var isLoadingRound = false
+    /// At least one question was answered in this visit.
+    private(set) var hasAnswered = false
     var notice: PracticeNotice?
 
     private let level: PracticeLevel
@@ -45,6 +47,7 @@ final class PracticeSession: Identifiable {
 
     func chooseDeterminer(_ choice: String) {
         guard !isPausing, let answer = round.chooseDeterminer(choice) else { return }
+        hasAnswered = true
         // Not tied to the screen: closing the round must not stop the save.
         saves.append(Task { [answers] in await answers.submit(answer) })
         pause()

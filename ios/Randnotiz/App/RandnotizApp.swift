@@ -6,7 +6,8 @@ struct RandnotizApp: App {
     @State private var services: AppServices
     /// `nil` when no Supabase project is configured. The app then runs on mock data without sign-in.
     @State private var auth: AuthModel?
-    @State private var reminders: ReminderModel
+    @State private var writingReminder: ReminderModel
+    @State private var practiceReminder: ReminderModel
     @State private var reminderTaps: ReminderTaps
     @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .system
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
@@ -22,7 +23,8 @@ struct RandnotizApp: App {
             _auth = State(initialValue: nil)
         }
         _services = State(initialValue: services)
-        _reminders = State(initialValue: ReminderModel(profiles: services.profiles))
+        _writingReminder = State(initialValue: ReminderModel(.writing(services.profiles)))
+        _practiceReminder = State(initialValue: ReminderModel(.practice(services.practice)))
         // Before launch ends, so a tap that starts the app arrives too.
         let taps = ReminderTaps()
         UNUserNotificationCenter.current().delegate = taps.handler
@@ -33,21 +35,26 @@ struct RandnotizApp: App {
         WindowGroup {
             Group {
                 if let auth {
-                    AuthGate(auth: auth, reminderTaps: reminderTaps.count)
+                    AuthGate(auth: auth, reminderTap: reminderTaps.latest)
                         .task { await auth.observe() }
                         .onChange(of: auth.state) {
-                            if auth.state == .signedOut { Task { await reminders.signedOut() } }
+                            guard auth.state == .signedOut else { return }
+                            Task {
+                                await writingReminder.signedOut()
+                                await practiceReminder.signedOut()
+                            }
                         }
                         .onOpenURL { url in
                             Task { await auth.handle(url) }
                         }
                 } else {
-                    RootTabView(reminderTaps: reminderTaps.count)
+                    RootTabView(reminderTap: reminderTaps.latest)
                 }
             }
             .environment(\.services, services)
             .environment(\.auth, auth)
-            .environment(\.reminders, reminders)
+            .environment(\.writingReminder, writingReminder)
+            .environment(\.practiceReminder, practiceReminder)
             .environment(\.locale, language.locale)
             .onAppear { appearance.apply() }
             .onChange(of: appearance) { appearance.apply() }
@@ -55,15 +62,15 @@ struct RandnotizApp: App {
     }
 }
 
-/// Counts tapped reminders. Keeps the notification delegate alive.
+/// Remembers the last tapped reminder. Keeps the notification delegate alive.
 @MainActor
 @Observable
 private final class ReminderTaps {
-    private(set) var count = 0
+    private(set) var latest: ReminderTap?
     @ObservationIgnored private(set) var handler: ReminderTapHandler?
 
     init() {
-        handler = ReminderTapHandler { [weak self] in self?.count += 1 }
+        handler = ReminderTapHandler { [weak self] kind in self?.latest = ReminderTap(kind: kind) }
     }
 }
 
@@ -71,7 +78,7 @@ private final class ReminderTaps {
 /// accepted, then the app. The mock build has no account, so it skips both.
 private struct AuthGate: View {
     let auth: AuthModel
-    let reminderTaps: Int
+    let reminderTap: ReminderTap?
     @Environment(\.services) private var services
 
     var body: some View {
@@ -84,7 +91,7 @@ private struct AuthGate: View {
             SignInView(auth: auth)
         case .signedIn(let userID, _):
             PrivacyGate(profiles: services.profiles, onSignOut: signOut) {
-                RootTabView(reminderTaps: reminderTaps)
+                RootTabView(reminderTap: reminderTap)
             }
             .id(userID)
         }

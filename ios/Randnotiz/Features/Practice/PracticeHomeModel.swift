@@ -133,9 +133,12 @@ final class PracticeHomeModel {
     }
 
     /// Refreshes the scores once the round's answers are saved.
-    func roundClosed() async {
+    @discardableResult
+    func roundClosed() async -> Bool {
+        let hasAnswered = lastSession?.hasAnswered ?? false
         await lastSession?.waitForSaves()
         lastSession = nil
         await load()
+        return hasAnswered
     }
 }
