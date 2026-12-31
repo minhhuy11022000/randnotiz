@@ -6,3 +6,7 @@ project_id = "randnotiz"
 # both legacy and new JWT signing keys. The gateway check is turned off so that
 # a project on the new keys does not reject valid users.
 verify_jwt = false
+
+[functions.check-sentences]
+# Checks the caller's token itself, like correct-entry.
+verify_jwt = false

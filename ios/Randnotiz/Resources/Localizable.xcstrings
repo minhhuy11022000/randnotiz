@@ -18,6 +18,22 @@
       }
     },
     "%lld" : {},
+    "%lld checks left today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute noch %lld Prüfungen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay còn %lld lượt chấm"
+          }
+        }
+      }
+    },
     "%lld corrections" : {
       "localizations" : {
         "de" : {
@@ -114,6 +130,22 @@
         }
       }
     },
+    "%lld of %lld sentences are good as they are" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld Sätzen sind so schon gut"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld câu đã ổn"
+          }
+        }
+      }
+    },
     "%lld of the last %lld correct" : {
       "localizations" : {
         "de" : {
@@ -158,6 +190,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld từ"
+          }
+        }
+      }
+    },
+    "%lld words to pick from" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Wörter zur Auswahl"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có %lld từ để rút"
+          }
+        }
+      }
+    },
+    "1 check left today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute noch 1 Prüfung"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay còn 1 lượt chấm"
           }
         }
       }
@@ -258,6 +322,22 @@
         }
       }
     },
+    "1 word to pick from" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Wort zur Auswahl"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có 1 từ để rút"
+          }
+        }
+      }
+    },
     "A bit of everything" : {
       "localizations" : {
         "de" : {
@@ -306,6 +386,22 @@
         }
       }
     },
+    "AI can be wrong, especially about what sounds natural." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI kann sich irren, besonders dabei, was natürlich klingt."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI có thể sai, nhất là về độ tự nhiên."
+          }
+        }
+      }
+    },
     "All topics" : {
       "localizations" : {
         "de" : {
@@ -334,6 +430,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thêm một lượt nữa"
+          }
+        }
+      }
+    },
+    "Another word" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderes Wort"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đổi từ khác"
           }
         }
       }
@@ -514,6 +626,38 @@
         }
       }
     },
+    "Check sentences" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sätze prüfen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chấm các câu"
+          }
+        }
+      }
+    },
+    "Check what counts as word and meaning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfen, was als Wort und Bedeutung zählt"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra ô nào là từ, ô nào là nghĩa"
+          }
+        }
+      }
+    },
     "Check your connection and try again." : {
       "localizations" : {
         "de" : {
@@ -546,6 +690,22 @@
         }
       }
     },
+    "Checking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geprüft"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang chấm"
+          }
+        }
+      }
+    },
     "Checking your entry" : {
       "localizations" : {
         "de" : {
@@ -558,6 +718,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đang kiểm tra bài của bạn"
+          }
+        }
+      }
+    },
+    "Choose Save to Files." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle „In Dateien sichern“."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn Lưu vào Tệp (Save to Files)."
           }
         }
       }
@@ -578,6 +754,22 @@
         }
       }
     },
+    "Choose the decks you want to practise." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Stapel, die du üben möchtest."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn deck bạn muốn luyện."
+          }
+        }
+      }
+    },
     "Choose the preposition" : {
       "localizations" : {
         "de" : {
@@ -594,6 +786,22 @@
         }
       }
     },
+    "Choose the right preposition and article." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die richtige Präposition und den Artikel."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn đúng giới từ và mạo từ."
+          }
+        }
+      }
+    },
     "Close" : {
       "localizations" : {
         "de" : {
@@ -606,6 +814,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đóng"
+          }
+        }
+      }
+    },
+    "Close without checking?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Prüfung schließen?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đóng mà không chấm?"
+          }
+        }
+      }
+    },
+    "Come back here and pick that file." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komm hierher zurück und wähle die Datei aus."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quay lại đây và chọn file đó."
           }
         }
       }
@@ -722,6 +962,22 @@
         }
       }
     },
+    "Couldn't check your sentences right now. They are still here, try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Sätze konnten gerade nicht geprüft werden. Sie sind noch da, versuch es gleich noch einmal."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa chấm được các câu của bạn. Câu vẫn còn đây, bạn thử lại sau một lát nhé."
+          }
+        }
+      }
+    },
     "Couldn't delete your account" : {
       "localizations" : {
         "de" : {
@@ -798,6 +1054,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không tải được phần tiến bộ. Bạn kiểm tra kết nối rồi thử lại nhé."
+          }
+        }
+      }
+    },
+    "Couldn't read this Anki file. Export it again and retry." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Anki-Datei ließ sich nicht lesen. Exportiere sie noch einmal und versuch es erneut."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không đọc được file Anki này. Bạn xuất lại rồi thử lần nữa nhé."
           }
         }
       }
@@ -1059,6 +1331,22 @@
         }
       }
     },
+    "Discard sentences" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sätze verwerfen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ các câu này"
+          }
+        }
+      }
+    },
     "Do you know the case now? Check it in a short round." : {
       "localizations" : {
         "de" : {
@@ -1203,6 +1491,22 @@
         }
       }
     },
+    "Everyone builds their cards differently. Tell Randnotiz where to look." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle bauen ihre Karten anders. Zeig Randnotiz, wo es nachsehen soll."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi người làm thẻ một kiểu. Hãy chỉ cho Randnotiz ô cần đọc."
+          }
+        }
+      }
+    },
     "Examples" : {
       "localizations" : {
         "de" : {
@@ -1311,6 +1615,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tính năng xuất thẻ ghi nhớ sẽ có trong bản cập nhật sau."
+          }
+        }
+      }
+    },
+    "For example: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Beispiel: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ví dụ: %@"
           }
         }
       }
@@ -1427,6 +1747,22 @@
         }
       }
     },
+    "Good" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gut"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốt"
+          }
+        }
+      }
+    },
     "Got it" : {
       "localizations" : {
         "de" : {
@@ -1507,6 +1843,38 @@
         }
       }
     },
+    "Import again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch einmal importieren"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập lại"
+          }
+        }
+      }
+    },
+    "Import from Anki" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Anki importieren"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập từ Anki"
+          }
+        }
+      }
+    },
     "In %lld entries in the last %lld days" : {
       "localizations" : {
         "de" : {
@@ -1519,6 +1887,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trong %1$lld bài, %2$lld ngày qua"
+          }
+        }
+      }
+    },
+    "In Anki on your iPhone, tap Add/Export below your decks, then Export to Share." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe in Anki auf dem iPhone unter deinen Stapeln auf Add/Export und dann auf Export to Share."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trong Anki trên iPhone, bấm Add/Export ở dưới danh sách deck, rồi chọn Export to Share."
           }
         }
       }
@@ -1619,6 +2003,22 @@
         }
       }
     },
+    "Keep writing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiterschreiben"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viết tiếp"
+          }
+        }
+      }
+    },
     "Language" : {
       "localizations" : {
         "de" : {
@@ -1683,6 +2083,22 @@
         }
       }
     },
+    "Meaning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedeutung"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nghĩa"
+          }
+        }
+      }
+    },
     "Missed %lld of %lld" : {
       "localizations" : {
         "de" : {
@@ -1699,6 +2115,22 @@
         }
       }
     },
+    "Mistakes from your journal to practise" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehler aus deinem Tagebuch zum Üben"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có lỗi trong nhật ký cần luyện"
+          }
+        }
+      }
+    },
     "Mixed" : {
       "localizations" : {
         "de" : {
@@ -1711,6 +2143,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tổng hợp"
+          }
+        }
+      }
+    },
+    "More natural" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natürlicher"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tự nhiên hơn"
           }
         }
       }
@@ -1747,6 +2195,22 @@
         }
       }
     },
+    "Needs work" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch üben"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cần sửa"
+          }
+        }
+      }
+    },
     "New" : {
       "localizations" : {
         "de" : {
@@ -1779,6 +2243,22 @@
         }
       }
     },
+    "New words in Anki? Export and import again. Your decks and progress stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Wörter in Anki? Exportiere und importiere noch einmal. Deine Auswahl und dein Fortschritt bleiben."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có từ mới trong Anki? Bạn xuất rồi nhập lại, deck đã chọn và tiến độ vẫn giữ nguyên."
+          }
+        }
+      }
+    },
     "Next" : {
       "localizations" : {
         "de" : {
@@ -1807,6 +2287,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tháng sau"
+          }
+        }
+      }
+    },
+    "No checks left today. New ones tomorrow." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute keine Prüfungen mehr. Morgen gibt es neue."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôm nay hết lượt chấm rồi. Mai lại có lượt mới."
           }
         }
       }
@@ -1887,6 +2383,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa có lỗi nào lặp lại. Làm tốt lắm."
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có"
           }
         }
       }
@@ -2148,6 +2660,38 @@
         }
       }
     },
+    "Practise the words you learn in Anki" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übe die Wörter, die du in Anki lernst"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luyện các từ bạn học trong Anki"
+          }
+        }
+      }
+    },
+    "Prepositions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Präpositionen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới từ"
+          }
+        }
+      }
+    },
     "Prepositions are easier with a little practice every day." : {
       "localizations" : {
         "de" : {
@@ -2240,6 +2784,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đọc toàn bộ chính sách quyền riêng tư"
+          }
+        }
+      }
+    },
+    "Reading your words" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Wörter werden gelesen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang đọc từ của bạn"
           }
         }
       }
@@ -2660,6 +3220,22 @@
         }
       }
     },
+    "Some mistakes to look at again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein paar Fehler zum Wiederholen"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có câu sai cần ôn"
+          }
+        }
+      }
+    },
     "Some punctuation changes may come from voice input." : {
       "localizations" : {
         "de" : {
@@ -2688,6 +3264,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lỗi khác"
+          }
+        }
+      }
+    },
+    "Sounds natural" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klingt natürlich"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Độ tự nhiên"
+          }
+        }
+      }
+    },
+    "Spelling and grammar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtschreibung und Grammatik"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chính tả và ngữ pháp"
           }
         }
       }
@@ -2948,6 +3556,22 @@
         }
       }
     },
+    "There are no cards in this file." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In dieser Datei sind keine Karten."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File này không có thẻ nào."
+          }
+        }
+      }
+    },
     "They are waiting for you. With “auf” and accusative, of course." : {
       "localizations" : {
         "de" : {
@@ -3009,6 +3633,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không tìm thấy bài viết này."
+          }
+        }
+      }
+    },
+    "This isn't an Anki file. Its name should end in .colpkg or .apkg." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist keine Anki-Datei. Der Name sollte auf .colpkg oder .apkg enden."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây không phải file Anki. Tên file phải có đuôi .colpkg hoặc .apkg."
           }
         }
       }
@@ -3202,6 +3842,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dùng email khác"
+          }
+        }
+      }
+    },
+    "Use your own words from Anki. AI checks what you write." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit deinen eigenen Wörtern aus Anki. Eine KI prüft, was du schreibst."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng từ của bạn trong Anki. AI chấm câu bạn viết."
           }
         }
       }
@@ -3654,6 +4310,54 @@
         }
       }
     },
+    "Word" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wort"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ"
+          }
+        }
+      }
+    },
+    "Word and meaning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wort und Bedeutung"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ và nghĩa"
+          }
+        }
+      }
+    },
+    "Words with a mistake come back in a later round." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wörter mit einem Fehler kommen in einer späteren Runde wieder."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ nào đặt câu còn sai sẽ quay lại ở lượt sau."
+          }
+        }
+      }
+    },
     "Worth another look" : {
       "localizations" : {
         "de" : {
@@ -3666,6 +4370,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nên xem lại"
+          }
+        }
+      }
+    },
+    "Write 5 sentences" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib 5 Sätze"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt 5 câu"
+          }
+        }
+      }
+    },
+    "Write a sentence with" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib einen Satz mit"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt câu với"
+          }
+        }
+      }
+    },
+    "Write a sentence with 5 of your words. AI then checks spelling, meaning and how natural it sounds." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib je einen Satz mit 5 deiner Wörter. Danach prüft eine KI Rechtschreibung, Bedeutung und wie natürlich er klingt."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt câu với 5 từ của bạn, mỗi từ một câu. Sau đó AI chấm chính tả, ngữ nghĩa và độ tự nhiên."
           }
         }
       }
@@ -3699,6 +4451,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mỗi ngày viết một bài bằng tiếng Đức. Lỗi được sửa nhẹ nhàng ngay bên lề."
+          }
+        }
+      }
+    },
+    "Write sentences" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sätze schreiben"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt câu"
           }
         }
       }
@@ -3751,22 +4519,6 @@
         }
       }
     },
-    "You get two corrections a day. This one is for your text before the edit." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du bekommst zwei Korrekturen pro Tag. Diese gehört zu deinem Text vor der Bearbeitung."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mỗi ngày bạn được sửa bài hai lần. Phần sửa này là cho bài trước khi bạn chỉnh sửa."
-          }
-        }
-      }
-    },
     "You get two corrections a day, so finish your entry before you save." : {
       "localizations" : {
         "de" : {
@@ -3779,6 +4531,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mỗi ngày bạn được sửa bài hai lần, nên hãy viết xong rồi mới lưu nhé."
+          }
+        }
+      }
+    },
+    "You get two corrections a day. This one is for your text before the edit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bekommst zwei Korrekturen pro Tag. Diese gehört zu deinem Text vor der Bearbeitung."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi ngày bạn được sửa bài hai lần. Phần sửa này là cho bài trước khi bạn chỉnh sửa."
           }
         }
       }
@@ -3811,6 +4579,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bạn viết"
+          }
+        }
+      }
+    },
+    "You've used all checks for today. New ones come tomorrow." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast alle Prüfungen für heute verbraucht. Morgen gibt es neue."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã dùng hết lượt chấm hôm nay. Mai lại có lượt mới."
           }
         }
       }
@@ -3875,6 +4659,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Câu trả lời của bạn đã được lưu trên máy này và sẽ đồng bộ sau."
+          }
+        }
+      }
+    },
+    "Your decks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Stapel"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deck của bạn"
           }
         }
       }
@@ -3971,6 +4771,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kết quả sẽ hiện ở đây sau lượt luyện tập đầu tiên."
+          }
+        }
+      }
+    },
+    "Your sentence" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Satz"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câu của bạn"
+          }
+        }
+      }
+    },
+    "Your sentences aren't saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Sätze werden nicht gespeichert."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các câu của bạn sẽ không được lưu."
+          }
+        }
+      }
+    },
+    "Your words stay on this device. When you have sentences checked, those words and sentences are sent to an AI service." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Wörter bleiben auf diesem Gerät. Wenn du Sätze prüfen lässt, werden diese Wörter und Sätze an einen KI-Dienst gesendet."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ của bạn chỉ nằm trên máy này. Khi bạn cho chấm câu, các từ và câu đó được gửi tới một dịch vụ AI."
           }
         }
       }

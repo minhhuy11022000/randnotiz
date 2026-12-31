@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A100000000000000000000B0 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A100000000000000000000B2 /* Supabase */; };
+		A100000000000000000000C0 /* libzstd in Frameworks */ = {isa = PBXBuildFile; productRef = A100000000000000000000C2 /* libzstd */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -48,6 +49,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A100000000000000000000B0 /* Supabase in Frameworks */,
+				A100000000000000000000C0 /* libzstd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +114,7 @@
 			name = Randnotiz;
 			packageProductDependencies = (
 				A100000000000000000000B2 /* Supabase */,
+				A100000000000000000000C2 /* libzstd */,
 			);
 			productName = Randnotiz;
 			productReference = A10000000000000000000030 /* Randnotiz.app */;
@@ -172,6 +175,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				A100000000000000000000B1 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				A100000000000000000000C1 /* XCRemoteSwiftPackageReference "zstd" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A10000000000000000000003 /* Products */;
@@ -502,6 +506,16 @@
 			traits = (
 			);
 		};
+		A100000000000000000000C1 /* XCRemoteSwiftPackageReference "zstd" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/facebook/zstd";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.5.7;
+			};
+			traits = (
+			);
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -509,6 +523,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A100000000000000000000B1 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Supabase;
+		};
+		A100000000000000000000C2 /* libzstd */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A100000000000000000000C1 /* XCRemoteSwiftPackageReference "zstd" */;
+			productName = libzstd;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

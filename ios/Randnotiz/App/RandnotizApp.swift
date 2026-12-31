@@ -9,6 +9,7 @@ struct RandnotizApp: App {
     @State private var writingReminder: ReminderModel
     @State private var practiceReminder: ReminderModel
     @State private var reminderTaps: ReminderTaps
+    @State private var ankiInbox = AnkiInbox()
     @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .system
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
 
@@ -44,9 +45,6 @@ struct RandnotizApp: App {
                                 await practiceReminder.signedOut()
                             }
                         }
-                        .onOpenURL { url in
-                            Task { await auth.handle(url) }
-                        }
                 } else {
                     RootTabView(reminderTap: reminderTaps.latest)
                 }
@@ -55,7 +53,15 @@ struct RandnotizApp: App {
             .environment(\.auth, auth)
             .environment(\.writingReminder, writingReminder)
             .environment(\.practiceReminder, practiceReminder)
+            .environment(\.ankiInbox, ankiInbox)
             .environment(\.locale, language.locale)
+            .onOpenURL { url in
+                if url.isFileURL {
+                    ankiInbox.file = url
+                } else if let auth {
+                    Task { await auth.handle(url) }
+                }
+            }
             .onAppear { appearance.apply() }
             .onChange(of: appearance) { appearance.apply() }
         }

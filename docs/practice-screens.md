@@ -10,6 +10,8 @@ Part 1 is for running Stitch. Part 2 is the detail for checking the output and b
 
 **Changed after the first designs (Dylan, 2026-12-24 and 2026-12-25):** a wrong preposition is no longer corrected before the article step, wrong words are struck through in red, only the corrected word is yellow, and a word the learner got right is semibold blue. The prompts below include this. The PNG files for P3b, P3c, P3d and P5 in `docs/design/` show the old look until they are exported again.
 
+**New since 2026-12-31:** the tab opens with a card for each kind of practice, and P1 below is the screen behind "Prepositions". The screens for "Write sentences" use the existing design system and have no Stitch designs yet ([plan](plans/3-sentence-practice.md)).
+
 # Part 1: Stitch
 
 ## 1. How to run it

@@ -13,9 +13,11 @@ struct RootTabView: View {
 
     @Environment(\.writingReminder) private var writingReminder
     @Environment(\.practiceReminder) private var practiceReminder
+    @Environment(\.ankiInbox) private var ankiInbox
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .deviceDefault()
     @State private var tab = Tab.today
+    @State private var practicePath: [PracticeRoute] = []
     /// Opens the tab it is about.
     var reminderTap: ReminderTap?
 
@@ -27,7 +29,7 @@ struct RootTabView: View {
             CalendarView()
                 .tabItem { Label("Calendar", systemImage: "calendar") }
                 .tag(Tab.calendar)
-            PracticeView()
+            PracticeView(path: $practicePath)
                 .tabItem { Label("Practice", systemImage: "graduationcap") }
                 .tag(Tab.practice)
             TrendsView()
@@ -42,9 +44,17 @@ struct RootTabView: View {
         .onChange(of: reminderTap, initial: true) {
             switch reminderTap?.kind {
             case .writing: tab = .today
-            case .practice: tab = .practice
+            case .practice:
+                tab = .practice
+                practicePath = [.prepositions]
             case nil: break
             }
+        }
+        // An Anki file shared with the app. The sentences screen takes it from there.
+        .onChange(of: ankiInbox?.file, initial: true) { _, file in
+            guard file != nil else { return }
+            tab = .practice
+            practicePath = [.sentences]
         }
         .task(id: scenePhase) {
             if scenePhase == .active { await refreshReminders() }

@@ -11,6 +11,10 @@ struct AppServices: Sendable {
     let practice: any PracticeRepository
     /// Saves practice answers, also after a lost connection.
     let practiceAnswers: PracticeAnswerSync
+    /// Checks the sentences written in Practice.
+    let sentenceChecks: any SentenceCheckService
+    /// The words imported from Anki, on this device only.
+    let sentences: SentenceStore
     /// Set only when running on mock data, for the developer switches in Settings.
     let mockBackend: MockBackend?
 
@@ -25,12 +29,18 @@ struct AppServices: Sendable {
             profiles: backend,
             practice: backend,
             practiceAnswers: PracticeAnswerSync(repository: backend, store: .standard),
+            sentenceChecks: SupabaseSentenceCheckService(client: client),
+            sentences: .standard,
             mockBackend: nil
         )
     }
 
     /// In-memory mock data. Used when no Supabase project is configured, and in previews and tests.
-    static func mock(options: MockBackend.Options = .init(), seeded: Bool = true) -> AppServices {
+    static func mock(
+        options: MockBackend.Options = .init(),
+        seeded: Bool = true,
+        sentences: SentenceStore? = nil
+    ) -> AppServices {
         let backend = MockBackend(options: options, seeded: seeded)
         // Its own file for every mock, so previews and tests don't share answers.
         let pending = PendingAnswerStore(
@@ -43,6 +53,10 @@ struct AppServices: Sendable {
             profiles: backend,
             practice: backend,
             practiceAnswers: PracticeAnswerSync(repository: backend, store: pending),
+            sentenceChecks: MockSentenceChecker(latency: options.latency, isOffline: options.simulatePracticeOffline),
+            sentences: sentences ?? SentenceStore(
+                directory: .temporaryDirectory.appending(path: "sentences-mock-\(UUID().uuidString)")
+            ),
             mockBackend: backend
         )
     }
@@ -57,4 +71,6 @@ extension EnvironmentValues {
     @Entry var writingReminder: ReminderModel? = nil
     /// `nil` in previews.
     @Entry var practiceReminder: ReminderModel? = nil
+    /// `nil` in previews.
+    @Entry var ankiInbox: AnkiInbox? = nil
 }

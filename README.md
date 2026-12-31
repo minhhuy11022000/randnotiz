@@ -136,6 +136,26 @@ deno test --allow-read . ../_shared
 
 The tests use a fake store and a scripted model, so they need no network or keys.
 
+## Sentences with Anki words
+
+"Write sentences" in the Practice tab takes words from an Anki export and has the learner's sentences checked by AI. How it works and why: [docs/plans/3-sentence-practice.md](docs/plans/3-sentence-practice.md).
+
+To deploy, from `backend/`, in this order. It uses the same `GROQ_API_KEY` secret as `correct-entry`:
+
+```sh
+supabase db push --remote                          # migration 0017
+supabase functions deploy check-sentences
+```
+
+Each person gets 3 checks a day. To test again on the same day:
+
+```sql
+delete from public.sentence_check_turns
+where user_id = (select id from auth.users where email = '<your email>');
+```
+
+Tests: `cd backend/supabase/functions/check-sentences && deno test --allow-read .`, and `backend/supabase/tests/sentence_check_test.sql`, which runs like `rls_test.sql`.
+
 ## Practice questions
 
 The Practice tab (see `docs/plans/2-practice-tab-spec.md`) takes its questions from `public.practice_questions`. They are written in `backend/practice/questions-v1.txt` (400, migration `0007`), `questions-v2.txt` (230 for more verbs, migration `0008`) and `questions-v3.txt` (52 for nouns, migration `0010`). This checks the newest file and rebuilds its migration:
