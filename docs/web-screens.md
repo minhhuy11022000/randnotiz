@@ -1,6 +1,6 @@
 # Randnotiz: Web Screens (for Google Stitch)
 
-Status: prompts ready, nothing designed or built yet
+Status: W1 and the sign-in screens (W2–W2f) designed in Stitch, the rest not yet; nothing built
 Last updated: 2027-01-02
 Companion to: [randnotiz-screens.md](randnotiz-screens.md) and [practice-screens.md](practice-screens.md) (the iPhone screens, with every state and text)
 
