@@ -14,7 +14,8 @@ Dylan has not decided these yet. Each is easy to change before the design starts
 |---|---|
 | Computer first, and usable on a phone | Phone first: start with section 7 instead of W1 |
 | No daily reminders and no import of Anki files in the first version | Add reminders to W14 and the import to W13 |
-| People can create an account on the web, with the same privacy notice as in the app | Remove "New here?" from W2, and W3 |
+| People can create an account on the web, with the same privacy notice as in the app | Remove "New here?" from W2, and W2b and W3 |
+| Sign-in with email and password, with Apple, or with an email link as now. No username | With a username: change the label in W2 to "Email or username" and add a username field to W2b |
 | No dictation, flashcard export or paid plan, because the app doesn't have them yet | Add them when the app has them |
 
 ## 1. How to run it
@@ -123,6 +124,8 @@ in secondary text. Keep everything else. Calm, not a warning.
 
 ## 3. Sign in and privacy
 
+The app still signs in with an email link only. Passwords and Apple come later (Dylan, 2027-01-02), but the design has them from the start. People who have an account now have no password yet, so the email link stays.
+
 **W2: Sign in**
 
 ```
@@ -133,20 +136,67 @@ system. No sidebar. One column, 400 px wide, centred on the cream background.
 - Secondary text: "Write one entry a day in German. Get gentle corrections in
   the margin."
 - Label "Email" and an input with the placeholder "you@example.com".
-- Full-width primary button "Send link".
-- Small secondary text: "We'll email you a sign-in link. No password needed.
-  New here? The same link creates your account."
+- Label "Password", with the text link "Forgot password?" on the right of the
+  same line, and a password input with an eye icon inside on the right.
+- Full-width primary button "Sign in", 48 px high.
+- A thin line with the word "or" in the middle, in secondary text.
+- Full-width button "Sign in with Apple", 48 px high, radius 12: black with the
+  white Apple logo and white text. This is the only black element in the app.
+- A quiet text link, centred: "Email me a sign-in link instead".
+- At the bottom, secondary text "New here?" and the text link "Create an
+  account".
 
-No image, no second column, no social login buttons.
+No image, no second column, no other sign-in services.
 ```
 
-**W2b, link sent** (select W2):
+**W2b, create an account** (select W2):
 
 ```
-Replace the input, the button and the small text with one card: an envelope
-icon, the title "Check your inbox", the text "We sent a link to
-anna@example.com. Open it in this browser to sign in." and a text link "Use a
-different email". Keep the rest.
+Show the page for a new account. Keep the layout. The secondary text says
+"Create your account. It's the same one in the iPhone app." The password field
+has no "Forgot password?" link, and below it the small secondary text "At least 8
+characters". The primary button says "Create account", the black button "Sign up
+with Apple". Remove the link "Email me a sign-in link instead". At the bottom:
+"Already have an account?" and the text link "Sign in".
+```
+
+**W2c, wrong password** (select W2):
+
+```
+Show the page after a failed sign-in. The email stays filled in with
+"anna@example.com", the password is empty and has a 2 px accent border. Between
+the password input and the primary button is a small box, #EAE6DC, radius 12,
+with the text "That email and password don't match. Try again, or get a sign-in
+link by email." Keep everything else. No red and no warning icon.
+```
+
+**W2d, check your inbox** (select W2):
+
+```
+Replace everything below the secondary text with one card: an envelope icon, the
+title "Check your inbox", the text "We sent a link to anna@example.com. Open it
+in this browser to sign in." and a text link "Use a different email". Keep the
+name and the secondary text.
+```
+
+W2d is also shown after creating an account ("Open it in this browser to confirm your email.") and after asking for a new password ("If there is an account for anna@example.com, we sent it a link to set a new password.").
+
+**W2e, forgot password** (select W2):
+
+```
+Replace everything below the name "Randnotiz" with: a text link "Sign in" with a
+back arrow, the serif title "Forgot your password?", the secondary text "Enter
+your email and we'll send you a link to set a new one.", the label "Email" with
+an input, and the full-width primary button "Send link". No Apple button.
+```
+
+**W2f, new password** (select W2e):
+
+```
+Show the page that opens from the link in the email. No back link. Serif title
+"Set a new password", label "New password", a password input with an eye icon,
+the small secondary text "At least 8 characters", and the full-width primary
+button "Save and sign in".
 ```
 
 **W3: Privacy notice**
@@ -533,14 +583,26 @@ left and control on the right:
 - "Interface language": a select with "English". Below the card, small: "New
   corrections are explained in this language too."
 - "Appearance": a segmented control "System" (selected), "Light", "Dark".
-- "Account": "Email" / "anna@example.com". A row "Sign out". A row "Delete
-  account" in normal text, not red.
+- "Account": "Email" / "anna@example.com". "Password" / text button "Change".
+  "Sign in with Apple" / "Not connected" in secondary text and a text button
+  "Connect". A row "Sign out". A row "Delete account" in normal text, not red.
 - "Privacy": "What is stored" / "Entries and corrections". Below the card,
   small: "Your entries are stored on our server. When you save, the text is sent
   to an AI service for correction."
 ```
 
-**W14b, delete account** (select W14):
+**W14b, change the password** (select W14):
+
+```
+Open a dialog, 440 px wide, centred over the dimmed page. Serif title "Change
+your password", label "New password", a password input with an eye icon, the small
+secondary text "At least 8 characters", and right aligned a quiet "Cancel" and
+the primary button "Save".
+```
+
+For an account without a password, the row says "Not set" with the button "Set a password", and the dialog has the same title as the button.
+
+**W14c, delete account** (select W14):
 
 ```
 Open a dialog, 440 px wide, centred over the dimmed page. Title "Delete your
@@ -551,7 +613,7 @@ button "Delete account". No red.
 
 ## 7. Phone width
 
-For the finished screens W1, W1c, W4, W5, W7, W8, W10 and W14, one at a time:
+For the finished screens W1, W1c, W2, W4, W5, W7, W8, W10 and W14, one at a time:
 
 ```
 Show this page at phone width, 390 px. Same content, text and design system.
@@ -571,7 +633,8 @@ Show this page in dark mode. Do not change the layout or text. Background
 #1E2630, cards #2A3441, hover #323D4A, borders #3A4552, text #E8E4DA, secondary
 text #A9B2BC, accent #7FA7CC with dark text #1E2630 on filled buttons.
 Corrected words #F3E6B3 on #4A4126. Struck-through red words #F28B82. Chart
-lines #7FA7CC, #9DBFA0, #D6B47E. No pure black, no other red.
+lines #7FA7CC, #9DBFA0, #D6B47E. A "Sign in with Apple" button is white with a
+black logo and black text. No pure black elsewhere, no other red.
 ```
 
 ## 9. Checklist for each Stitch output
@@ -579,7 +642,8 @@ lines #7FA7CC, #9DBFA0, #D6B47E. No pure black, no other red.
 - [ ] The sidebar is the same on every page: same width, items, order and icons.
 - [ ] German text is exactly as written, with umlauts and ß.
 - [ ] Headings in Source Serif 4, everything else in Source Sans 3.
-- [ ] At most one filled button. None while a question is open.
+- [ ] At most one filled button, apart from the Apple button. None while a question is open.
+- [ ] The Apple button is as large as "Sign in", visible without scrolling, and says only "Sign in with Apple" or "Sign up with Apple" ([Apple's rules](https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple)). The built page uses Apple's own logo file, not the one Stitch draws.
 - [ ] Red only for a wrong word in Practice, struck through. Journal mistakes are struck through in grey.
 - [ ] Yellow covers only the corrected words.
 - [ ] Right and wrong differ by icon and words, not only by colour.
