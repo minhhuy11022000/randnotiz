@@ -15,7 +15,6 @@ Dylan has not decided these yet. Each is easy to change before the design starts
 | Computer first, and usable on a phone | Phone first: start with section 7 instead of W1 |
 | No daily reminders and no import of Anki files in the first version | Add reminders to W14 and the import to W13 |
 | People can create an account on the web, with the same privacy notice as in the app | Remove "New here?" from W2, and W2b and W3 |
-| Sign-in with email and password, with Apple, or with an email link as now. No username | With a username: change the label in W2 to "Email or username" and add a username field to W2b |
 | No dictation, flashcard export or paid plan, because the app doesn't have them yet | Add them when the app has them |
 
 ## 1. How to run it
@@ -124,7 +123,7 @@ in secondary text. Keep everything else. Calm, not a warning.
 
 ## 3. Sign in and privacy
 
-The app still signs in with an email link only. Passwords and Apple come later (Dylan, 2027-01-02), but the design has them from the start. People who have an account now have no password yet, so the email link stays.
+The app still signs in with an email link only. Email with password, and Apple, come later, but the design has them from the start. There are no usernames (decided by Dylan, 2027-01-02). People who have an account now have no password yet, so the email link stays.
 
 **W2: Sign in**
 

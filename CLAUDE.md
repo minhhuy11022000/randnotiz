@@ -95,7 +95,7 @@ Where the current files go: `App.tsx`, `main.tsx` → `app/`; `SignIn.tsx` → `
 
 ### Sign-in
 
-Now: email link only, on both the app and the page. Planned, not built: email with password, and Apple. The email link stays, because existing accounts have no password. Whether people also get a username is not decided.
+Now: email link only, on both the app and the page. Planned, not built: email with password, and Apple. The email link stays, because existing accounts have no password. No usernames.
 
 - Keep every sign-in method inside `features/auth` (web), and `AuthModel` and `Features/Auth` (iOS). Everything else only knows the signed-in user's id, so a new method needs no change in tables, RLS or `data/`.
 - Supabase Auth stores and checks passwords. Never add a password column or log a password.
