@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import OSLog
 
 /// State of the "Write sentences" home screen: the imported words, the chosen decks and the round.
 @MainActor
@@ -26,15 +27,24 @@ final class SentenceHomeModel {
 
     private let store: SentenceStore
     private let service: any SentenceCheckService
+    private let ankiSync: any AnkiSyncService
     private let now: () -> Date
 
-    init(store: SentenceStore, service: any SentenceCheckService, now: @escaping () -> Date = { .now }) {
+    init(
+        store: SentenceStore,
+        service: any SentenceCheckService,
+        ankiSync: any AnkiSyncService = MockAnkiSync(),
+        now: @escaping () -> Date = { .now }
+    ) {
         self.store = store
         self.service = service
+        self.ankiSync = ankiSync
         self.now = now
     }
 
     var hasWords: Bool { !decks.isEmpty }
+    /// The words came from the computer, not from a file.
+    var isSynced: Bool { progress.syncedVersion != nil }
     var canStart: Bool { !words.isEmpty && checksLeft != 0 && !isImporting }
     /// The note types whose fields the learner can change.
     var noteTypes: [AnkiPackage.NoteType] { library.noteTypes(in: progress.decks) }
@@ -45,7 +55,22 @@ final class SentenceHomeModel {
             show(stored.library, stored.progress)
             isLoaded = true
         }
+        await pullSync()
         if let left = await service.checksLeft() { checksLeft = left }
+    }
+
+    /// Takes over words synced from the computer since the last time. Without a connection the
+    /// stored words stay.
+    private func pullSync() async {
+        do {
+            guard let sync = try await ankiSync.fetch(newerThan: progress.syncedVersion) else { return }
+            // After a sign-out the words must not come back, and a file being read goes first.
+            guard !Task.isCancelled, !isImporting else { return }
+            let synced = try await store.apply(sync)
+            show(synced.library, synced.progress)
+        } catch {
+            Logger.supabase.error("Anki sync failed: \(String(reflecting: type(of: error)), privacy: .public)")
+        }
     }
 
     // MARK: Import

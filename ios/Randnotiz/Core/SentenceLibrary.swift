@@ -32,7 +32,7 @@ struct WordFields: Codable, Hashable, Sendable {
     }
 }
 
-/// The words imported from Anki. Stays on this device.
+/// The words from Anki, out of a file or synced from the computer. `web/src/anki.ts` builds the same JSON.
 struct SentenceLibrary: Codable, Equatable, Sendable {
     struct Note: Codable, Equatable, Sendable {
         let id: String
@@ -64,7 +64,7 @@ struct SentenceLibrary: Codable, Equatable, Sendable {
     /// the decks it contains.
     mutating func add(_ package: AnkiPackage, isWholeCollection: Bool) {
         let imported = package.notes.map { note in
-            Note(id: note.guid, noteType: note.noteType, deck: note.deck, fields: note.fields.map(AnkiText.plain))
+            Note(id: note.id, noteType: note.noteType, deck: note.deck, fields: note.fields.map(AnkiText.plain))
         }
         if isWholeCollection {
             notes = imported
@@ -128,6 +128,8 @@ struct SentenceProgress: Codable, Equatable, Sendable {
     /// By word id.
     var practised: [String: Practised] = [:]
     var importedAt: Date?
+    /// The last sync from the computer that this device has taken over.
+    var syncedVersion: String?
 
     func fields(of type: AnkiPackage.NoteType) -> WordFields {
         if let choice = fieldChoices[type.id], type.fields.indices.contains(choice.word) { return choice }

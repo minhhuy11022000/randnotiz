@@ -16,7 +16,7 @@ extension SentenceStore {
             AnkiPackage(
                 noteTypes: [.init(id: 1, name: "Vokabel", fields: ["Wort", "Bedeutung"])],
                 notes: notes.enumerated().map { index, note in
-                    .init(guid: "preview-\(index)", noteType: 1, deck: note.0, fields: [note.1, note.2])
+                    .init(id: "preview-\(index)", noteType: 1, deck: note.0, fields: [note.1, note.2])
                 }
             ),
             isWholeCollection: true

@@ -47,6 +47,24 @@ actor SentenceStore {
         return (library, progress)
     }
 
+    /// Takes over the words synced from the computer. They replace all others. Progress stays.
+    func apply(_ sync: AnkiSync, now: Date = .now) throws -> (library: SentenceLibrary, progress: SentenceProgress) {
+        let old = load().library
+        var progress = load().progress
+        let decks = Set(sync.library.decks.map(\.name))
+        // The learner has just chosen these decks on the computer, so new ones are ticked here too.
+        progress.decks = progress.decks.intersection(decks).union(decks.subtracting(old.decks.map(\.name)))
+        // Words from a file are often the whole collection, where no deck is new.
+        if progress.decks.isEmpty { progress.decks = decks }
+        progress.importedAt = now
+        progress.syncedVersion = sync.version
+
+        try Self.write(sync.library, to: libraryFile)
+        loaded = (sync.library, progress)
+        save(progress)
+        return (sync.library, progress)
+    }
+
     func save(_ progress: SentenceProgress) {
         let library = load().library
         loaded = (library, progress)

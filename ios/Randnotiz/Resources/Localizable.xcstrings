@@ -2316,6 +2316,22 @@
         }
       }
     },
+    "New words in Anki? Sync again on your computer, then pull down here. Your progress stays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Wörter in Anki? Synchronisiere noch einmal am Computer und zieh dann hier nach unten. Dein Fortschritt bleibt."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có từ mới trong Anki? Bạn sync lại trên máy tính rồi kéo màn hình này xuống. Tiến độ vẫn giữ nguyên."
+          }
+        }
+      }
+    },
     "Next" : {
       "localizations" : {
         "de" : {

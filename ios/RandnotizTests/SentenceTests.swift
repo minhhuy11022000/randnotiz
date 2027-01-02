@@ -11,7 +11,7 @@ struct AnkiImportTests {
         let basic = try #require(package.noteTypes.first { $0.id == package.notes[0].noteType })
         #expect(basic.name == "Basic")
         #expect(basic.fields == ["Front", "Back"])
-        #expect(Set(package.notes.map(\.guid)).count == 3)
+        #expect(Set(package.notes.map(\.id)).count == 3)
     }
 
     @Test func bothFormatsGiveTheSameNotes() throws {
@@ -61,10 +61,10 @@ struct AnkiImportTests {
 }
 
 struct SentenceLibraryTests {
-    private func package(_ notes: [(guid: String, deck: String, word: String)]) -> AnkiPackage {
+    private func package(_ notes: [(id: String, deck: String, word: String)]) -> AnkiPackage {
         AnkiPackage(
             noteTypes: [.init(id: 1, name: "Basic", fields: ["Front", "Back"])],
-            notes: notes.map { .init(guid: $0.guid, noteType: 1, deck: $0.deck, fields: [$0.word, "meaning"]) }
+            notes: notes.map { .init(id: $0.id, noteType: 1, deck: $0.deck, fields: [$0.word, "meaning"]) }
         )
     }
 
@@ -150,6 +150,71 @@ struct SentenceLibraryTests {
 
         await again.clear()
         #expect(await SentenceStore(directory: directory).load().library.notes.isEmpty)
+    }
+}
+
+struct AnkiSyncTests {
+    /// As the page in `web/` writes it and PostgREST returns it.
+    private func sync(_ version: String, decks: [String]) throws -> AnkiSync {
+        let notes = decks.enumerated().map { index, deck in
+            #"{"id":"\#(index + 1)","noteType":1483883011648,"deck":"\#(deck)","fields":["Wort \#(index)","word"]}"#
+        }
+        let json = """
+            {"synced_at":"\(version)","library":{"notes":[\(notes.joined(separator: ","))],
+            "noteTypes":[{"id":1483883011648,"name":"Basic","fields":["Front","Back"]}]}}
+            """
+        let row = try JSONDecoder().decode(AnkiSyncRow.self, from: Data(json.utf8))
+        return AnkiSync(version: row.syncedAt, library: row.library)
+    }
+
+    private func store() -> SentenceStore {
+        SentenceStore(directory: .temporaryDirectory.appending(path: "sync-\(UUID().uuidString)"))
+    }
+
+    @Test func newDecksAreTickedAndProgressStays() async throws {
+        let store = store()
+        var (library, progress) = try await store.apply(sync("1", decks: ["A", "B"]))
+        #expect(progress.decks == ["A", "B"])
+        #expect(progress.syncedVersion == "1")
+        #expect(library.words(for: progress).map(\.text) == ["Wort 0", "Wort 1"])
+
+        // The learner unticks B here. It stays so, while C is new.
+        progress.decks = ["A"]
+        progress.practised["1"] = .init(date: .now, needsWork: true)
+        await store.save(progress)
+        (library, progress) = try await store.apply(sync("2", decks: ["A", "B", "C"]))
+        #expect(progress.decks == ["A", "C"])
+        #expect(progress.practised["1"]?.needsWork == true)
+
+        (library, progress) = try await store.apply(sync("3", decks: ["B"]))
+        #expect(library.decks.map(\.name) == ["B"])
+        #expect(progress.decks == ["B"], "Something must be ticked")
+    }
+
+    @Test @MainActor func theScreenTakesOverOnlyNewSyncs() async throws {
+        let store = store()
+        func model(_ sync: AnkiSync?) -> SentenceHomeModel {
+            SentenceHomeModel(
+                store: store, service: MockSentenceChecker(latency: .zero), ankiSync: MockAnkiSync(sync: sync)
+            )
+        }
+        let first = model(try sync("1", decks: ["A"]))
+        #expect(!first.isSynced)
+        await first.load()
+        #expect(first.isSynced)
+        #expect(first.canStart)
+
+        // A file picked afterwards stays until the next sync.
+        await first.importFile(at: try AnkiFixtures.file(AnkiFixtures.current))
+        await first.load()
+        #expect(first.decks.count > 1)
+        let second = model(try sync("2", decks: ["A"]))
+        await second.load()
+        #expect(second.decks.map(\.name) == ["A"])
+
+        let offline = model(nil)
+        await offline.load()
+        #expect(offline.decks.map(\.name) == ["A"])
     }
 }
 

@@ -8,6 +8,7 @@ See `docs/plans/1-randnotiz-development-plan.md` for the plan and `docs/randnoti
 
 ```
 ios/        Xcode project (SwiftUI, iOS 17+)
+web/        Page for the computer that sends Anki decks to the app (Vite, React)
 backend/    Supabase migrations, Edge Functions, RLS tests, correction prompts
 docs/       Requirements, screen spec, plan, designs
 ```
@@ -162,6 +163,21 @@ where user_id = (select id from auth.users where email = '<your email>');
 ```
 
 Tests: `cd backend/supabase/functions/check-sentences && deno test --allow-read .`, and `backend/supabase/tests/sentence_check_test.sql`, which runs like `rls_test.sql`.
+
+### Syncing from Anki on the computer
+
+The page in `web/` reads the chosen decks from Anki through the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on and stores them in `anki_syncs` (migration `0018`). The app downloads them when "Write sentences" opens. It runs on the computer that has Anki, and needs Node 22.12 or newer.
+
+Once:
+
+1. From `backend/`: `supabase db push --remote` (migration `0018`).
+2. In the Supabase dashboard, under Authentication → URL Configuration, add `http://localhost:5173` to Redirect URLs.
+3. Copy `web/.env.example` to `web/.env` and fill in the same URL and anon key as in `ios/Config/Debug.local.xcconfig`. Write the URL normally, without `$()`.
+4. `cd web && npm install`
+
+Then, with Anki open: `cd web && npm run dev`. Sign in with the email from the app, choose decks, and sync.
+
+Tests: `cd web && npm test`, and `backend/supabase/tests/anki_sync_test.sql`, which runs like `rls_test.sql`.
 
 ## Practice questions
 

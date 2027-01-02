@@ -13,7 +13,9 @@ struct AppServices: Sendable {
     let practiceAnswers: PracticeAnswerSync
     /// Checks the sentences written in Practice.
     let sentenceChecks: any SentenceCheckService
-    /// The words imported from Anki, on this device only.
+    /// Words synced from Anki on the computer.
+    let ankiSync: any AnkiSyncService
+    /// The words from Anki and the progress, on this device.
     let sentences: SentenceStore
     /// Set only when running on mock data, for the developer switches in Settings.
     let mockBackend: MockBackend?
@@ -30,6 +32,7 @@ struct AppServices: Sendable {
             practice: backend,
             practiceAnswers: PracticeAnswerSync(repository: backend, store: .standard),
             sentenceChecks: SupabaseSentenceCheckService(client: client),
+            ankiSync: SupabaseAnkiSyncService(client: client),
             sentences: .standard,
             mockBackend: nil
         )
@@ -54,6 +57,7 @@ struct AppServices: Sendable {
             practice: backend,
             practiceAnswers: PracticeAnswerSync(repository: backend, store: pending),
             sentenceChecks: MockSentenceChecker(latency: options.latency, isOffline: options.simulatePracticeOffline),
+            ankiSync: MockAnkiSync(),
             sentences: sentences ?? SentenceStore(
                 directory: .temporaryDirectory.appending(path: "sentences-mock-\(UUID().uuidString)")
             ),

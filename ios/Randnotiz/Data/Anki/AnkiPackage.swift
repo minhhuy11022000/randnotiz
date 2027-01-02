@@ -10,8 +10,8 @@ struct AnkiPackage: Equatable, Sendable {
     }
 
     struct Note: Equatable, Sendable {
-        /// Stays the same in every export.
-        let guid: String
+        /// Anki's note id. The same in every export and in AnkiConnect (web/).
+        let id: String
         let noteType: Int64
         /// Full name, for example "Deutsch::Vokabeln".
         let deck: String
@@ -125,13 +125,13 @@ private final class AnkiDatabase {
         // A card in a filtered deck keeps its real deck in `odid`. With min(), SQLite takes the
         // other columns from the same row.
         try query("""
-            select n.guid, n.mid, n.flds, case when c.odid <> 0 then c.odid else c.did end, min(c.ord)
+            select n.id, n.mid, n.flds, case when c.odid <> 0 then c.odid else c.did end, min(c.ord)
               from notes n join cards c on c.nid = n.id
              group by n.id order by n.id
             """) { row in
             guard let deck = decks[row.number(3)] else { return }
             notes.append(.init(
-                guid: row.text(0),
+                id: row.text(0),
                 noteType: row.number(1),
                 deck: deck,
                 fields: row.text(2).components(separatedBy: "\u{1F}")

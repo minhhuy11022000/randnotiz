@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 struct SentenceHomeView: View {
     let level: PracticeLevel
     @Environment(\.services) private var services
+    @Environment(\.scenePhase) private var scenePhase
     @State private var model: SentenceHomeModel?
 
     var body: some View {
@@ -18,8 +19,12 @@ struct SentenceHomeView: View {
         }
         .navigationTitle("Write sentences")
         .navigationBarTitleDisplayMode(.inline)
-        .task {
-            let model = model ?? SentenceHomeModel(store: services.sentences, service: services.sentenceChecks)
+        // Again on every return to the app, because the learner may just have synced on the computer.
+        .task(id: scenePhase) {
+            guard scenePhase == .active || model == nil else { return }
+            let model = model ?? SentenceHomeModel(
+                store: services.sentences, service: services.sentenceChecks, ankiSync: services.ankiSync
+            )
             self.model = model
             await model.load()
         }
@@ -49,6 +54,7 @@ private struct SentenceHomeContent: View {
             }
             .padding(Theme.Spacing.screen)
         }
+        .refreshable { await model.load() }
         // Anki's file types are unknown to iOS, so every file can be picked and is checked afterwards.
         .fileImporter(isPresented: $showsFilePicker, allowedContentTypes: [.item]) { result in
             guard case .success(let url) = result else { return }
@@ -257,9 +263,15 @@ private struct SentenceHomeContent: View {
         VStack(alignment: .leading, spacing: 8) {
             importButton("Import again")
                 .buttonStyle(.randnotizSecondary)
-            Text("New words in Anki? Export and import again. Your decks and progress stay.")
-                .font(Theme.Fonts.meta)
-                .foregroundStyle(Theme.Colors.secondaryText)
+            Group {
+                if model.isSynced {
+                    Text("New words in Anki? Sync again on your computer, then pull down here. Your progress stays.")
+                } else {
+                    Text("New words in Anki? Export and import again. Your decks and progress stay.")
+                }
+            }
+            .font(Theme.Fonts.meta)
+            .foregroundStyle(Theme.Colors.secondaryText)
         }
     }
 }

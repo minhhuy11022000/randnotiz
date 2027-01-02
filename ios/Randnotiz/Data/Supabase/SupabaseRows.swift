@@ -413,3 +413,23 @@ struct PracticeReportInsert: Encodable, Sendable {
         case questionID = "question_id"
     }
 }
+
+/// The time of the last sync in `public.anki_syncs`.
+struct AnkiSyncVersionRow: Decodable, Sendable {
+    let syncedAt: String
+
+    enum CodingKeys: String, CodingKey {
+        case syncedAt = "synced_at"
+    }
+}
+
+/// A row of `public.anki_syncs`. `library` has the same shape as `SentenceLibrary`.
+struct AnkiSyncRow: Decodable, Sendable {
+    let syncedAt: String
+    let library: SentenceLibrary
+
+    enum CodingKeys: String, CodingKey {
+        case syncedAt = "synced_at"
+        case library
+    }
+}
