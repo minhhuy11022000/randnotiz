@@ -7,7 +7,7 @@ Randnotiz is a German journaling and practice app for iOS: one entry a day, AI c
 ## Layout
 
 - `ios/`: SwiftUI app, iOS 17+, Swift Testing. Plain Xcode project (no SPM package of our own, no XcodeGen); folders are synchronized groups, so new files inside `ios/Randnotiz/` are picked up without editing `project.pbxproj`.
-- `web/`: local-only page (Vite, React 19, TypeScript strict) that sends Anki decks to the app through AnkiConnect and the `anki_syncs` table.
+- `web/`: Vite, React 19, TypeScript strict. Today a local-only page that sends Anki decks to the app through AnkiConnect and the `anki_syncs` table. Planned to grow into a web version with the same features as the app; screens and Stitch prompts are in `docs/web-screens.md`.
 - `backend/supabase/`: migrations, Edge Functions (Deno), SQL tests. `backend/prompts/` and `backend/practice/` hold prompt and question sources; `backend/scripts/` builds migrations from them.
 - `scripts/format-xcstrings.py`: normalises `Localizable.xcstrings`.
 
@@ -60,6 +60,39 @@ SQL tests in `backend/supabase/tests/*.sql` run against the remote database in a
 - `anki.ts` is the only code that talks to AnkiConnect, `sync.ts` the only code that talks to Supabase, `supabase.ts` creates the client (PKCE magic link, no sign-up: accounts are made in the app). `Library` in `anki.ts` has the same JSON shape as `SentenceLibrary` in the app; change both together.
 - The page only reads from Anki (`deckNames`, `findNotes`, `modelNamesAndIds`, `notesInfo`). Keep it that way.
 
+#### Target structure
+
+`web/src` is still flat. New web code follows this structure, and the existing files move into it in the refactor. It mirrors the iOS folders, so a feature has the same place on both sides.
+
+```
+web/src/
+  app/          start, providers, routes, page frame (sidebar, tab bar)
+  features/     auth, today, calendar, trends, practice, sentences, anki-sync, settings
+    <feature>/  page component, its own components/, hooks and logic, tests next to them
+  components/   UI used by two or more features (Button, Card, Dialog, CorrectedText)
+  core/         models and pure logic, like ios Core/: streak, trends, word picking. No React, no Supabase
+  data/         one file per repository (entries, corrections, practice, ankiSync), row mapping, fakes for tests
+  lib/          supabase client, environment variables, dates, i18n
+  styles/       tokens.css (colours, radii, fonts from Theme.swift), global.css
+```
+
+- **Imports go one way:** `app` → `features` → `components` → `core`. `features` also use `data` and `lib`; `data` uses `core` and `lib`. A feature never imports another feature: put what they share in `components/` or `core/`, or combine them in `app/`.
+- **Create a folder when its first file needs it.** No empty folders, and no `index.ts` files that only re-export.
+- **Only `data/` and `features/auth` call Supabase**, and only `features/anki-sync` calls AnkiConnect. Components and hooks get repositories passed in, as iOS features do through `AppServices`.
+- **Server data is not copied into component state.** Loading, error and refresh are handled in one shared way, not again in every page. Filters, the selected day and the open entry belong in the URL.
+- **Every page has its loading, empty, error and success state**, and never loses text the user typed.
+- **Styles:** colours, radii and fonts come from `styles/tokens.css`, never as raw values in a component. Styles of one component are a CSS module next to it.
+- **Accessibility:** real `button`, `a`, `label` and `dialog` elements, visible focus, everything usable with the keyboard. German text gets `lang="de"`.
+- **Same rules as iOS.** When `core/` repeats logic from `ios/Randnotiz/Core/`, port its tests too and name the Swift file in a comment. When a rule changes, change both.
+
+Where the current files go: `App.tsx`, `main.tsx` → `app/`; `SignIn.tsx` → `features/auth/`; `SyncPage.tsx` (split into page and hooks), `DeckList.tsx`, `deckTree.ts`, `anki.ts`, `plainText.ts` → `features/anki-sync/`; `sync.ts` → `data/ankiSync.ts`, with the `Library` type in `core/`; `supabase.ts` → `lib/`; `style.css` → `styles/` and CSS modules. Delete this paragraph when that is done.
+
+#### Before the web version can work
+
+- Browsers can't call `correct-entry` and `check-sentences` yet: both answer only `POST` and send no CORS headers. Add that once in `functions/_shared/`, with a list of allowed origins.
+- `EntryRepository.save` replaces the entry of the same day without checking. With a phone and a browser open, one can overwrite the other. Compare `updated_at` before saving.
+- Sentence progress and chosen decks are only on the phone. Sharing them needs a table with RLS.
+
 ## Conventions
 
 ### Swift
@@ -73,9 +106,16 @@ SQL tests in `backend/supabase/tests/*.sql` run against the remote database in a
 - A component or hook past ~150 lines is a sign it does more than one job; split it. `SyncPage.tsx` predates this rule and is due to be split.
 - Keep the strict `tsconfig` flags (`noUncheckedIndexedAccess`, no unused locals/params). No `any`.
 
+### Refactoring
+- A refactor changes structure, never behaviour or texts. Keep it in its own commits, apart from features and design changes.
+- Go one feature at a time. If the code has no test for what it does, write one first. Tests, type check and build pass after every commit.
+- Move files with `git mv` in one commit and change their content in the next, so the history stays readable.
+- Remove what the move leaves unused. Don't add a layer, option or library until something needs it, and ask before adding a dependency.
+- Update the Architecture section here in the same commit when folders or boundaries change.
+
 ### Texts and languages
 - App texts are in English, German and Vietnamese in `ios/Randnotiz/Resources/Localizable.xcstrings`. After editing it outside Xcode, run `python3 scripts/format-xcstrings.py`, and mark keys used only as plain `String` with `"extractionState" : "manual"` (see README, "Interface texts"). Otherwise the next Xcode build rewrites the file.
-- The web page is in Vietnamese only.
+- The web page is in Vietnamese only for now. The web version will have the same three languages: generate its texts from `Localizable.xcstrings` with a script, so there is one source, and never write interface text directly in a component.
 
 ### Writing style
 - Code comments, docs and commit messages use plain, short sentences that say what the user sees or why, not how (see existing files). Comments explain reasons, not what the next line does.
