@@ -1,3 +1,4 @@
+import type { Library } from '../../core/sentenceLibrary'
 import { plainText } from './plainText'
 
 /** The address of the AnkiConnect add-on. It only listens on this computer. */
@@ -20,12 +21,6 @@ export interface Deck {
   name: string
   /** Notes in this deck itself, without its subdecks. */
   noteIds: number[]
-}
-
-/** The same shape as SentenceLibrary in the app. */
-export interface Library {
-  noteTypes: { id: number; name: string; fields: string[] }[]
-  notes: { id: string; noteType: number; deck: string; fields: string[] }[]
 }
 
 interface Reply {

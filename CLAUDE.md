@@ -57,12 +57,14 @@ SQL tests in `backend/supabase/tests/*.sql` run against the remote database in a
 
 ### Web
 
-- `anki.ts` is the only code that talks to AnkiConnect, `sync.ts` the only code that talks to Supabase, `supabase.ts` creates the client (PKCE magic link, no sign-up: accounts are made in the app). `Library` in `anki.ts` has the same JSON shape as `SentenceLibrary` in the app; change both together.
+- `features/anki-sync/anki.ts` is the only code that talks to AnkiConnect. `data/ankiSync.ts` holds the `AnkiSyncRepository` for `anki_syncs`, with `FakeAnkiSync` in `data/fakeAnkiSync.ts` for tests. `lib/supabase.ts` creates the client (PKCE magic link, no sign-up: accounts are made in the app); `features/auth/useSession.ts` follows the session. `app/App.tsx` creates the repository for the signed-in person and passes it to the page.
+- `Library` in `core/sentenceLibrary.ts` has the same JSON shape as `SentenceLibrary` in the app; change both together.
+- Interface texts live in a `texts.ts` per feature (and `app/texts.ts`), not in components.
 - The page only reads from Anki (`deckNames`, `findNotes`, `modelNamesAndIds`, `notesInfo`). Keep it that way.
 
-#### Target structure
+#### Structure
 
-`web/src` is still flat. New web code follows this structure, and the existing files move into it in the refactor. It mirrors the iOS folders, so a feature has the same place on both sides.
+New web code follows this structure. It mirrors the iOS folders, so a feature has the same place on both sides. Only the folders that have files exist so far.
 
 ```
 web/src/
@@ -84,8 +86,6 @@ web/src/
 - **Styles:** colours, radii and fonts come from `styles/tokens.css`, never as raw values in a component. Styles of one component are a CSS module next to it.
 - **Accessibility:** real `button`, `a`, `label` and `dialog` elements, visible focus, everything usable with the keyboard. German text gets `lang="de"`.
 - **Same rules as iOS.** When `core/` repeats logic from `ios/Randnotiz/Core/`, port its tests too and name the Swift file in a comment. When a rule changes, change both.
-
-Where the current files go: `App.tsx`, `main.tsx` → `app/`; `SignIn.tsx` → `features/auth/`; `SyncPage.tsx` (split into page and hooks), `DeckList.tsx`, `deckTree.ts`, `anki.ts`, `plainText.ts` → `features/anki-sync/`; `sync.ts` → `data/ankiSync.ts`, with the `Library` type in `core/`; `supabase.ts` → `lib/`; `style.css` → `styles/` and CSS modules. Delete this paragraph when that is done.
 
 #### Before the web version can work
 
@@ -113,9 +113,9 @@ Now: email link only, on both the app and the page. Planned, not built: email wi
 - Strict concurrency: types crossing actors are `Sendable`; view models are `@MainActor`; stores used from several tasks are `actor`s (`SentenceStore`, `PendingAnswerStore`).
 
 ### TypeScript / React (web)
-- Components only render and forward events. State, effects and I/O go into custom hooks (`useAnkiDecks`, `useServerSync`, ...) in their own files; pure logic (like `deckTree.ts`, `plainText.ts`) goes into plain modules with vitest tests next to them.
-- Pass I/O in rather than importing it inside logic (see `call: Call = callAnki` in `anki.ts`), so hooks and modules can be tested with fakes.
-- A component or hook past ~150 lines is a sign it does more than one job; split it. `SyncPage.tsx` predates this rule and is due to be split.
+- Components only render and forward events. State, effects and I/O go into custom hooks (`useAnkiDecks`, `useDeckSync`, ...) in their own files; pure logic (like `deckTree.ts`, `plainText.ts`) goes into plain modules with vitest tests next to them.
+- Pass I/O in rather than importing it inside logic (see `call: Call = callAnki` in `anki.ts`, and the repository passed to `SyncPage`), so hooks and modules can be tested with fakes.
+- A component or hook past ~150 lines is a sign it does more than one job; split it.
 - Keep the strict `tsconfig` flags (`noUncheckedIndexedAccess`, no unused locals/params). No `any`.
 
 ### Refactoring

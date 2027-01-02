@@ -1,0 +1,47 @@
+.decks {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.decks label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 20px 10px calc(20px + var(--depth) * 28px);
+  cursor: pointer;
+}
+
+.decks label + label {
+  border-top: 1px solid var(--separator);
+}
+
+.decks label:hover {
+  background: var(--muted);
+}
+
+.decks input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.decks :focus-visible {
+  outline-offset: 1px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  flex: none;
+  color: var(--text-2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}

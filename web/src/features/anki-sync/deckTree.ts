@@ -34,3 +34,8 @@ export function toggleRow(chosen: ReadonlySet<string>, row: DeckRow): Set<string
   for (const name of row.members) isFull ? next.delete(name) : next.add(name)
   return next
 }
+
+/** How many words a sync of these decks sends. A note in two chosen decks counts once. */
+export function chosenWordCount(decks: Deck[], chosen: ReadonlySet<string>): number {
+  return new Set(decks.filter((deck) => chosen.has(deck.name)).flatMap((deck) => deck.noteIds)).size
+}

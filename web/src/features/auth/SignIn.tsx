@@ -1,16 +1,18 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { type FormEvent, useState } from 'react'
+import { Button } from '../../components/Button'
+import { Card } from '../../components/Card'
+import { Notice } from '../../components/Notice'
 import { openedFromLink, signInLinkFailed } from '../../lib/supabase'
-
-const LINK_PROBLEM =
-  'Link đăng nhập không dùng được. Có thể link đã hết hạn, hoặc được mở ở trình duyệt khác với nơi bạn gửi. Gửi link mới nhé.'
+import styles from './SignIn.module.css'
+import { texts } from './texts'
 
 export function SignIn({ client }: { client: SupabaseClient }) {
   const [email, setEmail] = useState('')
   const [isSending, setIsSending] = useState(false)
   const [sentTo, setSentTo] = useState<string>()
   // Still signed out after opening a link means that it didn't work.
-  const [problem, setProblem] = useState(signInLinkFailed || openedFromLink ? LINK_PROBLEM : undefined)
+  const [problem, setProblem] = useState(signInLinkFailed || openedFromLink ? texts.linkProblem : undefined)
 
   async function send(event: FormEvent) {
     event.preventDefault()
@@ -23,42 +25,45 @@ export function SignIn({ client }: { client: SupabaseClient }) {
     })
     setIsSending(false)
     if (!error) setSentTo(email.trim())
-    else if (error.code === 'otp_disabled') setProblem('Chưa có tài khoản với email này. Dùng đúng email bạn đăng nhập trong app.')
-    else if (error.status === 429) setProblem('Bạn vừa xin nhiều link quá. Đợi một lúc rồi thử lại.')
-    else setProblem('Không gửi được link. Kiểm tra email và kết nối mạng rồi thử lại.')
+    else if (error.code === 'otp_disabled') setProblem(texts.noAccount)
+    else if (error.status === 429) setProblem(texts.tooManyLinks)
+    else setProblem(texts.sendFailed)
   }
 
   if (sentTo) {
     return (
-      <section className="card">
-        <h2>Kiểm tra hộp thư</h2>
+      <Card>
+        <h2>{texts.sentTitle}</h2>
         <p>
-          Link đăng nhập đã gửi tới <strong>{sentTo}</strong>. Mở link đó bằng chính trình duyệt này.
+          {texts.sentTo} <strong>{sentTo}</strong>. {texts.openInThisBrowser}
         </p>
-        <button className="link" onClick={() => setSentTo(undefined)}>
-          Dùng email khác
-        </button>
-      </section>
+        <Button variant="link" className={styles.otherEmail} onClick={() => setSentTo(undefined)}>
+          {texts.otherEmail}
+        </Button>
+      </Card>
     )
   }
 
   return (
-    <form className="card" onSubmit={send}>
-      <h2>Đưa từ trong Anki sang iPhone</h2>
-      <p>Đăng nhập bằng email bạn dùng trong app Randnotiz.</p>
-      <label htmlFor="email">Email</label>
+    <Card as="form" onSubmit={send}>
+      <h2>{texts.title}</h2>
+      <p>{texts.intro}</p>
+      <label className={styles.label} htmlFor="email">
+        {texts.email}
+      </label>
       <input
         id="email"
+        className={styles.input}
         type="email"
         autoComplete="email"
         required
         value={email}
         onChange={(event) => setEmail(event.target.value)}
       />
-      {problem && <p className="notice" role="alert">{problem}</p>}
-      <button className="primary" disabled={isSending}>
-        {isSending ? 'Đang gửi…' : 'Gửi link đăng nhập'}
-      </button>
-    </form>
+      {problem && <Notice role="alert">{problem}</Notice>}
+      <Button variant="primary" className={styles.send} disabled={isSending}>
+        {isSending ? texts.sending : texts.send}
+      </Button>
+    </Card>
   )
 }

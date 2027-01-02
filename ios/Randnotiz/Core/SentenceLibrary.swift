@@ -32,7 +32,7 @@ struct WordFields: Codable, Hashable, Sendable {
     }
 }
 
-/// The words from Anki, out of a file or synced from the computer. `web/src/anki.ts` builds the same JSON.
+/// The words from Anki, out of a file or synced from the computer. `web/src/core/sentenceLibrary.ts` has the same JSON.
 struct SentenceLibrary: Codable, Equatable, Sendable {
     struct Note: Codable, Equatable, Sendable {
         let id: String

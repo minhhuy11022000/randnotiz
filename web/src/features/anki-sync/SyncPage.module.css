@@ -1,0 +1,24 @@
+.intro {
+  margin: 0;
+}
+
+.retry {
+  margin-top: 20px;
+}
+
+/* Long deck lists scroll under the button. */
+.actions {
+  position: sticky;
+  bottom: 0;
+  padding: 16px 0;
+  background: var(--background);
+}
+
+.actions + .notice {
+  margin-top: 0;
+}
+
+.meta {
+  margin-top: 16px;
+  font-size: 14px;
+}

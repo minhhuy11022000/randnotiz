@@ -1,0 +1,7 @@
+.notice {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--muted);
+  color: var(--text);
+}

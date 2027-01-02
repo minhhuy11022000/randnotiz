@@ -1,0 +1,13 @@
+/* Colours from ios/Randnotiz/DesignSystem/Theme.swift. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#fbf9f4, #1e2630);
+  --surface: light-dark(#f0ede5, #2a3441);
+  --muted: light-dark(#eae6dc, #323d4a);
+  --separator: light-dark(#e6e1d6, #3a4552);
+  --border: light-dark(#dcd7cd, #3a4552);
+  --text: light-dark(#2f3a46, #e8e4da);
+  --text-2: light-dark(#5b6670, #a9b2bc);
+  --accent: light-dark(#3f6f9c, #7fa7cc);
+  --on-accent: light-dark(#ffffff, #1e2630);
+}

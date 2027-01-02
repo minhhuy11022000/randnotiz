@@ -1,5 +1,9 @@
+// Card comes first, so this file's styles load after the card's and win over them.
+import { Card } from '../../components/Card'
 import type { Deck } from './anki'
+import styles from './DeckList.module.css'
 import { deckRows, toggleRow } from './deckTree'
+import { texts } from './texts'
 
 interface Props {
   decks: Deck[]
@@ -12,15 +16,15 @@ export function DeckList({ decks, chosen, disabled, onChange }: Props) {
   const rows = deckRows(decks)
   if (rows.length === 0) {
     return (
-      <section className="card">
-        <h2>Anki chưa có thẻ nào</h2>
-        <p>Thêm thẻ vào Anki rồi quay lại trang này.</p>
-      </section>
+      <Card>
+        <h2>{texts.noCardsTitle}</h2>
+        <p>{texts.noCardsHelp}</p>
+      </Card>
     )
   }
   return (
-    <fieldset className="card decks" disabled={disabled}>
-      <legend className="visually-hidden">Deck trong Anki</legend>
+    <Card as="fieldset" className={styles.decks} disabled={disabled}>
+      <legend className="visually-hidden">{texts.decksLegend}</legend>
       {rows.map((row) => {
         const ticked = row.members.filter((name) => chosen.has(name)).length
         return (
@@ -33,11 +37,11 @@ export function DeckList({ decks, chosen, disabled, onChange }: Props) {
               }}
               onChange={() => onChange(toggleRow(chosen, row))}
             />
-            <span className="title">{row.title}</span>
-            <span className="count">{row.count} từ</span>
+            <span className={styles.title}>{row.title}</span>
+            <span className={styles.count}>{texts.words(row.count)}</span>
           </label>
         )
       })}
-    </fieldset>
+    </Card>
   )
 }
