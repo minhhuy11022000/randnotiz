@@ -79,8 +79,9 @@ web/src/
 ```
 
 - **Imports go one way:** `app` → `features` → `components` → `core`. `features` also use `data` and `lib`; `data` uses `core` and `lib`. A feature never imports another feature: put what they share in `components/` or `core/`, or combine them in `app/`.
-- **One folder per component with its own styles**, in `components/` and in `features/<feature>/components/`: `Button/Button.tsx`, `Button/Button.module.css`, `Button/Button.test.tsx`. Small parts and hooks only that component uses go in the same folder. A component without a style or test file stays a single file.
-- **No `index.ts` or `index.tsx`.** The main file has the component's name, and imports point at it: `import { Button } from '@/components/Button/Button'`. `@/` stands for `web/src`; set it up in `tsconfig.json` and `vite.config.ts` during the refactor. Use `./` inside the same folder.
+- **One folder per component with its own styles**, in `components/` and in `features/<feature>/components/`: `Button/Button.tsx`, `Button/Button.module.css`, `Button/Button.test.tsx`. Small parts and hooks only that component uses go in the same folder. A component without a style or test file stays a single file. The page component stays at the top of its feature with its styles.
+- **No `index.ts` or `index.tsx`.** The main file has the component's name, and imports point at it: `import { Button } from '@/components/Button/Button'`. `@/` stands for `web/src`. Use `./` inside the same folder.
+- **Still to do for these two rules:** `Button`, `Card`, `Notice` and `DeckList` have no folder yet, and `@/` is not set up in `tsconfig.json` and `vite.config.ts`. Delete this line when that is done.
 - **Create a folder when its first file needs it.** No empty folders.
 - **Only `data/` and `features/auth` call Supabase**, and only `features/anki-sync` calls AnkiConnect. Components and hooks get repositories passed in, as iOS features do through `AppServices`.
 - **Server data is not copied into component state.** Loading, error and refresh are handled in one shared way, not again in every page. Filters, the selected day and the open entry belong in the URL.
