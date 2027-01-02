@@ -79,11 +79,13 @@ web/src/
 ```
 
 - **Imports go one way:** `app` → `features` → `components` → `core`. `features` also use `data` and `lib`; `data` uses `core` and `lib`. A feature never imports another feature: put what they share in `components/` or `core/`, or combine them in `app/`.
-- **Create a folder when its first file needs it.** No empty folders, and no `index.ts` files that only re-export.
+- **One folder per component with its own styles**, in `components/` and in `features/<feature>/components/`: `Button/Button.tsx`, `Button/Button.module.css`, `Button/Button.test.tsx`. Small parts and hooks only that component uses go in the same folder. A component without a style or test file stays a single file.
+- **No `index.ts` or `index.tsx`.** The main file has the component's name, and imports point at it: `import { Button } from '@/components/Button/Button'`. `@/` stands for `web/src`; set it up in `tsconfig.json` and `vite.config.ts` during the refactor. Use `./` inside the same folder.
+- **Create a folder when its first file needs it.** No empty folders.
 - **Only `data/` and `features/auth` call Supabase**, and only `features/anki-sync` calls AnkiConnect. Components and hooks get repositories passed in, as iOS features do through `AppServices`.
 - **Server data is not copied into component state.** Loading, error and refresh are handled in one shared way, not again in every page. Filters, the selected day and the open entry belong in the URL.
 - **Every page has its loading, empty, error and success state**, and never loses text the user typed.
-- **Styles:** colours, radii and fonts come from `styles/tokens.css`, never as raw values in a component. Styles of one component are a CSS module next to it.
+- **Styles:** colours, radii and fonts come from `styles/tokens.css`, never as raw values in a component. Styles of one component are a CSS module in its folder.
 - **Accessibility:** real `button`, `a`, `label` and `dialog` elements, visible focus, everything usable with the keyboard. German text gets `lang="de"`.
 - **Same rules as iOS.** When `core/` repeats logic from `ios/Randnotiz/Core/`, port its tests too and name the Swift file in a comment. When a rule changes, change both.
 
