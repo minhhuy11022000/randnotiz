@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnkiError, connect, type Deck, type Problem, readDecks, readLibrary } from './anki'
 import { DeckList } from './DeckList'
-import { lastSync, removeSync, type SyncInfo, TooManyWords, upload } from './sync'
+import { lastSync, removeSync, type SyncInfo, TooManyWords, upload } from '../../data/ankiSync'
 
 type Anki = { state: 'connecting' } | { state: 'ready'; decks: Deck[] } | { state: 'problem'; problem: Problem }
 

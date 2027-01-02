@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { type FormEvent, useState } from 'react'
-import { openedFromLink, signInLinkFailed } from './supabase'
+import { openedFromLink, signInLinkFailed } from '../../lib/supabase'
 
 const LINK_PROBLEM =
   'Link đăng nhập không dùng được. Có thể link đã hết hạn, hoặc được mở ở trình duyệt khác với nơi bạn gửi. Gửi link mới nhé.'

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { Library } from './anki'
+import type { Library } from '../features/anki-sync/anki'
 
 /** The database refuses more than 12 MB, counted with the extra spaces of jsonb (migration 0018). */
 export const MAX_LIBRARY_BYTES = 8 * 1024 * 1024

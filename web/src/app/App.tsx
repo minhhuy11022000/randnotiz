@@ -1,8 +1,8 @@
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import { useEffect, useState } from 'react'
-import { SignIn } from './SignIn'
-import { SyncPage } from './SyncPage'
-import { supabase } from './supabase'
+import { SignIn } from '../features/auth/SignIn'
+import { SyncPage } from '../features/anki-sync/SyncPage'
+import { supabase } from '../lib/supabase'
 
 export function App() {
   return (
